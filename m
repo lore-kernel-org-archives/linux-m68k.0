@@ -1,71 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.133.4.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029361;
-	b=f0knErOlvLgmgot8oOMzI2Qu3H3Tfm4tAYYiQ8tpKZ2iAlHhbIoYS+jx1yfnQPQE+CuI
-	 RD2zdpXYnSvBv9UheTBonRGFrhZGrB+A28r6y1FPRQLHvr94POxvZwOK8T12jw2T1av00
-	 PjGc4tm0YdV6RT9YDGRXcKh0q+TKmi5JeQutLiKHKDUdTR8dgFNd6j0fvrMqq4warxGqp
-	 KT4vqChqBln74K+kZF3XYBRt2B9uuANJHmlg2y8ep7DGe2H0Yf3RS/f09PZc7r/KzU5pi
-	 0Lmclwx6XCi0aFk8IeOf/M5qoO5bSTDRudXQieMS1IDRmj88WgpE+hc1sx4UzT9q0EQ==
+	t=1796030336;
+	b=K1FkDl86WdxrFGYGM4PNWNMMHNqq7Eml77LkqyAaqkEKVa1BOa6/GEDcqueJ/VwFWdw2
+	 E/okbs9m37f3PRK/0q5pzEFVRxQBVhbB1QTIOaK4KAPxtewPCQpdzn5xdAjROcZOo6yxH
+	 99N61QQ7/VvOJRCuJK4uU06RTK0Cz+6ahlfbhRco+qCodOTXwVk7FSChwAXUtuZoitFkO
+	 +fDvzzZB/kvWAveIwtIkk7m2QcHGBdH1kal5oh2HePr2nDSsdFxQTJfDjonLJKtcFIBnF
+	 kiei4RRr3c93Mr6FbPDTnNEBgAspSjy42kotY5yNuvOxVEOwiVzWfNjLYxwqNbjkpNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029361;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-Original-Sender:X-Originating-IP:X-ZEDAT-Hint;
-	bh=cl41LwcpOZEoP5aI0Hu6QZcOmPYDyMkAhDYRe1TtgaY=;
-	b=3Qaivqs6Pi7YVwrHoUtL2xNuDKfUhJyDeupgZTifO+3D3TSRgADiK72v3alQNOSfAYaq
-	 JEyzcTnInHU0ZHpToajrPGZXFAcF/tOAhloEmRtH6Cq4rr2ciqXicTkFO7celUoIdA4VE
-	 gKdJlrgij8gHujVOheojAudZBzjmwv3OzU3I5Dv07+D23y45Hv+R4fBRkwhhZxGfxGYh2
-	 FqqsM/My2JXGwkxVersCATQxAj5ccZBVtJbwhOBS/EAyzOWyV7rjVISQeIBxkYJ7KGXVg
-	 5o3WXKOvwZLJLdqiNl3paWdjw7g3g7WP48cAc0RQNOPC6+YmMoXtGUvcV6q1fGhFxlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030336;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NQA/nfncKcEUek0yGMttFLIMmBKCr/dGvmx/75aRN3s=;
+	b=mvXt9pN3yzsUuHA8JqA0LgXacUqGkeTAIx0x/L5+/7R0EKY9IQxLkGIMxgqdmDqtRcRG
+	 zGZbNEIbXMXnFCa12cv8XgRorBC+JlC4bFMbatx/7PZWFp1LZsudM6eeaRXAj3HxIBK7n
+	 eraaJEENcBlyIJeDO7lRS4fr02vpg6az6uwLOgxDGcphMA3G4SW2mEgCS49LuRtLz7pQb
+	 3lCEVMMaEsI5AwiM4j8fM2QNAp9lRonijA++lAxgZHFU2lRErnrEOBS31/LDcS2FHkthc
+	 G5Dl5ntnAxAO4QroumZ/m4kTu3NVsY41pwzo7XW6NPAocntIcHUIB4W9FR3qQ4kud8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=physik.fu-berlin.de;
-	spf=pass smtp.mailfrom=zedat.fu-berlin.de;
-	dkim=pass header.d=fu-berlin.de header.i=@fu-berlin.de header.a=rsa-sha256 header.s=fub01 header.b=peJpeURK;
-	arc=none smtp.remote-ip=130.133.4.66
-Received: from outpost1.zedat.fu-berlin.de (outpost1.zedat.fu-berlin.de [130.133.4.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01D2606A320
-	for <linux-m68k@vger.kernel.org>; Mon, 30 Nov 2026 09:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01D2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=physik.fu-berlin.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zedat.fu-berlin.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fu-berlin.de header.i=@fu-berlin.de header.a=rsa-sha256 header.s=fub01 header.b=peJpeURK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=fu-berlin.de; s=fub01; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:Date:Cc:To:From:Subject:Message-ID:From:Reply-To:Subject:Date:
-	Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=cl41LwcpOZEoP5aI0Hu6QZcOmPYDyMkAhDYRe1TtgaY=; t=1796029360; x=1796634160; 
-	b=peJpeURKRih0RjqsHW+oT1Lls2S7P5Wdf6jFvsgOXnuP1AaShWSVJkllbOMHBdxIUfERluqS5lj
-	jK9rVXEDxmbh3uCndtJiGvneoWhHcdmqrvo7zbfibUilYbPs23GcPJDgkF4tw2O7zW9EbQq9QgG+B
-	/LltugyB65NZJLCAyhy+ae5xcW/AD3lTMa51SYdUrbMUvxyfC7q80RN+wgh53ZDQa42E4Quf0zSGj
-	IAapjpoekOIxzdD5WEdvZG6lGI6azAJSblPMBozdO69a5h8ua/Ih6AipUwcmINSzRjGF5uAWRxF1H
-	q+89a+le57Brv2/AHVFx2GtfZKcWxExG7Qsw==;
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-          by outpost.zedat.fu-berlin.de (Exim 4.100)
-          with esmtps (TLS1.3)
-          tls TLS_AES_256_GCM_SHA384
-          (envelope-from <glaubitz@zedat.fu-berlin.de>)
-          id 1xXxHL-00000002hua-2Avn; Mon, 30 Nov 2026 10:02:31 +0100
-Received: from p57bd95b5.dip0.t-ipconnect.de ([87.189.149.181] helo=suse-laptop.fritz.box)
-          by inpost2.zedat.fu-berlin.de (Exim 4.100)
-          with esmtpsa (TLS1.3)
-          tls TLS_AES_256_GCM_SHA384
-          (envelope-from <glaubitz@physik.fu-berlin.de>)
-          id 1xXxHL-00000003vVR-1Dxq; Mon, 30 Nov 2026 10:02:31 +0100
-Message-ID: <a5bdf3c4028c57da8bce4cd3312f5e9e0a51227c.camel@physik.fu-berlin.de>
-Subject: Kernel 7.3.6 fails to build from source on m68k
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-m68k <linux-m68k@vger.kernel.org>, debian-68k
-	 <debian-68k@lists.debian.org>
-Date: Mon, 30 Nov 2026 10:02:30 +0100
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E2B606A31C
+	for <linux-m68k@vger.kernel.org>; Mon, 30 Nov 2026 09:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E2B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-99bf7b97f12so5488855241.0
+        for <linux-m68k@vger.kernel.org>; Mon, 30 Nov 2026 01:18:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796030335; x=1796635135;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NQA/nfncKcEUek0yGMttFLIMmBKCr/dGvmx/75aRN3s=;
+        b=M6tslUNprPy8u8WJBUsI30dDDpkQBqEhDiJLPLxa4iBL74SAHW0pmdZ5yt1T2W41AL
+         Y2DBkpCzRGRikOb+Y2RdNf22L5WXg8censzoHSGQ++UizsWJfHjTBC/JvzYXSPkru760
+         XM3G+/VXRBKbEar6fyhiePWzR7XKxqVM+nTYj+QQ2U6gVV2pFk2LObPhSPJ4F/sELyHW
+         TeQUiWqgixHl10g/AgOndki6sroT/VnWzBO13I7ovTqD8ojv8kygnuQR2DVHAVOpBUv/
+         J6OdV+xGT5YoxphvNA4svTEJPW8cKcEayCy038g9OCATtWcYuKEG6ConY+w4w9CCVHwD
+         dc5g==
+X-Gm-Message-State: APuU4Z+b8qx2qPvqeBg84lCkbPY84HpdnPx7y5JInwnj58X5oohksTb1
+	tLqUd3dGN+ZGo/Csrxu0clHXLwj8K3y+/1IE8s2dXE4Y6IGYv/Jf3yQOBoQBzroj
+X-Gm-Gg: AZFdTZeC/kx5bXezZyKN1in14DoJiOs24vvWun9x6SSMvR4Dxz6mnQ5L9y2Mvl+6U/Z
+	MIhOvptTAEORrpwZgn0Z5rioKA05FV9IdwEDwkOOpG/Z3JpO4UeQhyGHQwx8EZtqQyaDmvLuCQj
+	tHLZWbvRO1yGOoO5LQ+nGNxk2ZBUVgrStFUCziNU4soWEvCRTQyldsFBIYW3DpDMrOvUZygUsjq
+	Ez4+h1jHftFL4ZeUwMTCoLnxD1u+GFV45vmbUuRStolTC6rjFnMY3rTZq1wl6U/t4Aququz8Phu
+	dj5Dmd5FcrgaddaEuitdtnQPMfVUH1H4/8M/3r+BDiLo27PJUClje5tUhW5nhu33ZNWmStxzZfZ
+	0DAL+jABxqfp723lj4vk0j3zBfnAvb+vyq+e2I9VwV7jUvOOAiTkFEySujZjqqbAsg4dXr0YAsF
+	wc1DL6WozxF7DjkhHeCinEjWE3UljhLeR80pRUudGZ9EQekkDOHjGFvZLuVZEMjt7L+0miDghSp
+	P6sBzyTJeaUrqdxFLav3eHChzRGS3EXVJsxqHBWMoGr8zQ2oVE6WLCnuM0GFGn1+knCmo7tHDXE
+	GUo5dAAiGPAMZ6t5+J92a1AKq+sCn6vCjEBp8zOfrkNs50odsT3jguT0N02iN5od7hA=
+X-Received: by 2002:a05:6102:2912:b0:798:24e8:23f4 with SMTP id ada2fe7eead31-7d739420fb1mr11653177137.7.1796030335315;
+        Mon, 30 Nov 2026 01:18:55 -0800 (PST)
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com. [209.85.222.52])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e81cee49sm34640788137.8.2026.11.30.01.18.55
+        for <linux-m68k@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 01:18:55 -0800 (PST)
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99e156fe905so6950567241.1
+        for <linux-m68k@vger.kernel.org>; Mon, 30 Nov 2026 01:18:55 -0800 (PST)
+X-Received: by 2002:a05:6102:1489:b0:7cb:cfcf:3d01 with SMTP id
+ ada2fe7eead31-7d6dba0f7f0mr14252571137.33.1796030334904; Mon, 30 Nov 2026
+ 01:18:54 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -75,76 +79,49 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-ZEDAT-Hint: PO
+References: <a5bdf3c4028c57da8bce4cd3312f5e9e0a51227c.camel@physik.fu-berlin.de>
+In-Reply-To: <a5bdf3c4028c57da8bce4cd3312f5e9e0a51227c.camel@physik.fu-berlin.de>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Mon, 30 Nov 2026 10:18:43 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdWr3HWQHd3bnROtm62GEkiAULmXo4LNPi=vs4wkr8HDVA@mail.gmail.com>
+X-Gm-Features: Aa3M54qNfi6OqKek3xe9m-PXID_9kTfdBLEYWR-QgJS_c-T0HzYdMttGTpExB2Y
+Message-ID: <CAMuHMdWr3HWQHd3bnROtm62GEkiAULmXo4LNPi=vs4wkr8HDVA@mail.gmail.com>
+Subject: Re: Kernel 7.3.6 fails to build from source on m68k
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: linux-m68k <linux-m68k@vger.kernel.org>, debian-68k <debian-68k@lists.debian.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Geert,
+Hi Adrian,
 
-kernel 7.3.6 no longer builds on m68k [1]:
+On Mon, 30 Nov 2026 at 10:02, John Paul Adrian Glaubitz
+<glaubitz@physik.fu-berlin.de> wrote:
+> kernel 7.3.6 no longer builds on m68k [1]:
 
-# CC      kernel/ucount.o
-   m68k-linux-gnu-gcc-16 -Wp,-MMD,kernel/.ucount.o.d -nostdinc -I/build/rep=
-roducible-path/linux-7.3.6/arch/m68k/include -I./arch/m68k/include/generate=
-d -I/build/reproducible-path/linux-7.3.6/include -
-I./include -I/build/reproducible-path/linux-7.3.6/arch/m68k/include/uapi -I=
-./arch/m68k/include/generated/uapi -I/build/reproducible-path/linux-7.3.6/i=
-nclude/uapi -I./include/generated/uapi -include
-/build/reproducible-path/linux-7.3.6/include/linux/compiler-version.h -incl=
-ude /build/reproducible-path/linux-7.3.6/include/linux/kconfig.h -include /=
-build/reproducible-path/linux-
-7.3.6/include/linux/compiler_types.h -D__KERNEL__ -fmacro-prefix-map=3D/bui=
-ld/reproducible-path/linux-7.3.6/=3D -fshort-wchar -funsigned-char -fno-com=
-mon -fno-PIE -fno-strict-aliasing -std=3Dgnu11 -fms-
-extensions -pipe -ffreestanding -ffixed-a2 -fno-delete-null-pointer-checks =
--Os -fno-allow-store-data-races -fno-stack-protector -fomit-frame-pointer -=
-ftrivial-auto-var-init=3Dzero -fzero-init-padding-
-bits=3Dall -fno-stack-clash-protection -fdiagnostics-show-context=3D2 -fstr=
-ict-flex-arrays=3D3 -fno-strict-overflow -fno-stack-check -fconserve-stack =
--fno-builtin-wcslen -Wall -Wextra -Wundef -
-Werror=3Dimplicit-function-declaration -Werror=3Dimplicit-int -Werror=3Dret=
-urn-type -Werror=3Dstrict-prototypes -Wno-format-security -Wno-trigraphs -W=
-no-frame-address -Wno-address-of-packed-member -Wmissing-
-declarations -Wmissing-prototypes -Wframe-larger-than=3D1280 -Wno-main -Wno=
--type-limits -Wno-dangling-pointer -Wvla-larger-than=3D1 -Wno-pointer-sign =
--Wcast-function-type -Wno-unterminated-string-
-initialization -Wno-array-bounds -Wno-stringop-overflow -Wno-alloc-size-lar=
-ger-than -Wimplicit-fallthrough=3D5 -Werror=3Ddate-time -Werror=3Dincompati=
-ble-pointer-types -Werror=3Ddesignated-init -Wenum-
-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable=
- -Wno-packed-not-aligned -Wno-format-overflow -Wno-format-truncation -Wno-s=
-tringop-truncation -Wno-override-init -Wno-
-missing-field-initializers -Wno-shift-negative-value -Wno-maybe-uninitializ=
-ed -Wno-sign-compare -Wno-unused-parameter -g -fdebug-prefix-map=3D/build/r=
-eproducible-path/linux-7.3.6/=3D -
-I/build/reproducible-path/linux-7.3.6/kernel -Ikernel    -DKBUILD_MODFILE=
-=3D'"kernel/ucount"' -DKBUILD_BASENAME=3D'"ucount"' -DKBUILD_MODNAME=3D'"uc=
-ount"' -D__KBUILD_MODNAME=3Ducount -c -o kernel/ucount.o
-/build/reproducible-path/linux-7.3.6/kernel/ucount.c =20
-In file included from /build/reproducible-path/linux-7.3.6/include/linux/ma=
-th64.h:8,
-                 from /build/reproducible-path/linux-7.3.6/include/linux/ti=
-me.h:6,
-                 from /build/reproducible-path/linux-7.3.6/include/linux/st=
-at.h:19,
-                 from /build/reproducible-path/linux-7.3.6/kernel/ucount.c:=
-3:
-/build/reproducible-path/linux-7.3.6/include/vdso/math64.h: In function =E2=
-=80=98__iter_div64_u64_rem=E2=80=99:
-/build/reproducible-path/linux-7.3.6/include/vdso/math64.h:33:17: error: im=
-plicit declaration of function =E2=80=98OPTIMIZER_HIDE_VAR=E2=80=99 [-Wimpl=
-icit-function-declaration]
-   33 |                 OPTIMIZER_HIDE_VAR(dividend);
-      |                 ^~~~~~~~~~~~~~~~~~
+> /build/reproducible-path/linux-7.3.6/include/vdso/math64.h: In function =
+=E2=80=98__iter_div64_u64_rem=E2=80=99:
+> /build/reproducible-path/linux-7.3.6/include/vdso/math64.h:33:17: error: =
+implicit declaration of function =E2=80=98OPTIMIZER_HIDE_VAR=E2=80=99 [-Wim=
+plicit-function-declaration]
+>    33 |                 OPTIMIZER_HIDE_VAR(dividend);
+>       |                 ^~~~~~~~~~~~~~~~~~
+>
+> I assume it's the result of a bodged backport.
 
-I assume it's the result of a bodged backport.
+Thanks, missing backport of commit c1b910b270fee893 ("vdso/math64:
+Use OPTIMIZER_HIDE_VAR() in __iter_div_u64_rem()"), reported to Greg.
+https://lore.kernel.org/all/20261130091652.1797360-1-geert@kernel.org/
 
-Adrian
+Gr{oetje,eeting}s,
 
-> [1] https://buildd.debian.org/status/fetch.php?pkg=3Dlinux&arch=3Dm68k&ve=
-r=3D7.3.6-1&stamp=3D1795562759&raw=3D0
+                        Geert
 
 --=20
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer
-`. `'   Physicist
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k=
+.org
+
+In personal conversations with technical people, I call myself a hacker. Bu=
+t
+when I'm talking to journalists I just say "programmer" or something like t=
+hat.
+                                -- Linus Torvalds
