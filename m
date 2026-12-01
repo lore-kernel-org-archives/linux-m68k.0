@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163019;
-	b=GXWRI7RqUylGL/e+flMmd9ddubzD3V9yCiqndBgZ16DqZfo3xyphXs5/qQV0v9A9K8Uv
-	 hUHuyVCtL97PItQHemglWzxyhxeApnlSuU7vGgKv0ExSMpDhrrp8VzooQwetcnlCrm/bW
-	 OvZuQAdjrpjfamwdZ6g0XH5lWo0+UE4iHNkyy54Y1n5Fjl0eZqFKw5xWZk2dCkbzBOPhp
-	 UhymUsVDNu9sTYW+YQFYDzmK6+FJdRjTQwA6sGwZtkBxEZy5/XgCtLgv72qbdVmbVdEs2
-	 0TsVJOj0xS0aRBHOJ7orNbIuq3bWzQd5KY9nt6vFT9JAOT3Y+IzSnK1lu4RCt02AQjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163019;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796163060;
+	b=27woLObFTAJsxiL0NYc9uVBZDhu+SrJLXyq6gTZkXu+IuMYlHX07xekEqNsUPKuU46Zk
+	 d6kPRNEE4MFyWpwl/38WKDZHHd3cGuljM1GfScNZVUjqoZneb3QnnoZ8UvOYIgJ1ERBrr
+	 66q2yFbEUtw4Y4OkgFi0CQbgeMKBZI9zT7fDX3R5SwnweVgiBWcy5rBmq/Qf5DJBUNqDf
+	 kr8powP9I6aRxX8d3CZwt+9gwcSz1tD7OWkjwAV/JTovYdrSoORZsb5k7AGkkp2HyBi+E
+	 s3+yMK7NUnNv+4fHbmNi9yqVaglu7QRtoFH7YgqGZO62wxytcRW78gqaP+geFsE6ZUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=4R6gUEKx7ulRCWksY8hEGjP7NzQtwEI3VKJ24QM1i1A=;
-	b=V8ZGjO4/rRhlyd5oyY8HvZCwYwfY018gWz7GYo5p/FRborhQ2+woB6CAZFHGaJA6AXiq
-	 bv3Qrmly6kcFIu04WXmzCsCLkRn+9JoD7DWjSEFN5RSyk1dGYlYtrbyn3Dx0exYq5JNel
-	 grxI685Dt+MGkklzV+qwQGNu/+8YuLCipeDKtujr/sWOShF4spu7wlTvc32RYKjPu/H8/
-	 5CZLMdYueietsLRxqC+A1AuZeRhKzZKiukwG5ohY/anfFrg8D26yCgloiGvDC3tIRNaC+
-	 iMOUpHUSRPAWhjydCdM+nZ+kO6EnkAfEnxRh/TswWsMpP9JlCq/P2vMTR0uMbsrzt4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ex1BEtKk;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
+	b=ULMbkKk1kRFI4uzvPkQkCeK1pZFHhU2IlFzZXvuQacnDDEEDykp9542/y47T3tZYMuGZ
+	 Yt3Jb4NsyL2M3fG+4Af+5PNVtXSdrG2fq8Bu2PMvEgw91b/bW36sPSVYZMfjgj6YZXNFu
+	 An32Y769vqByqy/D8Oskx7zmN+qj22iJYcMNnDVDk4dvNn3PUKGceZ9S7NdK4hhicpuvH
+	 ueXRIvNmCGqPyHy3MiDK86Q0ajzjfznphUVwApQiBdTJETUcEtiGJXxGivycflspWGb62
+	 WtteaIm+zLnbZF6Q0UbGUaAroJCt/pe54BwRJuO0NH3Oh0y+snaO2f35+b3sMALRFQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Wn7equpU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8D4606A325
-	for <linux-m68k@vger.kernel.org>; Tue,  1 Dec 2026 22:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8D4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B491606A320
+	for <linux-m68k@vger.kernel.org>; Tue,  1 Dec 2026 22:10:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B491606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ex1BEtKk
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so20118161c88.0
-        for <linux-m68k@vger.kernel.org>; Tue, 01 Dec 2026 14:10:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Wn7equpU
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5b910c838so2665098c88.1
+        for <linux-m68k@vger.kernel.org>; Tue, 01 Dec 2026 14:10:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796163058; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XIUgyPBA/565i3UZSiXAgJvxLnnFve/s1qilkWk9clLMiJwHSh6FlaYvPe0VhrKpvW
+         9XZZ37Aa0E1L++mdi12RaNv+TGzbFt8JZ94H+jeWPbq8WfFdCOTlmy55sneCJpiYC5fn
+         7qf87Zsz94+55wpQUgrx0DlD/ddN78B/zYhW3GwtDWRDnjw/I12hZR9YGrANiNYtEWxm
+         HA1mVNxK5xU1bV/cQyCBI+8tuxuKnHwT5K2oi3ltZrWnXh9qRWrRAjtBGP3zsKG8dWHj
+         +jPVglMLIWm8lUDrYVKMgiCMPIQK2QcnDBnwXIttLiyYVi9IuH6o4uIQpdz/d6SrWg6i
+         sHgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
+        fh=3fcynVu9LYPGv4x8C9RTUE2bGvERHx1bZnNFor1UUDk=;
+        b=OjSJ+phwGwymKfj41PCsimuLDw0dhsmbhHbRmDqh/5gU/xJt6SEsGUWBNpztD0fR/b
+         kSHvMqLuZlijS3D/dEeG7v4WeO+AtWT4hfPb1y481cnMVpTJihnc5GxkJOkqIyOqmx2G
+         QLNZMPkV4T+lv8dTpsETdIRYWeos5ZV9c2XsOM5uv/GnJq9zcKKNRAzM+AHGNKCnir/g
+         jXEtoJo3j7UJgDe1dsftjr03ZbMBYl/vtdnrAxqE8DZvYabR5W8oeEffUfoeb34gNgWf
+         onnidduYRkuBocb87JyLU0BkDLnDqsQR6jxFCYrrRAbGFYMrUAWdQHZ6jve16uuSG0rG
+         Af5w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796163018; x=1796767818; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4R6gUEKx7ulRCWksY8hEGjP7NzQtwEI3VKJ24QM1i1A=;
-        b=Ex1BEtKkE5AOdCQlQYdSXXyAH4u/pxWQE3aWn2Fpl/FDJzrJkziUK1iW4J5mTG9xWM
-         X7buiY+0pXQbrAKZ8kOs5RmubbKyGY13GE0aZyLGi3Yiz5qnnr4WyMYjRWqOj/Grbtyz
-         AdId9R5SXSP+4BKYk6LQ+OyJ8f3+YVvXkyd26tTTAzvep4JvngE2cQ5Km14wjUAtXYsq
-         MVeKw6StMcdCwid+3TGwpY3jwoKr0GK0PnaQt3apbtO53zQMMVus5T5TsXjEn5h4x+Rh
-         OaIyar4BAoAcvVXtyQPccPr2YrusPXiigqDUb9CdTrkdr4sRbqsvSUbUDIfRR2qdZW4f
-         qPSw==
+        d=0x0f.com; s=google; t=1796163058; x=1796767858; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
+        b=Wn7equpUW6JWNpjUZlhsqiijLVg5JI7enKImMTBbUlKSlTu5+ZNo8gA9t0yZ188vVp
+         MERtP9Nlw9Qox37P035zfqYWQKjm9YHhPpcXFKQok9LZIwdbkTZDiZ99SFqHORGQQ0wU
+         b4EDhD3KHIvTQ3dLAXuf09hxMkLoFAoLXmhXk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796163018; x=1796767818;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4R6gUEKx7ulRCWksY8hEGjP7NzQtwEI3VKJ24QM1i1A=;
-        b=aKbuSI6X1NwB7eydwJaoDZr1EO6aqD4jUpsHgHSBAKZw4pQHkRD5rFVzY53SivXVAR
-         rwM2k/JyQyNW7Udmpc+MmcEKTXKSsGNi0vWzym4rvMkYNWk+oY0BRM7wDz/nwKXMZKhD
-         FbFRkve+YXCI8vhIMBMxuzsHy9Rw/Wp/rJVFtWM5DzAXZqMXqRMt6+klrnFjrY6viDAP
-         Txz3C+Uo6AYvTRw3KoCH2wqz09DmWJy2PEW8QyIhk7l16agboLItoexWpcUfvX+P5R05
-         ZdaGLIlYSPvBlrJAmzecRyqW5ssxWLlU6deDlRVHeIpCdmXq4xn20u1nGgUR5olecfCF
-         Qkmw==
-X-Forwarded-Encrypted: i=1; AL+hErE/n3hsNj8V4l7ObKC1kI6NLBA7Xx+O+d1BOdvwFbtye/Utuk/sgx0LPpA42ECkblVfBVIajDYiwq7+@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j0tXLGycuIWa68XCEYnHJInwwKfCZYaItLssprIOQPYwt2YbL
-	TJnnHUJbOSJYarHxfWM+1GylSVvEKpb0Kjt8hy8t4ovkVEzEOst+8/22
-X-Gm-Gg: AZFdTZdOuoOT/uZWFVSi1x/bM8TtxN17Q9ZKui2A5K6WBYm/eWaesibFo9hw5hy21xs
-	85LMUBgH8fo1QnlD+YVeetJuVTbbwGoPwvRGhTCUF/g/yl+OutpNll5cmjlLPoyQGAn8lun4zVp
-	sJ8716zLD32n6+cIAedvMCG73LEjWwaJYXXji6qCXLvtztofvyQKjO8TGAQ8QYMWqdkQ/5ovTBs
-	g7A59GX6ccFwyUsCJkCKRU+yolpX2RKbyiKhrHzhYLer/e8MukmotHlCAAy1Xz1Di1Ih28GuXBB
-	/+Ckfzp99DerkVrG5EsDimSjCGHhH2YGfFhmfJmlCaaEoYh0q1BzhcLeTxAevJ/1fJ94GPzVJSJ
-	hlgwRsErL3VNib5xlM4ZZN/g5/Qda5LxRkjzGnYIICMcpI71xFeocaT8IuZQ8nMPM70UM5I9pkP
-	LtdV9cX0jk/ZErzHbrovueUsCDsfR6xaS3sAY6dZV1kexApTJSWh175dDJChFLgH73x8jPwNejJ
-	U0MV7NDu34kp7GhDf1cozQ8U6BtClTqatKN4Q6kDosV8yFDlNF6fysRtla1At1lRDhZ8onG1Nvg
-	SQ/czXl6Pn5+iBrKLWRVVTSwcuEMkoWmHgIHfMBBGv0uFB747yQNsW80wkVitYHj3TOS
-X-Received: by 2002:a05:7300:a986:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-386c6e458eamr30965261eec.3.1796163017858;
-        Tue, 01 Dec 2026 14:10:17 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2b2:524a:9b40:57c6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm48425085eec.4.2026.12.01.14.10.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:10:17 -0800 (PST)
-Date: Tue, 01 Dec 2026 14:10:16 -0800
-Message-ID: <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: linux-input@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-m68k@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-In-Reply-To: <20261201164021.1170152-1-linux-dev@morknet.de>
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
+        d=1e100.net; s=20260707; t=1796163058; x=1796767858;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
+        b=pVcI0/saniy2yFfiN0sh4PNdFQ5SD8v0fEAnPILpzK/fw2ZhemU8mUgmBcapcMxCgX
+         JmBhHosNYKbVAREEvY/J1zezZbEvHCiD1vczKx95KGkgohU+YbssWKxyMQkbYdr/dnnt
+         aGMzhFrzvAFjbnzQ3HEhPTwMmHw+yMXfZnd6Gh36zM64ynjuH1iQ0k4//6kBMAn6/Hcj
+         QIi02Y0EeRXMrlJQrd37cZmK0zJ4rQJckgGqUzfvFYgQhtDxMtLC6E85m1pdFgPzb2IN
+         L/KOP7vZG67YiSq2ET8PpMS/8zOneprNe4bAagcTTp3HvweOuaSEsJFl5nve1rdt3B4a
+         z72A==
+X-Forwarded-Encrypted: i=1; AL+hErG64gidXO15JdSDUjBQ4cm5HjuJO5i0Df2AGrM9AN6exulUXdrvPld6Gg6pWZspNYUwLw+ffIH9lPFm@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bRl14tEsFuBjkJEEYsJMgYrXbwzR6fRUO7rZiZhTGRfTWF35m
+	MAQVvvPsuFK7SmrNdlpmqAKm0k9s/eIMlJCOymSTqGxfzLaaI2M+db6cyGFSm5Q7MbLDTAeOUXo
+	JO8JVblZGoGJagqp3MlVfE2R5LBR1fAK5LPsgLsB6XQ==
+X-Gm-Gg: AZFdTZdDXnkzy2MFXatS5yUQ6Hr0OAX5zID3NacETrOxZ1DVDwnyD9mQz13zqGIDYBA
+	j+5byF+XzvCLSmTrdB8asvkauhloOeueZ+BVzOjJI0q5OW1c3avE7Y2XGV0/dvOw6AZG7wPOriy
+	a4+cXsHUaPq6okpo/ti+bHjskMvQpwIKHayxq0swiwhnv1utqELVTeRpcEr9VgHU02QdUbgI4Ks
+	80PVdcXaWWw7egx9Jyw/shj9aNgaSP3HhfkADGPGz3RBCP4siswGqZXq0N5IZYkNnGj7hHJPzNv
+	Z/cnWXxnsYAf6OfOoKdA5g/S5nxlYoCqELCIMCp/nW/FTZ9p4x6fNm/T90WOYTMCMHHy6Q/5ngF
+	ScqxvkjHN5uhIrgtdeOzaFy+rwX+usKUp0Xn56/5e
+X-Received: by 2002:a05:7022:ea8d:b0:1ae:59d6:91d7 with SMTP id
+ a92af1059eb24-1b5568eebafmr33825097c88.40.1796163058024; Tue, 01 Dec 2026
+ 14:10:58 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -101,42 +100,32 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+In-Reply-To: <20261201164021.1170152-1-linux-dev@morknet.de>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Wed, 2 Dec 2026 07:10:46 +0900
+X-Gm-Features: Aa3M54r9puh2RZnGbrk9pWr_UYeybop54jPV4RC1s0r9MZcToC01ooS1eCp-fOg
+Message-ID: <CAFr9PXkFaigV91hEAigLa+pgVV_52SyvxHPLCFM=DLY-Ht4r+Q@mail.gmail.com>
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+To: "Steffen A. Mork" <linux-dev@morknet.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
 Hi Steffen,
 
-On Tue, Dec 01, 2026 at 05:40:21PM +0100, Steffen A. Mork wrote:
+On Wed, 2 Dec 2026 at 01:40, Steffen A. Mork <linux-dev@morknet.de> wrote:
+>
 > Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
 > input_report_key(). As a result incorrect key codes were transmitted to
 > libinput and the input event framework, while a remapping was
 > simultaneously being performed for the VT console via
 > amikbd_init_console_keymaps().
->
-> This patch corrects the transmission of these scancodes by ensuring that
-> the proper Linux key codes are passed to input_report_key() instead.
-> Consequently, the remapping for the console is no longer necessary.
->
-> The Atari keyboard driver atakbd.c served as a reference for implementing
-> this fix.
->
-> Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-> Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3000
-> Fixes: 5fa28ea42f28 ("[PATCH] m68k: restore amikbd compatibility with 2.4")
-> Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
 
-Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
-console keymaps working, and Roman Zippel pushed back against switching
-to standard Linux keycodes when this came up again in 2007:
+I had he same-ish patch in my tree. For me the keyboard mostly worked
+but pressing ESC sent F10 or something instead which made it
+impossible to get into the menu for Quake and play the game :).
+I pulled your patch and tested Quake still works so:
 
-https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
-
-It has been the driver's behavior for 20 years now and changing it will
-break setups still using existing Amiga keymaps. Unless Geert wants this
-change, we should leave the driver alone.
-
-Thanks.
-
--- 
-Dmitry
+Tested-by: Daniel Palmer <daniel@thingy.jp> # Amiga 4000
