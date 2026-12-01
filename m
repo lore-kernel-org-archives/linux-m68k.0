@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796163060;
-	b=27woLObFTAJsxiL0NYc9uVBZDhu+SrJLXyq6gTZkXu+IuMYlHX07xekEqNsUPKuU46Zk
-	 d6kPRNEE4MFyWpwl/38WKDZHHd3cGuljM1GfScNZVUjqoZneb3QnnoZ8UvOYIgJ1ERBrr
-	 66q2yFbEUtw4Y4OkgFi0CQbgeMKBZI9zT7fDX3R5SwnweVgiBWcy5rBmq/Qf5DJBUNqDf
-	 kr8powP9I6aRxX8d3CZwt+9gwcSz1tD7OWkjwAV/JTovYdrSoORZsb5k7AGkkp2HyBi+E
-	 s3+yMK7NUnNv+4fHbmNi9yqVaglu7QRtoFH7YgqGZO62wxytcRW78gqaP+geFsE6ZUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-	b=ULMbkKk1kRFI4uzvPkQkCeK1pZFHhU2IlFzZXvuQacnDDEEDykp9542/y47T3tZYMuGZ
-	 Yt3Jb4NsyL2M3fG+4Af+5PNVtXSdrG2fq8Bu2PMvEgw91b/bW36sPSVYZMfjgj6YZXNFu
-	 An32Y769vqByqy/D8Oskx7zmN+qj22iJYcMNnDVDk4dvNn3PUKGceZ9S7NdK4hhicpuvH
-	 ueXRIvNmCGqPyHy3MiDK86Q0ajzjfznphUVwApQiBdTJETUcEtiGJXxGivycflspWGb62
-	 WtteaIm+zLnbZF6Q0UbGUaAroJCt/pe54BwRJuO0NH3Oh0y+snaO2f35+b3sMALRFQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Wn7equpU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796164837;
+	b=3s+dE13GB70LY2MlumP6JcoQd+JsVA00TprxcGh7HsfGP00UaWDq+uWPFehs4PMv6mCn
+	 bO9gQSd+2eSj5g5R1O9hQG2LOvmu36Yb+tWLK0B8KgOVF3p+D5ZUk0TE+gNgyTsvdhdZ/
+	 wyEVM2HyM4rklyFyo/VhnNcyB3nBngIZKuPcaalZia4GjNuXv6czITtRIdIOrdNzSEqda
+	 KUzeZabC8SrzF7V/mDw8RrozbuRvdcCjubXbBIuFAh9PFMxaeFt3coHmuLaIgI6LHKfPC
+	 0u7ztP5JMH53THdbGxPYi3M8QkwXNIDRaSyfE6dgbnI7fqYRe/ctG8IwE9FSNXc47gQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164837;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=6yhSOQzWB7G/16+J6J9tsTVqEoa0QggjZEJbzFjPwQI=;
+	b=eGqQ6a4u6aAGLyImF2/EFEcexX2wXW3mri4/Q61l6Ak31XPGfYAdO2p1iGGQ5Zm9WXZ8
+	 zPxJmSTiFSNQGhYK8Aa7u4zoB+GSOqLtu7lmUMZFqBlNKq3DmyHYdS78vGZRkVrEUnAJH
+	 0NdyvxfShbSrRUn+reKSvjEryqdN7O2J2XC8HlAoRwiY2BsAppqlVK4eBHivlroMo4Baq
+	 +tZWlC9ewB4w1a0mzAKBCOpwLk08aCJkICTtcIpZBbaNsNohJEwMR2Zo9Wpq10m41cSmz
+	 MFhNECrtncQINxfZ6X39fwNVykelbJiu80GfCHXzPk5j8xuE8r7yhXnPHr962uVAATw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel-space.org;
+	spf=pass smtp.mailfrom=kernel-space.org;
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=INRFO95f;
+	arc=none smtp.remote-ip=46.38.245.6
+Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B491606A320
-	for <linux-m68k@vger.kernel.org>; Tue,  1 Dec 2026 22:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B491606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D680606A332
+	for <linux-m68k@lists.linux-m68k.org>; Tue,  1 Dec 2026 22:40:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D680606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Wn7equpU
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5b910c838so2665098c88.1
-        for <linux-m68k@vger.kernel.org>; Tue, 01 Dec 2026 14:10:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796163058; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XIUgyPBA/565i3UZSiXAgJvxLnnFve/s1qilkWk9clLMiJwHSh6FlaYvPe0VhrKpvW
-         9XZZ37Aa0E1L++mdi12RaNv+TGzbFt8JZ94H+jeWPbq8WfFdCOTlmy55sneCJpiYC5fn
-         7qf87Zsz94+55wpQUgrx0DlD/ddN78B/zYhW3GwtDWRDnjw/I12hZR9YGrANiNYtEWxm
-         HA1mVNxK5xU1bV/cQyCBI+8tuxuKnHwT5K2oi3ltZrWnXh9qRWrRAjtBGP3zsKG8dWHj
-         +jPVglMLIWm8lUDrYVKMgiCMPIQK2QcnDBnwXIttLiyYVi9IuH6o4uIQpdz/d6SrWg6i
-         sHgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-        fh=3fcynVu9LYPGv4x8C9RTUE2bGvERHx1bZnNFor1UUDk=;
-        b=OjSJ+phwGwymKfj41PCsimuLDw0dhsmbhHbRmDqh/5gU/xJt6SEsGUWBNpztD0fR/b
-         kSHvMqLuZlijS3D/dEeG7v4WeO+AtWT4hfPb1y481cnMVpTJihnc5GxkJOkqIyOqmx2G
-         QLNZMPkV4T+lv8dTpsETdIRYWeos5ZV9c2XsOM5uv/GnJq9zcKKNRAzM+AHGNKCnir/g
-         jXEtoJo3j7UJgDe1dsftjr03ZbMBYl/vtdnrAxqE8DZvYabR5W8oeEffUfoeb34gNgWf
-         onnidduYRkuBocb87JyLU0BkDLnDqsQR6jxFCYrrRAbGFYMrUAWdQHZ6jve16uuSG0rG
-         Af5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1796163058; x=1796767858; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-        b=Wn7equpUW6JWNpjUZlhsqiijLVg5JI7enKImMTBbUlKSlTu5+ZNo8gA9t0yZ188vVp
-         MERtP9Nlw9Qox37P035zfqYWQKjm9YHhPpcXFKQok9LZIwdbkTZDiZ99SFqHORGQQ0wU
-         b4EDhD3KHIvTQ3dLAXuf09hxMkLoFAoLXmhXk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796163058; x=1796767858;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-        b=pVcI0/saniy2yFfiN0sh4PNdFQ5SD8v0fEAnPILpzK/fw2ZhemU8mUgmBcapcMxCgX
-         JmBhHosNYKbVAREEvY/J1zezZbEvHCiD1vczKx95KGkgohU+YbssWKxyMQkbYdr/dnnt
-         aGMzhFrzvAFjbnzQ3HEhPTwMmHw+yMXfZnd6Gh36zM64ynjuH1iQ0k4//6kBMAn6/Hcj
-         QIi02Y0EeRXMrlJQrd37cZmK0zJ4rQJckgGqUzfvFYgQhtDxMtLC6E85m1pdFgPzb2IN
-         L/KOP7vZG67YiSq2ET8PpMS/8zOneprNe4bAagcTTp3HvweOuaSEsJFl5nve1rdt3B4a
-         z72A==
-X-Forwarded-Encrypted: i=1; AL+hErG64gidXO15JdSDUjBQ4cm5HjuJO5i0Df2AGrM9AN6exulUXdrvPld6Gg6pWZspNYUwLw+ffIH9lPFm@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bRl14tEsFuBjkJEEYsJMgYrXbwzR6fRUO7rZiZhTGRfTWF35m
-	MAQVvvPsuFK7SmrNdlpmqAKm0k9s/eIMlJCOymSTqGxfzLaaI2M+db6cyGFSm5Q7MbLDTAeOUXo
-	JO8JVblZGoGJagqp3MlVfE2R5LBR1fAK5LPsgLsB6XQ==
-X-Gm-Gg: AZFdTZdDXnkzy2MFXatS5yUQ6Hr0OAX5zID3NacETrOxZ1DVDwnyD9mQz13zqGIDYBA
-	j+5byF+XzvCLSmTrdB8asvkauhloOeueZ+BVzOjJI0q5OW1c3avE7Y2XGV0/dvOw6AZG7wPOriy
-	a4+cXsHUaPq6okpo/ti+bHjskMvQpwIKHayxq0swiwhnv1utqELVTeRpcEr9VgHU02QdUbgI4Ks
-	80PVdcXaWWw7egx9Jyw/shj9aNgaSP3HhfkADGPGz3RBCP4siswGqZXq0N5IZYkNnGj7hHJPzNv
-	Z/cnWXxnsYAf6OfOoKdA5g/S5nxlYoCqELCIMCp/nW/FTZ9p4x6fNm/T90WOYTMCMHHy6Q/5ngF
-	ScqxvkjHN5uhIrgtdeOzaFy+rwX+usKUp0Xn56/5e
-X-Received: by 2002:a05:7022:ea8d:b0:1ae:59d6:91d7 with SMTP id
- a92af1059eb24-1b5568eebafmr33825097c88.40.1796163058024; Tue, 01 Dec 2026
- 14:10:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=INRFO95f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
+	s=s1; t=1796164814;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=6yhSOQzWB7G/16+J6J9tsTVqEoa0QggjZEJbzFjPwQI=;
+	b=INRFO95fMkWFvmDvKnckmAIzzJH6itp9pt3J6WilYpZB6J/6KHFjv6U/+KHKNJMO9KWvxq
+	qVQQS+eT9BCp4+T7JW5YSFzlLjD3+i5m9MdgNo4reh4P2JrqbpEKLCqYUOFMeeTEmzrmFv
+	dr0okM9JDGaKbHblW37eTTRvt9JnWUE=
+Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
+	by oreshnik (OpenSMTPD) with ESMTPSA id 67426e44 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 22:40:14 +0000 (UTC)
+From: Angelo Dureghello <angelo@kernel-space.org>
+Subject: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
+Date: Tue, 01 Dec 2026 23:40:11 +0100
+Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -100,32 +58,78 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
-In-Reply-To: <20261201164021.1170152-1-linux-dev@morknet.de>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Wed, 2 Dec 2026 07:10:46 +0900
-X-Gm-Features: Aa3M54r9puh2RZnGbrk9pWr_UYeybop54jPV4RC1s0r9MZcToC01ooS1eCp-fOg
-Message-ID: <CAFr9PXkFaigV91hEAigLa+pgVV_52SyvxHPLCFM=DLY-Ht4r+Q@mail.gmail.com>
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDQAyF4VeRrA048QL2VcTF6MQ2ihcm0yqI7
+ 95pXX4Hzn+CshdWeCQneP6IyrpEmDSB/mWXJ6O4aKCMKkOZwV02nBQ1zNZPhG62OMiBVNiyzk0
+ 3VI4gnjfPcf6Hm/a2vruR+/CrwXV9AabyeLZ6AAAA
+X-Change-ID: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
+To: Geert Uytterhoeven <geert@linux-m68k.org>, 
+ Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
+ Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>, 
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
+ dmaengine@vger.kernel.org, imx@lists.linux.dev, 
+ Angelo Dureghello <angelo@kernel-space.org>, 
+ Sashiko AI Review <sashiko-bot@kernel.org>
+X-Mailer: b4 0.15.2
 
-Hi Steffen,
+Fix a group of Freescale ColdFire edma-related issues.
 
-On Wed, 2 Dec 2026 at 01:40, Steffen A. Mork <linux-dev@morknet.de> wrote:
->
-> Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
-> input_report_key(). As a result incorrect key codes were transmitted to
-> libinput and the input event framework, while a remapping was
-> simultaneously being performed for the VT console via
-> amikbd_init_console_keymaps().
+This patchset has been driven from the following error:
 
-I had he same-ish patch in my tree. For me the keyboard mostly worked
-but pressing ESC sent F10 or something instead which made it
-impossible to get into the menu for Quake and play the game :).
-I pulled your patch and tested Quake still works so:
+[ 5.520000] fsl-dspi fsl-dspi.0: DMA tx timeout
+[ 5.520000] fsl-dspi fsl-dspi.0: DMA transfer failed
 
-Tested-by: Daniel Palmer <daniel@thingy.jp> # Amiga 4000
+A sequence of issues was causing it:
+- ColdFire mcf54415 dma support has been disabled since couldn't work
+  properly, due to the default ACR registers setup to have a fully
+  cacheable (non-coherent) DDR memory,
+- as a consequence, fsl-dspi and other drivers using mcf-edma driver are
+  not working anymore (error above, and other similar),
+- additionally, some other issues preventing edma driver to work has
+  been fixed (some reported by Sashiko, except for the last patch of the
+  serie).
+ 
+Together, some minor adjustments in the architecture (m68k) area has been
+done for the proper "edma fix" purpose. 
+
+Important note:
+this patchset has been developed over (and depends from) the patch:
+Greg Ungerer <gerg@linux-m68k.org>
+m68k: coldfire: fix non-standard readX()/writeX() functions
+
+Link: https://lore.kernel.org/all/20260907134037.1855408-4-gerg@linux-m68k.org/
+Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
+---
+Angelo Dureghello (10):
+      m68k: add DMA global pool config
+      m68k: add DMA global pool setup
+      m68k: mcf54415: add defines for DMA global pool
+      m68k: mcf54415: add DMA global pool initialization
+      m68K: mcf54415: rename mcf edma clock name
+      m68k: mcf54415: align device name with clock name
+      dmaengine: mcf-edma: enable edma clock
+      dmaengine: mcf-edma: fix wrong BIT() usage on u64
+      dmaengine: mcf-edma: fix wrong error handling
+      dmaengine: fsl-edma: fix missing big-endian swap
+
+ arch/m68k/Kconfig.cpu            | 14 +++++++++++++
+ arch/m68k/coldfire/Makefile      |  2 ++
+ arch/m68k/coldfire/device.c      |  2 +-
+ arch/m68k/coldfire/dma.c         | 30 ++++++++++++++++++++++++++++
+ arch/m68k/coldfire/head.S        |  5 +++++
+ arch/m68k/coldfire/m5441x.c      | 11 ++++++++--
+ arch/m68k/include/asm/m54xxacr.h | 21 ++++++++++++++++----
+ arch/m68k/mm/kmap.c              |  5 +++++
+ drivers/dma/fsl-edma-common.h    |  6 +++---
+ drivers/dma/mcf-edma-main.c      | 43 +++++++++++++++++++++++-----------------
+ 10 files changed, 111 insertions(+), 28 deletions(-)
+---
+base-commit: 4977160ce4ad297800e5243d1fb4b1d96d66d8fc
+change-id: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
+
+Best regards,
+--  
+Angelo Dureghello <angelo@kernel-space.org>
+
