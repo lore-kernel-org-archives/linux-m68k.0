@@ -1,54 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164849;
-	b=d+KZbOhpNmTeLWISfDMma4Vy+55HIRreB7a5PXl2IIJ1sBCBK9XMu1KGLdcUv1fDgBcf
-	 ALLh4IHMKEcKy8dRQvNCB7uSxqYxmtJlX7/6jEwGKKnAPZOoojAzYWy77PvO9qWyblxFX
-	 9eP0HhXOrzR1M6vlZSneXamcP5AprOHgo15wx++GKZg1Td46xcd8GctmuQgNBFpkYbBJu
-	 IdxvImzqiynLMbRsEFKbU64CtgljejVvVCdUCZeyxyPN7/Oudqn7/gxuYff3qF6/Hyl+P
-	 8dEq40lYDsTpizu20qz1Ur4fk3NrPi8rx0BJBiMgWwtVn2oc+XUYFywX1ku0wK9cISQ==
+	t=1796167014;
+	b=D/JyUUYyKl/cygLINAQsYejXeVbktl1jZ11T8TVFrd8W5t/5lFsFZXbsqWhg5BlG3fDh
+	 vRDIkpq+kS4x9M+x/T/H7JFuk8bmhv8JVBIKMThUeO1Hnm1dAOwnRl3gZVgb23hk1kHXR
+	 iYIRX5sh2EJcQiX276ooZFYxbI/W4c25i6yGi3R4WL17YCmLzzFW8e3EMqejqnP/rIpCZ
+	 s4Nozxvd3bGThXDg5W2PkyoVbRhrPQd1sn7tbP3FTOZMAZLd315K0i0jkcQ8MMGi26Zmr
+	 jWwFWpxDA6K6Hrx16YbnNaYgR2a1zOuiI2T8YxztRayDv92oso+Uu2iM3MMyeFOCyng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164849;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=/fwlxXxyO1Gf6UDqEInGZNcAxqtZhejvREg69VNxaMM=;
-	b=dKkuzwhuS0mmcSqkOwFkQIm0ZJTjx8Jzid9fw+zG8Rdk34Q1w4ULTouMf3U+l6J/i3jN
-	 y2oz00smbgnqXZrX1tmA4hd3q+C2FBMkDgTuHt2Bazbdh742/0nVMlTgc1uHOn1D9K17R
-	 TRyw7fDRyYNyvwYS+dw7xJbtaOBO5u83O0Uo5/wKzGLHOKdYtIatw/DdFNtmMbjj+ds/p
-	 PMLs2p5C+jCIEr//Ql1eNr28FxT0dJviAk59b06xREuJPtFpFg7zAy5cakcA0qDdCziQw
-	 lokZo4DmfZRhyF6m7Pkmq219tpt7rx/F872k4RIdu+SKkNB0aoGzGAfTYHyxIKBry9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167014;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=N6RGsdzehr7pXyejaq+vXQ9o8jnzM/iqO1MMWMU1r8s=;
+	b=04o4w4sTEv5Zs3aezWiEqLcRWqnCwoz6HSk5niuMjCFMCrHzSOQ3GTL2hFYCftd6oWv2
+	 NmKZmIYdjblEAe3A88LLlDx6Gx7VSqLzCwZdKt4HYX6Z+DJfBYZ/QDWtb7ClzN3w1mlBT
+	 Hh92wjb43J0yy+HrnW41ERpUTWucRhPuqqKRTcJsP3V170v91uv8iaFbnHojOWr0rZjmx
+	 HjGKw8pCrGXq6cjjRdrEiMk05S0D47Pj17nna2YPlZxLZiSTlS448JL4KkLYYA5YsInAp
+	 i1yQsUPv367RTtJqSPvtdYAuVv/dF+EBa3YCOS3H6H43Jbq0Or/bPJKyrOLUQnyeRiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=e24jjukU;
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=kernel.org;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7844D606A320
-	for <linux-m68k@lists.linux-m68k.org>; Tue,  1 Dec 2026 22:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7844D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=e24jjukU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796164820;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/fwlxXxyO1Gf6UDqEInGZNcAxqtZhejvREg69VNxaMM=;
-	b=e24jjukUFtxv2XU4XZlOrXsrl+Oie5QS27jkWaxtr8Xb2kr2A5/Id9tXfyH/Tz1gMInZ+r
-	sYTX0ZciMGD6y2RDBmTlp893qBmM7wMhrOg7EEMP9mzLdbYmavmgLNN9Jupv8T+mB6R9wv
-	87MM1jDG93qWNC13VpZCt5UVbWDRDgc=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id fd5d986c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 22:40:20 +0000 (UTC)
-From: Angelo Dureghello <angelo@kernel-space.org>
-Date: Tue, 01 Dec 2026 23:40:21 +0100
-Subject: [PATCH 10/10] dmaengine: fsl-edma: fix missing big-endian swap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B788606A32A
+	for <linux-m68k@lists.linux-m68k.org>; Tue,  1 Dec 2026 23:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B788606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D09C840AD1;
+	Tue,  1 Dec 2026 23:16:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB821F00893;
+	Tue,  1 Dec 2026 23:16:50 +0000 (UTC)
+Message-ID: <b863bf5b-dc21-4537-b619-7dd29d09de96@linux-m68k.org>
+Date: Wed, 2 Dec 2026 09:16:47 +1000
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -58,49 +46,191 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] m68k: coldfire: Use the builtin fls() and __fls() on
+ ISA_A+ and ISA_C
+To: adureghello@baylibre.com, Tzu-Ching Yang <shingekinocore@gmail.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+ linux-m68k@lists.linux-m68k.org,
+ Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
+ Yury Norov <yury.norov@gmail.com>,
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>,
+ linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261123131101.639643-1-shingekinocore@gmail.com>
+ <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
+Content-Language: en-US
+From: Greg Ungerer <gerg@linux-m68k.org>
+In-Reply-To: <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-10-99748ff19937@kernel-space.org>
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
-In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>, 
- Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>, 
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev, 
- Angelo Dureghello <angelo@kernel-space.org>
-X-Mailer: b4 0.15.2
 
-Fix missing little-endian to big-endian byte swap for BE CPUs as ColdFire.
+Hi Angelo,
 
-Writing CPU iomem hw registers for native BE CPU must happen with bytes
-already ordered as big-endian.
+On 30/11/26 17:54, adureghello@baylibre.com wrote:
+> Hi Tzu-Ching,
+> 
+> it works on mcf54415/stanmrk2 board.
+> 
+> Tested-by: Angelo Dureghello <adureghello@baylibre.com>
 
-Fixes: 3f2282931f00 ("dmaengine: fsl-edma: use _Generic to handle difference type")
-Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
----
- drivers/dma/fsl-edma-common.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for testing and confirming.
 
-diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
-index cbb077e98f55..7e82b0aabc6d 100644
---- a/drivers/dma/fsl-edma-common.h
-+++ b/drivers/dma/fsl-edma-common.h
-@@ -296,9 +296,9 @@ _Generic(((_tcd)->__name),						\
  
- #define edma_write_tcdreg_c(chan, _tcd, _val, __name)					\
- _Generic((_tcd->__name),								\
--	__iomem __le64 : edma_writeq(chan->edma, (u64 __force)(_val), &_tcd->__name),	\
--	__iomem __le32 : edma_writel(chan->edma, (u32 __force)(_val), &_tcd->__name),	\
--	__iomem __le16 : edma_writew(chan->edma, (u16 __force)(_val), &_tcd->__name),	\
-+	__iomem __le64 : edma_writeq(chan->edma, le64_to_cpu(_val), &_tcd->__name),	\
-+	__iomem __le32 : edma_writel(chan->edma, le32_to_cpu(_val), &_tcd->__name),	\
-+	__iomem __le16 : edma_writew(chan->edma, le16_to_cpu(_val), &_tcd->__name),	\
- 	__iomem u8 : edma_writeb(chan->edma, _val, &_tcd->__name)			\
- 	)
- 
+> With your patch
+> Loading Environment from SPIFlash... SF: Detected is25lp128 with page
+> size 256 Bytes, erase size 4 KiB, total 16 MiB
+> OK
+> In:    uart@fc060000
+> Out:   uart@fc060000
+> Err:   uart@fc060000
+> Hit any key to stop autoboot: 0
+> 3117512 bytes read in 528 ms (5.6 MiB/s)
+> 789901 bytes read in 140 ms (5.4 MiB/s)
+> ## Booting kernel from Legacy Image at 42000000 ...
+>    Image Name:   mainline kernel
+>    Created:      2026-11-30   7:36:30 UTC
+>    Image Type:   M68K Linux Kernel Image (uncompressed)
+>    Data Size:    3117448 Bytes = 3 MiB
+>    Load Address: 40001000
+>    Entry Point:  40001000
+>    Verifying Checksum ... OK
+> 
+> 
+> Without the patch
+> Loading Environment from SPIFlash... SF: Detected is25lp128 with page
+> size 256 Bytes, erase size 4 KiB, total 16 MiB
+> OK
+> In:    uart@fc060000
+> Out:   uart@fc060000
+> Err:   uart@fc060000
+> Hit any key to stop autoboot: 0
+> 3125704 bytes read in 530 ms (5.6 MiB/s)
+> 789901 bytes read in 140 ms (5.4 MiB/s)
+> ## Booting kernel from Legacy Image at 42000000 ...
+>    Image Name:   mainline kernel
+>    Created:      2026-11-30   7:38:38 UTC
+>    Image Type:   M68K Linux Kernel Image (uncompressed)
+>    Data Size:    3125640 Bytes = 3 MiB
+>    Load Address: 40001000
+>    Entry Point:  40001000
+>    Verifying Checksum ... OK
+> 
+> @Greg:
+> 
+> i am currently working on:
+> - dma global pool on mcf54415 + MMU, right now seems working,
+> - edma and dspi changes to be tested depending on global pool.
+> 
+> Working all over your last readX/writeX changes (including your edma
+> and dspi changes).
+> So got some patches ready, but still have the dspi tx timeout issue
+> to solve.
 
--- 
-2.56.1
+Sounds good, thanks for the update.
+
+Regards
+Greg
+
+
+
+> Regards,
+> angelo
+> 
+> On Mon, Nov 23, 2026 at 09:11:01PM +0800, Tzu-Ching Yang wrote:
+>> Let fls() and __fls() use the ff1 instruction on ColdFire ISA_A+ and
+>> ISA_C cores instead of the generic binary search in C, as __ffs() and
+>> ffs() already do. GCC emits ff1 for __builtin_clz() on exactly the cores
+>> for which it defines __mcfisaaplus__ or __mcfisac__, the macros that
+>> already select the ff1 versions of __ffs() and ffs(), so no new
+>> condition is needed. Commit a6260ef84103 ("m68knommu: add ffs and __ffs
+>> plattform which support ISA A+ or ISA C") added the ff1 versions of
+>> __ffs() and ffs() in 2008 and kept the generic fls(); the generic
+>> __fls() followed in 2009.
+>>
+>> Use the asm-generic builtin versions of fls() and __fls() when
+>> __mcfisaaplus__ or __mcfisac__ is defined, and keep the generic C
+>> versions for ISA_A, ISA_B and 68000. The bitrev/ff1 asm of __ffs() and
+>> ffs() stays, as this asm is shorter than the code GCC generates for
+>> the builtin versions of __ffs() and ffs().
+>>
+>> With GCC 12 to 16, fls() shrinks from 28 instructions to 8 or 9 and
+>> __fls() from 24 to 6. With GCC 8 to 16, the functions of each ISA_A+ or
+>> ISA_C defconfig kernel shrink in total by at least 8676 and at most
+>> 13266 bytes (scripts/bloat-o-meter -t), depending on the defconfig and
+>> the compiler. In lib/find_bit.c, only _find_last_bit() changes, from 55
+>> to 35 instructions for m5208evb with GCC 16.
+>>
+>> fls(0) still returns 0, and __fls() still returns unsigned int.
+>> __fls(0), which is undefined, now returns ~0 instead of 0. For other
+>> CPUs, the preprocessed source changes only in its line numbers.
+>>
+>> Suggested-by: Arnd Bergmann <arnd@arndb.de>
+>> Link: https://lore.kernel.org/all/dbb44e92-0bc5-449d-9e43-1f93362aa6c3@app.fastmail.com/
+>> Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
+>> ---
+>> I have no ColdFire hardware. On QEMU mcf5208evb (ISA_A+), the ffs and
+>> bitops KUnit tests pass before and after with GCC 8.3 to 16.2. In
+>> find_bit_benchmark on that machine, with the bitmaps drawn from a fixed
+>> seed so that the kernels before and after use the same bitmaps, and the
+>> executed instructions counted by a TCG plugin, find_last_bit goes from
+>> 52.3 to 38.3 instructions per iteration on the random bitmap with GCC
+>> 16, and bitmap_find_next_zero_area_off, which calls find_last_bit(),
+>> from 3302 to 2864; the tests of the other helpers do not change. The
+>> ISA_C kernels were only built, as QEMU has no ISA_C machine.
+>>
+>> Under QEMU user mode, with the kernel's flags for -mcpu=5208, 532x and
+>> 54455 and each GCC at -O2 and -Os, old and new fls(), __fls() and
+>> fls64() agree on all 2^32 inputs (fls64() in either 32-bit half)
+>> except the undefined __fls(0).
+>>
+>> The seven ISA_A+ and ISA_C defconfigs (m5208evb, m5235evb, m5275evb,
+>> m5282evb, m5329evb, m54418evb and stmark2) were built with GCC 8.3 to
+>> 16.2 before and after, with the same .config before and after. A W=1
+>> build of these seven and of twenty other ColdFire and m68k defconfigs,
+>> each with at least GCC 8.3, 12.5 and 16.2, has no new warning.
+>>
+>> The new out-of-line fls() for m5208evb with GCC 16.2:
+>>
+>> 	movel %sp@(4),%d0
+>> 	tstl %d0
+>> 	beqs 1f
+>> 	movel %d0,%d1
+>> 	ff1 %d1
+>> 	moveq #32,%d0
+>> 	subl %d1,%d0
+>> 1:	rts
+>>
+>> Against v7.4-rc1; also applies to the m68knommu and m68k for-next
+>> branches and to next-20261113.
+>>
+>>  arch/m68k/include/asm/bitops.h | 5 +++--
+>>  1 file changed, 3 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
+>> index e9639e48c6c3c..81923a9fa4494 100644
+>> --- a/arch/m68k/include/asm/bitops.h
+>> +++ b/arch/m68k/include/asm/bitops.h
+>> @@ -506,13 +506,14 @@ static inline __attribute_const__ int ffs(int x)
+>>  	return __ffs(x) + 1;
+>>  }
+>>
+>> +#include <asm-generic/bitops/builtin-fls.h>
+>> +#include <asm-generic/bitops/builtin-__fls.h>
+>>  #else
+>>  #include <asm-generic/bitops/ffs.h>
+>>  #include <asm-generic/bitops/__ffs.h>
+>> -#endif
+>> -
+>>  #include <asm-generic/bitops/fls.h>
+>>  #include <asm-generic/bitops/__fls.h>
+>> +#endif
+>>
+>>  #else
+>>
+>>
+>> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+>> --
+>> 2.34.1
+>>
+> 
 
