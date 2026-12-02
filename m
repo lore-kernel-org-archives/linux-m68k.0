@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215997;
-	b=dAoyEjFM70avumNDUoPE8rNoWOnXwWVcFrsh6vt54Dhnu72wG2XN0ip/rmxPWkw11CNK
-	 /8w1QEI5S1wW2WI/b0xqyYVvwrAkrXSEho0HzDIUjYhRhpwSZnt8ZRqD6eXSxpPyOS/Bw
-	 KvIIC+5UNs1r0dstrM+IjmAaGOw8GcojkTRjWhKi3Yb5KCEHuGuEgItLnSFiGa6MfbpNq
-	 wJW3bvZ7kqYeTx3NQWvFbnA7m1t1BLKOiAZGsTEcA3Nz13LWFdpNl9+gUC+jacKE0gQY+
-	 tOsB4LC6w801IYw8uQ4vqhaoFy191seF5n8siHIYsO/AC11t80d9CkJicNfoMbLxQcg==
+	t=1796226778;
+	b=0mKYmC4smvEyglMHwJumIMKrDfucktgqXxGViplYFzBb7ye+CqqzPiiHSSfrn0gLrZK0
+	 lmQMINpzGcKcaKZ43p86OeYP9LH7bnwrNy1LQ+ANSN1LbbmllyPVhMrwUgDZEy1gwM9yx
+	 k3w/1CPqsrqvpXt9gRw5q+fv4QQn2pCeBWW57OLChMcGkABrq8/Vek9DO9nw18RZE3nAl
+	 Fav3oY6LWcmTuCg8NhvIuMqOR2zEG6Qz54TBU5G23ahEzfGovzw6u3+LxIYvdJNMUldxz
+	 9oxnzMrfu3yvy6Nw2rl//GjhUg2mywy6UG76k808UYAS2y1syRavugq83CDCo6NKzUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215997;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
-	 X-GND-Cause:X-GND-State;
-	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
-	b=CyreC/yD1RiCvYkRYQWqkO2B5Kje5efrDjEx8cr3cfJW/1vX8RNikJIjLq+jIX+pJM+L
-	 WCkNgnIpSR5/1gfYqT6AyZ8FMnYEBA/oqvlIIMn5v1tWKUDk/VSCnzwb38NxeHQG/upxp
-	 jHu/Y29UTpwyp5fG4f1L5jNlgI9QUOR0KSLGLq/yr+LCOSIGeZcdX2aCTbgwbq0CSw+pz
-	 zbJhhSJMQJ3Pd9RA1loJeMuuAk8dbLLXG+svl3hoKrQRqlWjNQf6YbCddRWdQaawTNv/S
-	 q9yc5JumueM/sgB8Y0Q851r8JXHRl1QyP0+3juPaOzpA6587Iwt4lWT1h5HiyHvN9bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226778;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=JKcYlJMlL6/qCsfkAWghR51/IOcIRmGQcNcG6woApWk=;
+	b=dxE5DfmzEIurKqDrS0wPkuFx7uuXschWGu2x6gk/I6ae0GURawCSsnyU6LHuPqHXVeNZ
+	 Ex/rxF3vysuVPQFX1LrNbtgnUlDyzSY0vRnGGBRSOI+vs4afkGNzL+E57SH5iwHpJcEhw
+	 85EUvwQpMlGx7Ez9QqPvP/x0HD682cAspueJM7i/tpL7ZQ+Def5WqXu5ErGU/Q07G1Lti
+	 jQt4mNkBKS/JgD7IYo0LlQoyrkKEImjI8HmGrarOSdGWBCuVdDnitYh8kM7+Mqj8qE9T7
+	 1X97xmbMdpuBJPFgM9g97XaJxi7q47Fe4SKb6XU8oK/9cafeKxKMERUZ2ThkyVSJMmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoseli.org;
-	spf=pass smtp.mailfrom=yoseli.org;
-	dkim=pass header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV;
-	arc=none smtp.remote-ip=217.70.183.193
-Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=TGplEKzP;
+	arc=none smtp.remote-ip=212.227.126.134
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D668606A323
-	for <linux-m68k@lists.linux-m68k.org>; Wed,  2 Dec 2026 12:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D668606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yoseli.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoseli.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED253606A32C
+	for <linux-m68k@vger.kernel.org>; Wed,  2 Dec 2026 15:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED253606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 2053D3EC10;
-	Wed,  2 Dec 2026 12:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoseli.org; s=gm1;
-	t=1796215988;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
-	b=dZ3ywlFVEy3BuYmE6gPOQSDoHkGQKTwbtJEr1Rgh87sfOKULELMajRSRrsYyj5nNz4WR8y
-	QAPDRwPL8Ckk0mBRzmcy8YBd/AZVo6N34kvMO1yBK7VXVFKNqy8bttXkpSOyorlu2WV5un
-	i4XGjtP664BKKdez9WcKsYEsGsMBUFPXpnK16xdhMiHPLdQS7JZgrTf7sdurtK9xGwf6j+
-	27f7bThErpw2NwH5ttXRRK/EOmfTKYcrGAVsN2D33xtbsGLdp/rrlktAG9lnBbXt776fwV
-	w1mmykWaNI82higqAtmsmOgiELu8oXMaVaNbuNMsErXoUfYXZrvjXDU6/WZCSA==
-Message-ID: <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
-Date: Wed, 2 Dec 2026 13:53:06 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=TGplEKzP
+DKIM2-Signature:  i=1; m=1; t=1796226775;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PGxpbnV4LW02OGtAdmdlci5rZXJuZWwub3JnPg==;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:QC1Ew0IgwXoI4nWkZ4Syu/MgCs1N
+   J2x+o3aytegLcQbrgUdVAs+JWqRvPvZLkSZGiJg2CK5Cdiua14dzrNLAFSEe+5Z79f9xYUyadRw
+   pEZaiyY1WnWAEpbc5F/jR4X9GNfUW5jSGf7yOWaEHufvQbBLtD2+tJPPL/7oLd+3sMLakgO7BdB
+   4pesxUJtBiO89gO1YRHWR9XTnCz+iXaa0tuWNkFdcYUyIry7YhuammvkN++AgbSo791X3vokyuT
+   Mid/fFXicTB1ze38ZYSKyCjkmbwPE3oEPSEMScwQnCkIp90oy5Ngqq2cVUA9Fdyepq5ex2Yjqbh
+   poUhvGpuqT4Adw==;
+Message-Instance:  m=1;
+ h=sha256:
+   01MEklpRCd/luLLT6xKLRclnlD6g5PuBmlehDu0rErA=:
+   JKcYlJMlL6/qCsfkAWghR51/IOcIRmGQcNcG6woApWk=,
+  sha512:
+   +ax0/Ap0INQDK/un+VP/6AgMsnW2JCCEvJ0OFFIZMlVvCXXjzSyCdP5PuAsI3QUqxl2BE6JznofcDXKn82x0Pw==:
+   IH4+1oOO3v35wZRZe24MzSh/LIlstXKxPYf76t+WWjXVPrJRS4bHL5iHszeqjMIzIL1Y9mkw1Y2A8u6Cp3N+fw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1796226761; x=1796831561; i=linux-dev@morknet.de;
+	bh=JKcYlJMlL6/qCsfkAWghR51/IOcIRmGQcNcG6woApWk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=TGplEKzPAL1ixC2wOrmKQnAZvkDAM/CR7y9LSV7IYVg988s/FUHeXRmYCss7jK1f
+	 pynZrY4yEcevORx5TnMmDoFykoKwbsYWqLrIabyTQECJZryd2V8GwMrGhrOaHBGKB
+	 r3Z27qEecBaDQ27A7WzlGESeNh1iCBIkDgiRtoiG8EmbLbd8ULvAui7cpB9LDDGzo
+	 GHBH5mtXPs3icfsNj2+Dd3FBsx06GPGrRa9nep2+5xqEmL4NX9WGrXLGUgv/Hdem9
+	 2CMI2UktiFdWrbN5z85q4msYV7tEhiWPAM4ipsbNkRQF0ToNqRXSIyWCGImXwfkWc
+	 V0+Ktlf2wIWzdeeTJA==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1M8Syu-1xUMn32dIe-00FrFO; Wed, 02
+ Dec 2026 16:52:41 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B2FqeTc1020007
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Wed, 2 Dec 2026 16:52:40 +0100
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B2FqeIG1024409
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Wed, 2 Dec 2026 16:52:40 +0100
+Message-ID: <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+Date: Wed, 2 Dec 2026 16:52:40 +0100
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -60,97 +91,129 @@ List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-From: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Content-Language: fr-FR, en-US, en-GB
-In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: jeanmichel.hautbois@yoseli.org
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFPPVYVD+BwFUpsrvYH338QIOCSM1XLbqdudO86j4R8z/PNJqlGS12rapWsMMxVUMkJe5t9sXSzUu8ZZ26tSeYo3ILj5iFBu3VgO8xBH+SVvfir5SbbX/euOR4OLVICeGhwkqQQrsoXXiwfTeftVcXeWIsyV9BBMhWrkpwEvVEkRfJUYkv2qeNI95qwlEdA1jPz2MI0PIoi94ssxscMhgEhuOPIM09k/7L60Cd6Ud+yLZA/kbfsYfhqoEIILWbFcVEPipu61f1LRPYTXqDihIVZ5+ygVR+2m16rZaxvpcY9ihUN97memKBiRlrRzq1K1sofpP8ygPabBWS7h+JgYWIPlbNFXpUNffhkAjYfsO90F507k+tc0+MUXbf5lzcdn+k4BVwDWHUKIf4lxmOQ7KdA3+7fz9idfR+cI/Lq7ptZH+lFIxGRnOCXGtRSWreJgYUZL7G1EtbMabG+82ixVfsrr5iTc4CU+NXDqiMmxfl57IAwHbq/bX33IUNIaDRSq+pgBjpZ1oaN22JakUraiSDoZticBpdoUqs+UMP8lz+HCTzKLEmJOex31cE3MpD03NYp8T6cTEAAzFOnHbxpnN08tq3MaJZQ3jY93QBidqWvd9rU6tUqBunnfxJaM82VMx/6CwKXt9NzK/Erx8Aht/dCP53r6PkwNQWiHdrkOE2mPA
-X-GND-State: clean
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, Geert Uytterhoeven <geert@linux-m68k.org>,
+        linux-m68k@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+ <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+Content-Language: en-US
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+Autocrypt: addr=linux-dev@morknet.de; keydata=
+ xsFNBFaL254BEADwLOraJpzrhXDxUTokEAFf4hK7eJ2j8fHSo/P1JAR3+pkwQYCXyVPQ0AkH
+ sQqo0qkIlHS8QfjHw6NaYeWqYLWVF87N9nPVfyh/BiwsW5yaZVRHteIwP9xEgHnCDJ6cZbR2
+ 8ZeEKfParVk2tpmNlt0rC0EabeR0jnEt/SeCNd348rpTQrSu5wO72ruNhx9mCdDlLmpI37gn
+ ZQpaRwWNDADqkQJ7PsboQOJXxZpmeIiHqidMsJxLyoq2IhBGGGeHHkY7gvTBQ7YB5EAp7nso
+ jj7hjfANNjz64GwtZbRRRSBx5EymJXFV8unP1Kubg3YEv/H12d7Co+TSVFC/ut4IBo47BBCm
+ A6c271HQx9YCVXe1Z9KCEZh+UQaIuHLfnjcoTyB8OoYLtc9DvSWSMt57DuIiVsO4zdthkhI2
+ OsopSqCYzco2iNYzAzy9lmHw55iYBx5Rt4R4OnX0OQxs/GKLyB20n7dNNMu2TfeRmLVB1NsN
+ Ff+acUi8dURWbPoZRnQ2BVzJDv9Q+tyQM2kNrAwIeVkjmUT+cClFwupE90AxZj0KHH6qOYgG
+ ejZ1FzbXtbGqRhSE+B3PRm/cNO/WFN4ALFxG8Rix4Apb73EtNvINmO8L04yVWqAItBE33Drl
+ NpjEzcWYMOwSky0JgeyWWSK89L9NCqlYfFMrymUGjoK2fqUUmwARAQABzSZTdGVmZmVuIEEu
+ IE1vcmsgPGxpbnV4LWRldkBtb3JrbmV0LmRlPsLBdwQTAQoAIQIbIwIeAQIXgAUCV9EZzAUL
+ CQgHAwUVCgkICwUWAgMBAAAKCRBz2gEafP2vijT5D/9RUSmqtESHN8MQpcN375fMbKL0TsrU
+ uKf/np2QSD3cNz3eUrPrioLO8dRwdmE/AwTCcMLaizXOemfJXgba39nbxNQ3sTYiLdTx/frI
+ aOXYW10N3drNjRi5eixKGgOkbZ+gOgtS1saqLQVvvmPPPrwJBW/FWijMpJpdNvMzHcCXoqPE
+ TcMmS37SE9WRxA6MvANsBsstWGv+in7qXIFYK1n+yLM0KF/Vxjn9kSkOiU2YDOQ0p9oZzStP
+ 4hrOLyh627zzZ8h72XzCgDpErWVvmPv7mKqJwcX+gpTAwRiZBOziOVKIfnGWA7EMcsPgwlDX
+ BySwTqLdErtQmcqx9xI+VobBSVM4iK29kk5zGnMPctlcP5MAlQ39OELNqZ8noPt4BFbZvD0H
+ gCxIsgNdTc6fTvUBtguy/KoG1GICusWkoHTq5VfVgJYx2pnvv3cm+2MM/q1z7RVd3ORFAdbp
+ OAuWuLUJTqeT43MDPOS8c5kWV1CcpWoQ2WlxNXwbLYyPsEqAN+ihNireCnJcx6HuGGgBT/Yt
+ EMofwfXCXPoHcR0ZTDjRDV8x1In87l5ANFv0REyev5J52ciTd50if7PxGDWsxLUEVEhMee/+
+ uUfCshwYPCDBhIJChDhECuXwHljDP6rIUAtizHBsFgigzNT5+Kw/1/RKeXXiwcUufRg6HwRZ
+ cg6nxc7BTQRWi9ueARAAyBiLv31EjqWz/UkJ2ZQnCcAnMkTqkup910D5EZ8SpouY3aJE5iPE
+ 3cm7e2Kl+efg4RVKSvXBUDX4dOK4ZMP03leZGCJ5haO9aG6A3M1+4k3qW3Jnm4QSmgHUccMH
+ OqysAW2cfmFxr9ko9jEZDxbvqjz1krtxojawNKjgxLh4/LzwrMFKQtI+cM7ArY0CIfVk2zsW
+ H6rRRM3cyvTFkalY/2rNrrjwazG10R84wBOe3+71LWhu6zQxbj6apkFeV8UTPYzVYiqgBw8b
+ gcnPofPypgSdDwlm1Tl4ZJA90cq0oraFCZ/ekxY7igLpqCS3H3wM0mNi0MIlUWVahE8RWclN
+ 89/xuw1Vqg1Znk8VWZ3VYxYfEeIevwk9dgIvlrDcr5pzO8zHjpSWpM1yGk8M4mzz5kBZq8Hp
+ bszYFjhjLGvCuAGZs9h8uW61jEfrCG6Tta8gjn/6BlQoX7YvLO5atO6xlXSREwX+tFGBcWZX
+ G8HhqdiLB4mvmw7itO0V2EsYqoKZ4kj6kvrnFFwjNuaNfV9kNZYLrImjr8UqGWNjC0BLN0x0
+ /oPGPASpWeomibyrRIFHcNBCmlG/suhEms/L0j9myRLwXdULKcYnjpE4aMEg98lE4Q091ZRg
+ vBeEcTodPqyLpnIe+q1mQPKUsMuwtsRd9w3IO1g1IElLyj0TXhIJ9W8AEQEAAcLBXwQYAQoA
+ CQUCVovbngIbDAAKCRBz2gEafP2vilcBEACXSL32juAsiY+ya+0ofnlYwOPCaqo/YS7ICJq3
+ it8dnV2zbac/29VU0bHpG/kXgxnEzWhd4Vu3GKywwv2y8dWisaA80ybaptIYZFnm8jT0MxrB
+ DXFtsUlT+W73jBWYh27TN+1VV9MjgyIw3f9KCu3laqBIjrPR3B62Jql6FAYeC2jyzatuCssS
+ TvIaGjyflg+BXHJvlDpwUwRTrzoCRgDV1pUn9WdYTleod0tOjTKRpzMVaaaM8flyWZQuEBGr
+ diHpg6y/oSVqdZjLzcfZbHrydpN7JsoQ3uW885GFPc3LD2Rcey09FwyTaxBn+H7hWp2zPqcq
+ Egpa9yTFye5/IJWKuHxrtQl1Gt+VTwYrXGUcyZoyPBbscwx2H0toj/hFGe08xcvjt7ljY/aD
+ IinkXO0tU6Yd16fPMVKSXTQnO0KGV5lqfff5kJrJ2w96c6PSLLF/BFdQOCbXoP+YcltYFeGp
+ yZwfjFA9Gp8XbDKkaoXudlGzGCBayb2lyzKZHsbspImoiqjfKax1WncWBeGn5oYBnXpd/Knw
+ npVU9Oyim32c11hgAg0cNZqtevABs4/OxRAqR6EcUeBUH4HnuQKf/25eQcQ16uvm1hlRxuye
+ aIpkeTF68ElK8KdVN0q83hdz6efZuV79/5FfCKdMZBaZtRslRTGBwhPVydQvINENNa9wFg==
+In-Reply-To: <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:66lRA5NP/jP2heTusbxW3twDhEpbdBMNlVNwC56qF5osNoFMntH
+ 2tJiF6QaujCVQ6gyP6iML1gBRLCpP5OEYqQse/s4zVJYoc0QKB5DVYHbZasCTckjBUwBEUR
+ i1YgV7+MLW4Jey5/2XFAt9GaXtbo57um/KfYj4SFnMDUSHeNcTj8gS8L3dj3b9PFRJjO5aC
+ cfio4H/ZyTwxWQhxQwu6g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:HBgPpSEi7Oo=;zAZUb+9XXzWWIbAeKUcLk9c2kA/
+ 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
 
-Hi Angelo,
+Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
+> Hi Steffen,
+Hi Dmitry,
 
-Le 02/12/2026 à 13:12, Angelo Dureghello a écrit :
-> Hi Jean-Michel,
-> 
-> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-> the m68k list, with no answers, was not clear if you wanted to go on with
-> this. I was anyway blocked so had someway to go on to fix edma and dspi,
-> depending on global pool.
+> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
+> console keymaps working, and Roman Zippel pushed back against switching
+> to standard Linux keycodes when this came up again in 2007:
+>=20
+> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@m=
+ail.gmail.com
+>=20
+> It has been the driver's behavior for 20 years now and changing it will
+> break setups still using existing Amiga keymaps. Unless Geert wants this
+> change, we should leave the driver alone.
+>=20
+IMO we should rethink the 20 year old behaviour since there is no
+scancode mapping in evdev and X11. So X and espacially xterm is unusable
+with the actual amikbd.c
 
-You are right, and I owe you a proper apology. You asked twice and I 
-never answered. I simply did not have the time, which does not excuse 
-leaving you without a word.
-
-> 
-> Just to be clear, DMA pool and all that is in this patchset is
-> written from scratch, not looking on your job at all.
-> I did it from scratch to understand this global pool area and being able to
-> fix edma, i can keep it locally.
-
-I never doubted it, and I am sorry my previous mail read as a claim on 
-your work. The links were only there for the history. Your ACR window is 
-precisely the piece my attempt was missing.
-
-<snip>
-
-
-> To Greg: please disregard the patchset fully, don't want to overlap on any
-> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-> did on dspi and edma are working,
-> but the fix in 10/10 is needed in edma, unless i missed any recent fix
-> (not rebased from some days).
-
-
-Please don't withdraw it on my account. You have the hardware, and DMA 
-on ColdFire stays broken upstream until something like your series goes in.
-
-Greg, I would rather see Angelo's series move forward than mine.
-
-For patches 8 and 9, keep them with EDMA_MASK_CH() in 9. I will drop my 
-v3 so that reviewers only have one version to look at, and once your 
-series is in, I will rebase what is left of it on top.
-
-Thanks for all the work on ColdFire,
-JM
-
-
-> Regards,
-> angelo
-> 
-> 
-> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->> Hi Angelo,
->>
->> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
->>
->> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
->>
->> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
->>
->> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>
->> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>
->> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>
->> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>
->> Thanks,
->> JM
-> 
-> -- Angelo
-> 
-
+> Thanks.
+>=20
+=2D-=20
+Steffen
