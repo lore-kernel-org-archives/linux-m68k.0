@@ -1,42 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167014;
-	b=D/JyUUYyKl/cygLINAQsYejXeVbktl1jZ11T8TVFrd8W5t/5lFsFZXbsqWhg5BlG3fDh
-	 vRDIkpq+kS4x9M+x/T/H7JFuk8bmhv8JVBIKMThUeO1Hnm1dAOwnRl3gZVgb23hk1kHXR
-	 iYIRX5sh2EJcQiX276ooZFYxbI/W4c25i6yGi3R4WL17YCmLzzFW8e3EMqejqnP/rIpCZ
-	 s4Nozxvd3bGThXDg5W2PkyoVbRhrPQd1sn7tbP3FTOZMAZLd315K0i0jkcQ8MMGi26Zmr
-	 jWwFWpxDA6K6Hrx16YbnNaYgR2a1zOuiI2T8YxztRayDv92oso+Uu2iM3MMyeFOCyng==
+	t=1796188909;
+	b=w+RGDzVSQ6D5lcwC2r2acWADpy/o0Lkor7atx2saSiLzgfLnO/RCFGoULHjwQG2Auwde
+	 GzpKRlTq+h/a2rnj+T7v+8odTbERgyQTJJPojYQKDOlG/2WMUJkOZ8zvvh+A0pNNUMeWJ
+	 nnb2XzIR5+QZ0JpkFBv1Hiq8UzQsEZYa8ruGUMbXP/gC/cHQeS9YSyhl5mEJGZKaT9cTs
+	 ZPShL6szHUXTEfdXpei0JJpp5w1YD8xPDwBG/BuklWMuimTmzd1ItBZefD+DYWAqwtQlN
+	 TNjvWKOPRf0M7QYkalDc5lvElejygHEwMb0kOXIOdoBtO8mguUEC9s5rh64OCsybVXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796188909;
 	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=N6RGsdzehr7pXyejaq+vXQ9o8jnzM/iqO1MMWMU1r8s=;
-	b=04o4w4sTEv5Zs3aezWiEqLcRWqnCwoz6HSk5niuMjCFMCrHzSOQ3GTL2hFYCftd6oWv2
-	 NmKZmIYdjblEAe3A88LLlDx6Gx7VSqLzCwZdKt4HYX6Z+DJfBYZ/QDWtb7ClzN3w1mlBT
-	 Hh92wjb43J0yy+HrnW41ERpUTWucRhPuqqKRTcJsP3V170v91uv8iaFbnHojOWr0rZjmx
-	 HjGKw8pCrGXq6cjjRdrEiMk05S0D47Pj17nna2YPlZxLZiSTlS448JL4KkLYYA5YsInAp
-	 i1yQsUPv367RTtJqSPvtdYAuVv/dF+EBa3YCOS3H6H43Jbq0Or/bPJKyrOLUQnyeRiw==
+	bh=oRsRlrGNG6U1FyVsRr4x0VQiq8tab1pKHRtluzKpjhg=;
+	b=SqcOCeP3ATdaUgR7herYw7WnTfW67lAc3mQcN0QCszlr9AhU9RsTrr331+cPCV+DJtsM
+	 z+qQfE2UjElS7NtwZtCP7O29PceM4NMolec/rSxdexc69y2Hmo6jXrU9NNbIVpnXz+cgM
+	 /Ghdg1mvOwQUb0EBYAAwcRCRV//hmF+75i06BGcfkX7oyTWPlgimMd89F/17gSZvdZ/5l
+	 qf55BJDw4Rt2tdaD9Fl7s6LoU36+du45YjXoE0kx7M85zjWfxqRr1tro7L6RsbA6hYNnR
+	 LuS6ZLNpO7Ig3Au40aTQ8GVL5nUOkLm0MEdsGFeNrAsKviji66z4QaC/d0gVHWIymlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B788606A32A
-	for <linux-m68k@lists.linux-m68k.org>; Tue,  1 Dec 2026 23:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B788606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563AF606A332
+	for <linux-m68k@lists.linux-m68k.org>; Wed,  2 Dec 2026 05:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 563AF606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D09C840AD1;
-	Tue,  1 Dec 2026 23:16:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB821F00893;
-	Tue,  1 Dec 2026 23:16:50 +0000 (UTC)
-Message-ID: <b863bf5b-dc21-4537-b619-7dd29d09de96@linux-m68k.org>
-Date: Wed, 2 Dec 2026 09:16:47 +1000
+	by tor.source.kernel.org (Postfix) with ESMTP id 7E648618EC;
+	Wed,  2 Dec 2026 05:21:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A41F00893;
+	Wed,  2 Dec 2026 05:21:40 +0000 (UTC)
+Message-ID: <877f7259-6065-42ef-9d25-2788c126ab11@linux-m68k.org>
+Date: Wed, 2 Dec 2026 15:21:37 +1000
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -47,190 +47,215 @@ List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] m68k: coldfire: Use the builtin fls() and __fls() on
- ISA_A+ and ISA_C
-To: adureghello@baylibre.com, Tzu-Ching Yang <shingekinocore@gmail.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
- linux-m68k@lists.linux-m68k.org,
- Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
- Yury Norov <yury.norov@gmail.com>,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>,
- linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261123131101.639643-1-shingekinocore@gmail.com>
- <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
+Subject: Re: [PATCH v3 01/17] PCI: Add pci_bus_size_and_assign_resources()
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Rob Herring
+ <robh@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kw@linux.com>,
+ David Matlack <dmatlack@google.com>, "Rafael J . Wysocki"
+ <rafael@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Len Brown <lenb@kernel.org>,
+ Dominik Brodowski <linux@dominikbrodowski.net>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-parisc@vger.kernel.org,
+ linux-acpi@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
+ <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
 Content-Language: en-US
 From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
+In-Reply-To: <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Angelo,
 
-On 30/11/26 17:54, adureghello@baylibre.com wrote:
-> Hi Tzu-Ching,
-> 
-> it works on mcf54415/stanmrk2 board.
-> 
-> Tested-by: Angelo Dureghello <adureghello@baylibre.com>
 
-Thanks for testing and confirming.
+On 26/11/26 09:09, Ilpo Järvinen wrote:
+> Bridge window sizing and resource assignment must not run concurrently
+> with another sizing and assignment pass or with device removal.
+> Preventing that requires holding locks across both phases. Many callers
+> outside of PCI core call pci_bus_size_bridges() immediately followed by
+> pci_bus_assign_resources() and cannot hold the PCI core internal locks
+> across the two calls.
+> 
+> Add pci_bus_size_and_assign_resources() into PCI core which combines
+> these two operations and convert the callers that call them back to
+> back.
+> 
+> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+> Cc: stable@vger.kernel.org
 
- 
-> With your patch
-> Loading Environment from SPIFlash... SF: Detected is25lp128 with page
-> size 256 Bytes, erase size 4 KiB, total 16 MiB
-> OK
-> In:    uart@fc060000
-> Out:   uart@fc060000
-> Err:   uart@fc060000
-> Hit any key to stop autoboot: 0
-> 3117512 bytes read in 528 ms (5.6 MiB/s)
-> 789901 bytes read in 140 ms (5.4 MiB/s)
-> ## Booting kernel from Legacy Image at 42000000 ...
->    Image Name:   mainline kernel
->    Created:      2026-11-30   7:36:30 UTC
->    Image Type:   M68K Linux Kernel Image (uncompressed)
->    Data Size:    3117448 Bytes = 3 MiB
->    Load Address: 40001000
->    Entry Point:  40001000
->    Verifying Checksum ... OK
-> 
-> 
-> Without the patch
-> Loading Environment from SPIFlash... SF: Detected is25lp128 with page
-> size 256 Bytes, erase size 4 KiB, total 16 MiB
-> OK
-> In:    uart@fc060000
-> Out:   uart@fc060000
-> Err:   uart@fc060000
-> Hit any key to stop autoboot: 0
-> 3125704 bytes read in 530 ms (5.6 MiB/s)
-> 789901 bytes read in 140 ms (5.4 MiB/s)
-> ## Booting kernel from Legacy Image at 42000000 ...
->    Image Name:   mainline kernel
->    Created:      2026-11-30   7:38:38 UTC
->    Image Type:   M68K Linux Kernel Image (uncompressed)
->    Data Size:    3125640 Bytes = 3 MiB
->    Load Address: 40001000
->    Entry Point:  40001000
->    Verifying Checksum ... OK
-> 
-> @Greg:
-> 
-> i am currently working on:
-> - dma global pool on mcf54415 + MMU, right now seems working,
-> - edma and dspi changes to be tested depending on global pool.
-> 
-> Working all over your last readX/writeX changes (including your edma
-> and dspi changes).
-> So got some patches ready, but still have the dspi tx timeout issue
-> to solve.
+For the coldfire changes:
 
-Sounds good, thanks for the update.
+Acked-by: Greg Ungerer <gerg@linux-m68k.org>
 
 Regards
 Greg
 
 
 
-> Regards,
-> angelo
+> ---
+>  arch/arm/kernel/bios32.c           | 5 ++---
+>  arch/m68k/coldfire/pci.c           | 3 +--
+>  arch/mips/pci/pci-legacy.c         | 5 ++---
+>  arch/sh/drivers/pci/pci.c          | 3 +--
+>  drivers/parisc/lba_pci.c           | 7 ++-----
+>  drivers/pci/hotplug/acpiphp_glue.c | 3 +--
+>  drivers/pci/setup-bus.c            | 7 +++++++
+>  drivers/pcmcia/cardbus.c           | 3 +--
+>  include/linux/pci.h                | 1 +
+>  9 files changed, 18 insertions(+), 19 deletions(-)
 > 
-> On Mon, Nov 23, 2026 at 09:11:01PM +0800, Tzu-Ching Yang wrote:
->> Let fls() and __fls() use the ff1 instruction on ColdFire ISA_A+ and
->> ISA_C cores instead of the generic binary search in C, as __ffs() and
->> ffs() already do. GCC emits ff1 for __builtin_clz() on exactly the cores
->> for which it defines __mcfisaaplus__ or __mcfisac__, the macros that
->> already select the ff1 versions of __ffs() and ffs(), so no new
->> condition is needed. Commit a6260ef84103 ("m68knommu: add ffs and __ffs
->> plattform which support ISA A+ or ISA C") added the ff1 versions of
->> __ffs() and ffs() in 2008 and kept the generic fls(); the generic
->> __fls() followed in 2009.
->>
->> Use the asm-generic builtin versions of fls() and __fls() when
->> __mcfisaaplus__ or __mcfisac__ is defined, and keep the generic C
->> versions for ISA_A, ISA_B and 68000. The bitrev/ff1 asm of __ffs() and
->> ffs() stays, as this asm is shorter than the code GCC generates for
->> the builtin versions of __ffs() and ffs().
->>
->> With GCC 12 to 16, fls() shrinks from 28 instructions to 8 or 9 and
->> __fls() from 24 to 6. With GCC 8 to 16, the functions of each ISA_A+ or
->> ISA_C defconfig kernel shrink in total by at least 8676 and at most
->> 13266 bytes (scripts/bloat-o-meter -t), depending on the defconfig and
->> the compiler. In lib/find_bit.c, only _find_last_bit() changes, from 55
->> to 35 instructions for m5208evb with GCC 16.
->>
->> fls(0) still returns 0, and __fls() still returns unsigned int.
->> __fls(0), which is undefined, now returns ~0 instead of 0. For other
->> CPUs, the preprocessed source changes only in its line numbers.
->>
->> Suggested-by: Arnd Bergmann <arnd@arndb.de>
->> Link: https://lore.kernel.org/all/dbb44e92-0bc5-449d-9e43-1f93362aa6c3@app.fastmail.com/
->> Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
->> ---
->> I have no ColdFire hardware. On QEMU mcf5208evb (ISA_A+), the ffs and
->> bitops KUnit tests pass before and after with GCC 8.3 to 16.2. In
->> find_bit_benchmark on that machine, with the bitmaps drawn from a fixed
->> seed so that the kernels before and after use the same bitmaps, and the
->> executed instructions counted by a TCG plugin, find_last_bit goes from
->> 52.3 to 38.3 instructions per iteration on the random bitmap with GCC
->> 16, and bitmap_find_next_zero_area_off, which calls find_last_bit(),
->> from 3302 to 2864; the tests of the other helpers do not change. The
->> ISA_C kernels were only built, as QEMU has no ISA_C machine.
->>
->> Under QEMU user mode, with the kernel's flags for -mcpu=5208, 532x and
->> 54455 and each GCC at -O2 and -Os, old and new fls(), __fls() and
->> fls64() agree on all 2^32 inputs (fls64() in either 32-bit half)
->> except the undefined __fls(0).
->>
->> The seven ISA_A+ and ISA_C defconfigs (m5208evb, m5235evb, m5275evb,
->> m5282evb, m5329evb, m54418evb and stmark2) were built with GCC 8.3 to
->> 16.2 before and after, with the same .config before and after. A W=1
->> build of these seven and of twenty other ColdFire and m68k defconfigs,
->> each with at least GCC 8.3, 12.5 and 16.2, has no new warning.
->>
->> The new out-of-line fls() for m5208evb with GCC 16.2:
->>
->> 	movel %sp@(4),%d0
->> 	tstl %d0
->> 	beqs 1f
->> 	movel %d0,%d1
->> 	ff1 %d1
->> 	moveq #32,%d0
->> 	subl %d1,%d0
->> 1:	rts
->>
->> Against v7.4-rc1; also applies to the m68knommu and m68k for-next
->> branches and to next-20261113.
->>
->>  arch/m68k/include/asm/bitops.h | 5 +++--
->>  1 file changed, 3 insertions(+), 2 deletions(-)
->>
->> diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
->> index e9639e48c6c3c..81923a9fa4494 100644
->> --- a/arch/m68k/include/asm/bitops.h
->> +++ b/arch/m68k/include/asm/bitops.h
->> @@ -506,13 +506,14 @@ static inline __attribute_const__ int ffs(int x)
->>  	return __ffs(x) + 1;
->>  }
->>
->> +#include <asm-generic/bitops/builtin-fls.h>
->> +#include <asm-generic/bitops/builtin-__fls.h>
->>  #else
->>  #include <asm-generic/bitops/ffs.h>
->>  #include <asm-generic/bitops/__ffs.h>
->> -#endif
->> -
->>  #include <asm-generic/bitops/fls.h>
->>  #include <asm-generic/bitops/__fls.h>
->> +#endif
->>
->>  #else
->>
->>
->> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
->> --
->> 2.34.1
->>
-> 
+> diff --git a/arch/arm/kernel/bios32.c b/arch/arm/kernel/bios32.c
+> index ac0e890510da..555bfb091d30 100644
+> --- a/arch/arm/kernel/bios32.c
+> +++ b/arch/arm/kernel/bios32.c
+> @@ -510,15 +510,14 @@ void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
+>  		/*
+>  		 * We insert PCI resources into the iomem_resource and
+>  		 * ioport_resource trees in either pci_bus_claim_resources()
+> -		 * or pci_bus_assign_resources().
+> +		 * or pci_bus_size_and_assign_resources().
+>  		 */
+>  		if (pci_has_flag(PCI_PROBE_ONLY)) {
+>  			pci_bus_claim_resources(bus);
+>  		} else {
+>  			struct pci_bus *child;
+>  
+> -			pci_bus_size_bridges(bus);
+> -			pci_bus_assign_resources(bus);
+> +			pci_bus_size_and_assign_resources(bus);
+>  
+>  			list_for_each_entry(child, &bus->children, node)
+>  				pcie_bus_configure_settings(child);
+> diff --git a/arch/m68k/coldfire/pci.c b/arch/m68k/coldfire/pci.c
+> index 5afb207ccc51..dd21c77c43a6 100644
+> --- a/arch/m68k/coldfire/pci.c
+> +++ b/arch/m68k/coldfire/pci.c
+> @@ -250,8 +250,7 @@ static int __init mcf_pci_init(void)
+>  	rootbus->resource[0] = &mcf_pci_io;
+>  	rootbus->resource[1] = &mcf_pci_mem;
+>  
+> -	pci_bus_size_bridges(rootbus);
+> -	pci_bus_assign_resources(rootbus);
+> +	pci_bus_size_and_assign_resources(rootbus);
+>  	pci_bus_add_devices(rootbus);
+>  	return 0;
+>  }
+> diff --git a/arch/mips/pci/pci-legacy.c b/arch/mips/pci/pci-legacy.c
+> index dae6dafdd6e0..ec0e42d9a895 100644
+> --- a/arch/mips/pci/pci-legacy.c
+> +++ b/arch/mips/pci/pci-legacy.c
+> @@ -129,15 +129,14 @@ static void pcibios_scanbus(struct pci_controller *hose)
+>  	/*
+>  	 * We insert PCI resources into the iomem_resource and
+>  	 * ioport_resource trees in either pci_bus_claim_resources()
+> -	 * or pci_bus_assign_resources().
+> +	 * or pci_bus_size_and_assign_resources().
+>  	 */
+>  	if (pci_has_flag(PCI_PROBE_ONLY)) {
+>  		pci_bus_claim_resources(bus);
+>  	} else {
+>  		struct pci_bus *child;
+>  
+> -		pci_bus_size_bridges(bus);
+> -		pci_bus_assign_resources(bus);
+> +		pci_bus_size_and_assign_resources(bus);
+>  		list_for_each_entry(child, &bus->children, node)
+>  			pcie_bus_configure_settings(child);
+>  	}
+> diff --git a/arch/sh/drivers/pci/pci.c b/arch/sh/drivers/pci/pci.c
+> index 878a27a1acfb..c91ca8f4cb1c 100644
+> --- a/arch/sh/drivers/pci/pci.c
+> +++ b/arch/sh/drivers/pci/pci.c
+> @@ -81,8 +81,7 @@ static void pcibios_scanbus(struct pci_channel *hose)
+>  		need_domain_info = 1;
+>  	}
+>  
+> -	pci_bus_size_bridges(hose->bus);
+> -	pci_bus_assign_resources(hose->bus);
+> +	pci_bus_size_and_assign_resources(hose->bus);
+>  	pci_bus_add_devices(hose->bus);
+>  }
+>  
+> diff --git a/drivers/parisc/lba_pci.c b/drivers/parisc/lba_pci.c
+> index 5197a3c93c70..39ab93ba458b 100644
+> --- a/drivers/parisc/lba_pci.c
+> +++ b/drivers/parisc/lba_pci.c
+> @@ -1639,11 +1639,8 @@ lba_driver_probe(struct parisc_device *dev)
+>  	if (is_pdc_pat()) {
+>  		/* assign resources to un-initialized devices */
+>  
+> -		DBG_PAT("LBA pci_bus_size_bridges()\n");
+> -		pci_bus_size_bridges(lba_bus);
+> -
+> -		DBG_PAT("LBA pci_bus_assign_resources()\n");
+> -		pci_bus_assign_resources(lba_bus);
+> +		DBG_PAT("LBA pci_bus_size_and_assign_resources()\n");
+> +		pci_bus_size_and_assign_resources(lba_bus);
+>  
+>  #ifdef DEBUG_LBA_PAT
+>  		DBG_PAT("\nLBA PIOP resource tree\n");
+> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+> index 78e3effbb32d..632344f34cae 100644
+> --- a/drivers/pci/hotplug/acpiphp_glue.c
+> +++ b/drivers/pci/hotplug/acpiphp_glue.c
+> @@ -465,8 +465,7 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
+>  		max = pci_scan_bridge(bus, dev, max, 1);
+>  		if (dev->subordinate) {
+>  			pcibios_resource_survey_bus(dev->subordinate);
+> -			pci_bus_size_bridges(dev->subordinate);
+> -			pci_bus_assign_resources(dev->subordinate);
+> +			pci_bus_size_and_assign_resources(dev->subordinate);
+>  		}
+>  	}
+>  }
+> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+> index ed16ef7c26fa..29ec9ba59d92 100644
+> --- a/drivers/pci/setup-bus.c
+> +++ b/drivers/pci/setup-bus.c
+> @@ -2492,3 +2492,10 @@ void pci_assign_unassigned_bus_resources(struct pci_bus *bus)
+>  	__pci_bus_assign_resources(bus, &add_list, NULL);
+>  }
+>  EXPORT_SYMBOL_GPL(pci_assign_unassigned_bus_resources);
+> +
+> +void pci_bus_size_and_assign_resources(struct pci_bus *bus)
+> +{
+> +	pci_bus_size_bridges(bus);
+> +	__pci_bus_assign_resources(bus, NULL, NULL);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_bus_size_and_assign_resources);
+> diff --git a/drivers/pcmcia/cardbus.c b/drivers/pcmcia/cardbus.c
+> index 5e5cf2c3e2c8..19df3f9228a7 100644
+> --- a/drivers/pcmcia/cardbus.c
+> +++ b/drivers/pcmcia/cardbus.c
+> @@ -81,8 +81,7 @@ int __ref cb_alloc(struct pcmcia_socket *s)
+>  	/*
+>  	 * Size all resources below the CardBus controller.
+>  	 */
+> -	pci_bus_size_bridges(bus);
+> -	pci_bus_assign_resources(bus);
+> +	pci_bus_size_and_assign_resources(bus);
+>  	cardbus_config_irq_and_cls(bus, s->pci_irq);
+>  
+>  	/* socket specific tune function */
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index aa3765a20a96..d89aeb7c9ff7 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+> @@ -1569,6 +1569,7 @@ resource_size_t pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx);
+>  void pci_bus_assign_resources(const struct pci_bus *bus);
+>  void pci_bus_claim_resources(struct pci_bus *bus);
+>  void pci_bus_size_bridges(struct pci_bus *bus);
+> +void pci_bus_size_and_assign_resources(struct pci_bus *bus);
+>  int pci_claim_resource(struct pci_dev *, int);
+>  int pci_claim_bridge_resource(struct pci_dev *bridge, int i);
+>  void pci_assign_unassigned_resources(void);
 
