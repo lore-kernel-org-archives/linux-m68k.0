@@ -1,42 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188909;
-	b=w+RGDzVSQ6D5lcwC2r2acWADpy/o0Lkor7atx2saSiLzgfLnO/RCFGoULHjwQG2Auwde
-	 GzpKRlTq+h/a2rnj+T7v+8odTbERgyQTJJPojYQKDOlG/2WMUJkOZ8zvvh+A0pNNUMeWJ
-	 nnb2XzIR5+QZ0JpkFBv1Hiq8UzQsEZYa8ruGUMbXP/gC/cHQeS9YSyhl5mEJGZKaT9cTs
-	 ZPShL6szHUXTEfdXpei0JJpp5w1YD8xPDwBG/BuklWMuimTmzd1ItBZefD+DYWAqwtQlN
-	 TNjvWKOPRf0M7QYkalDc5lvElejygHEwMb0kOXIOdoBtO8mguUEC9s5rh64OCsybVXQ==
+	t=1796196745;
+	b=0csYee5D3c07pqwvoH2lUFoV45TAyTHkt9ag8Jx/IpRPKdupdOQvgcC4zv6zk5VJ6Cvq
+	 fU4F1C/IuYTiJ75vaRAWtqJ2oqTWVsAUqFWTXSbagikFzLTolr2Qhk8wp/ffVL8emUvBr
+	 icU02pYGIiBpF1VbCx4erFA82vXtMJm3VdAVV9DJlEh2pp1FcFAUJqXs508DCqjoq472A
+	 zQkN6p1cPvCqZgVjymbzmKzdbLMZwllcs1N7mR5AoePe8g3tWhpIqOy1iD88UsQ6W1Qi4
+	 EnezCrx/5uWvidae+/ax1+MvbB/ivNhR4Yd1JT9gbdQfpQ/poK0VTJSsA0lAO93Dq8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188909;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oRsRlrGNG6U1FyVsRr4x0VQiq8tab1pKHRtluzKpjhg=;
-	b=SqcOCeP3ATdaUgR7herYw7WnTfW67lAc3mQcN0QCszlr9AhU9RsTrr331+cPCV+DJtsM
-	 z+qQfE2UjElS7NtwZtCP7O29PceM4NMolec/rSxdexc69y2Hmo6jXrU9NNbIVpnXz+cgM
-	 /Ghdg1mvOwQUb0EBYAAwcRCRV//hmF+75i06BGcfkX7oyTWPlgimMd89F/17gSZvdZ/5l
-	 qf55BJDw4Rt2tdaD9Fl7s6LoU36+du45YjXoE0kx7M85zjWfxqRr1tro7L6RsbA6hYNnR
-	 LuS6ZLNpO7Ig3Au40aTQ8GVL5nUOkLm0MEdsGFeNrAsKviji66z4QaC/d0gVHWIymlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196745;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=02KOPYzyABCI2qfSPF1UmZNnpEfKM1diwA3GF6SGd8E=;
+	b=oo+vB/ocB0WtwiRcSHJx8jRrTJlpj+by5kPx6TwVLDUPv/GpD+kQD5O7k+qkXEQQV5Tz
+	 4joggui42EK72oaBn6hq/7gLvo3mnz572yLItwN83e8MLozfJN3/SKOo2UtlGwRpqedrf
+	 W5RJV2AlCqG2Ct5hvQanpkMACIr8ZyWQwnJiPysju4v7vCTeeBOFAbxX0yhIvoxkZS2nF
+	 uVv9aKvpjwGi3aG1Py4YU6L0Wi6iastMIem9iJim4r4ALJ9GT1fZSdlErramdGQfOAPH6
+	 lL3T/it2weoYzooJBEnZvvLscw9ahIbaLy0KSird6LSWB54r+V/U7E088WhfQMOkAzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQnyDMn1;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563AF606A332
-	for <linux-m68k@lists.linux-m68k.org>; Wed,  2 Dec 2026 05:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 563AF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7E648618EC;
-	Wed,  2 Dec 2026 05:21:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A41F00893;
-	Wed,  2 Dec 2026 05:21:40 +0000 (UTC)
-Message-ID: <877f7259-6065-42ef-9d25-2788c126ab11@linux-m68k.org>
-Date: Wed, 2 Dec 2026 15:21:37 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C457606A32D
+	for <linux-m68k@lists.linux-m68k.org>; Wed,  2 Dec 2026 07:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C457606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQnyDMn1
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so6146671b3a.2
+        for <linux-m68k@lists.linux-m68k.org>; Tue, 01 Dec 2026 23:32:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796196744; x=1796801544; darn=lists.linux-m68k.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=02KOPYzyABCI2qfSPF1UmZNnpEfKM1diwA3GF6SGd8E=;
+        b=KQnyDMn18F7FaKdH+NFbfj2MFnz2Ywh+uq3RQetz8RlyrebjeEtQtswWN1zjJZSYnN
+         lE9wKTSz2IfQQzZjOt+xX922eaZd56Iwq1X6q4jot+57c6pNCB05Vfq8jTvEprl+jQM5
+         +Uz102WmybLzKAEL0J4m1J7jwtnuMe+ISyslzZRSAjRPCSqDZ3R4BJk6MPROR+y0WtxC
+         DCCUxNGCPC3tR5U14jSsIPGXRSghoWbDCc631qZOBSHOlRFvhLqUx1z5qgRBZMD/Hf94
+         6+D9d2FupGl4TuiLjCP9auy5jbB//1YHlRGUc8V0Dp62TF73ReppbvZAwtxo8GAkHk4G
+         y1+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796196744; x=1796801544;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=02KOPYzyABCI2qfSPF1UmZNnpEfKM1diwA3GF6SGd8E=;
+        b=lNIcbCTHh2MQ7++vm5PpV79I2yik0XwmKZtjelzOBgSiJGV55DiHn4tiy8QDnzEz47
+         h9GRCdWTdn9OIr4JJjtzY44VCgh6Py9/30xTiHXiyrY+TyTL95PDc72sSP60Sylc6ywc
+         GpoSVwbTF5+A6AGTwBs3hFT2OnEDV/gvPV/qdjwIRqszPLU4W3rVdkjyG617LSR6L/vH
+         oqW8mLNYbAOmBek2O1gLxgXyYpD9rGWc4W2VvmFrHFRVJeOKgM4+OC9c80wSN+iB0kqB
+         07ixhoD1cUs8jw6PG9nHfkZhRotDm8xYI+bnZlkOhI9XPv+iVQtVJJFprOuXYmMwvija
+         HH3Q==
+X-Gm-Message-State: APuU4Z/ou4dIwQ9Fr7pED3j42GHiQU4tfpgfyRqUE94r+VwOKCAga2PG
+	R4kXft+bFOjUPw5cY0Kp9wbSarJq/uZEVgt3Y+eDSSdhEpzBOaNrM7gz
+X-Gm-Gg: AZFdTZfpFpr90XRdB0g9s9qQQXluoi6Fvm6OP4v5ZWx1fFxebSDIhUXeLJ90NEcm8d3
+	ZaOLkfDbpzivT4Nb6wjmUuPJmffVNPJqhMxWKM/ZvqCm+Hufe4xXrAFsFC9aONBbjfpxdnwIqfH
+	An4EaLqqT9GNCkqIsMZsvgvB3SnG1GuFogeKqUf1BTsrdq0H9byyWgYJaoRG8zww9v62Q355SaC
+	n5XeKC4NO01NkBIQ7NbJwVuDlMfmU3Vyfzk07EamMga5G6VVvO7H8ms9MbT0kCpknbNT0XVwvmv
+	4mFNRvNc21nImDOAA4OljTPmDA4zY/K6ZkqqHWJ3KqLsc255bgl2H2TzuerLTQFAxpzWsWkK/dK
+	aXaEBFxZ/kgfw90pJisgUvEcosk75EnnKHIpW6amVtu/njjWPwk5u9C31Vt64Zlo6QXkX/I773p
+	BTp5D4PyXFvEc5c3R7Mtzi2uBG2LGGM7Z/pRmIXgsT5bkQJsQkdUbox1eMGOFOLr382UH6Xigy8
+	ZhSxm2FzlHpvzmayRjWq/MBKpw/zspyIlsQKk4IpJ8/QhKB+E27lChUuSY36hqf72GvUlr+GYJN
+	g8Mrs/PiD6Oz/0pW7t7yBSVJlvMKQ7CRw68g1+8wJMQXolYiETs=
+X-Received: by 2002:a05:6a00:1817:b0:8a0:5f63:5521 with SMTP id d2e1a72fcca58-8c8792bef60mr38090289b3a.8.1796196744156;
+        Tue, 01 Dec 2026 23:32:24 -0800 (PST)
+Received: from fedora.tailc1fb0a.ts.net ([172.219.65.15])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm17743951b3a.16.2026.12.01.23.32.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:32:23 -0800 (PST)
+From: Artem Novak <artem122novak@gmail.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	Artem Novak <artem122novak@gmail.com>
+Subject: [PATCH] m68k: add Zstandard-compressed vmlinux target
+Date: Wed,  2 Dec 2026 01:32:19 -0600
+Message-ID: <20261202073219.96697-1-artem122novak@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -46,216 +93,44 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/17] PCI: Add pci_bus_size_and_assign_resources()
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Rob Herring
- <robh@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kw@linux.com>,
- David Matlack <dmatlack@google.com>, "Rafael J . Wysocki"
- <rafael@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Helge Deller <deller@gmx.de>, Len Brown <lenb@kernel.org>,
- Dominik Brodowski <linux@dominikbrodowski.net>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-parisc@vger.kernel.org,
- linux-acpi@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
- <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add an optional vmlinux.zst target for building Zstandard-compressed
+m68k kernel images.
 
+Follow the existing vmlinux.gz and vmlinux.bz2 targets, including
+stripping vmlinux when CONFIG_KGDB is disabled, and add the
+generated artifact to CLEAN_FILES.
 
-On 26/11/26 09:09, Ilpo Järvinen wrote:
-> Bridge window sizing and resource assignment must not run concurrently
-> with another sizing and assignment pass or with device removal.
-> Preventing that requires holding locks across both phases. Many callers
-> outside of PCI core call pci_bus_size_bridges() immediately followed by
-> pci_bus_assign_resources() and cannot hold the PCI core internal locks
-> across the two calls.
-> 
-> Add pci_bus_size_and_assign_resources() into PCI core which combines
-> these two operations and convert the callers that call them back to
-> back.
-> 
-> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> Cc: stable@vger.kernel.org
+Signed-off-by: Artem Novak <artem122novak@gmail.com>
+---
+ arch/m68k/Makefile | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-For the coldfire changes:
-
-Acked-by: Greg Ungerer <gerg@linux-m68k.org>
-
-Regards
-Greg
-
-
-
-> ---
->  arch/arm/kernel/bios32.c           | 5 ++---
->  arch/m68k/coldfire/pci.c           | 3 +--
->  arch/mips/pci/pci-legacy.c         | 5 ++---
->  arch/sh/drivers/pci/pci.c          | 3 +--
->  drivers/parisc/lba_pci.c           | 7 ++-----
->  drivers/pci/hotplug/acpiphp_glue.c | 3 +--
->  drivers/pci/setup-bus.c            | 7 +++++++
->  drivers/pcmcia/cardbus.c           | 3 +--
->  include/linux/pci.h                | 1 +
->  9 files changed, 18 insertions(+), 19 deletions(-)
-> 
-> diff --git a/arch/arm/kernel/bios32.c b/arch/arm/kernel/bios32.c
-> index ac0e890510da..555bfb091d30 100644
-> --- a/arch/arm/kernel/bios32.c
-> +++ b/arch/arm/kernel/bios32.c
-> @@ -510,15 +510,14 @@ void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
->  		/*
->  		 * We insert PCI resources into the iomem_resource and
->  		 * ioport_resource trees in either pci_bus_claim_resources()
-> -		 * or pci_bus_assign_resources().
-> +		 * or pci_bus_size_and_assign_resources().
->  		 */
->  		if (pci_has_flag(PCI_PROBE_ONLY)) {
->  			pci_bus_claim_resources(bus);
->  		} else {
->  			struct pci_bus *child;
->  
-> -			pci_bus_size_bridges(bus);
-> -			pci_bus_assign_resources(bus);
-> +			pci_bus_size_and_assign_resources(bus);
->  
->  			list_for_each_entry(child, &bus->children, node)
->  				pcie_bus_configure_settings(child);
-> diff --git a/arch/m68k/coldfire/pci.c b/arch/m68k/coldfire/pci.c
-> index 5afb207ccc51..dd21c77c43a6 100644
-> --- a/arch/m68k/coldfire/pci.c
-> +++ b/arch/m68k/coldfire/pci.c
-> @@ -250,8 +250,7 @@ static int __init mcf_pci_init(void)
->  	rootbus->resource[0] = &mcf_pci_io;
->  	rootbus->resource[1] = &mcf_pci_mem;
->  
-> -	pci_bus_size_bridges(rootbus);
-> -	pci_bus_assign_resources(rootbus);
-> +	pci_bus_size_and_assign_resources(rootbus);
->  	pci_bus_add_devices(rootbus);
->  	return 0;
->  }
-> diff --git a/arch/mips/pci/pci-legacy.c b/arch/mips/pci/pci-legacy.c
-> index dae6dafdd6e0..ec0e42d9a895 100644
-> --- a/arch/mips/pci/pci-legacy.c
-> +++ b/arch/mips/pci/pci-legacy.c
-> @@ -129,15 +129,14 @@ static void pcibios_scanbus(struct pci_controller *hose)
->  	/*
->  	 * We insert PCI resources into the iomem_resource and
->  	 * ioport_resource trees in either pci_bus_claim_resources()
-> -	 * or pci_bus_assign_resources().
-> +	 * or pci_bus_size_and_assign_resources().
->  	 */
->  	if (pci_has_flag(PCI_PROBE_ONLY)) {
->  		pci_bus_claim_resources(bus);
->  	} else {
->  		struct pci_bus *child;
->  
-> -		pci_bus_size_bridges(bus);
-> -		pci_bus_assign_resources(bus);
-> +		pci_bus_size_and_assign_resources(bus);
->  		list_for_each_entry(child, &bus->children, node)
->  			pcie_bus_configure_settings(child);
->  	}
-> diff --git a/arch/sh/drivers/pci/pci.c b/arch/sh/drivers/pci/pci.c
-> index 878a27a1acfb..c91ca8f4cb1c 100644
-> --- a/arch/sh/drivers/pci/pci.c
-> +++ b/arch/sh/drivers/pci/pci.c
-> @@ -81,8 +81,7 @@ static void pcibios_scanbus(struct pci_channel *hose)
->  		need_domain_info = 1;
->  	}
->  
-> -	pci_bus_size_bridges(hose->bus);
-> -	pci_bus_assign_resources(hose->bus);
-> +	pci_bus_size_and_assign_resources(hose->bus);
->  	pci_bus_add_devices(hose->bus);
->  }
->  
-> diff --git a/drivers/parisc/lba_pci.c b/drivers/parisc/lba_pci.c
-> index 5197a3c93c70..39ab93ba458b 100644
-> --- a/drivers/parisc/lba_pci.c
-> +++ b/drivers/parisc/lba_pci.c
-> @@ -1639,11 +1639,8 @@ lba_driver_probe(struct parisc_device *dev)
->  	if (is_pdc_pat()) {
->  		/* assign resources to un-initialized devices */
->  
-> -		DBG_PAT("LBA pci_bus_size_bridges()\n");
-> -		pci_bus_size_bridges(lba_bus);
-> -
-> -		DBG_PAT("LBA pci_bus_assign_resources()\n");
-> -		pci_bus_assign_resources(lba_bus);
-> +		DBG_PAT("LBA pci_bus_size_and_assign_resources()\n");
-> +		pci_bus_size_and_assign_resources(lba_bus);
->  
->  #ifdef DEBUG_LBA_PAT
->  		DBG_PAT("\nLBA PIOP resource tree\n");
-> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-> index 78e3effbb32d..632344f34cae 100644
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -465,8 +465,7 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
->  		max = pci_scan_bridge(bus, dev, max, 1);
->  		if (dev->subordinate) {
->  			pcibios_resource_survey_bus(dev->subordinate);
-> -			pci_bus_size_bridges(dev->subordinate);
-> -			pci_bus_assign_resources(dev->subordinate);
-> +			pci_bus_size_and_assign_resources(dev->subordinate);
->  		}
->  	}
->  }
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index ed16ef7c26fa..29ec9ba59d92 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -2492,3 +2492,10 @@ void pci_assign_unassigned_bus_resources(struct pci_bus *bus)
->  	__pci_bus_assign_resources(bus, &add_list, NULL);
->  }
->  EXPORT_SYMBOL_GPL(pci_assign_unassigned_bus_resources);
-> +
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus)
-> +{
-> +	pci_bus_size_bridges(bus);
-> +	__pci_bus_assign_resources(bus, NULL, NULL);
-> +}
-> +EXPORT_SYMBOL_GPL(pci_bus_size_and_assign_resources);
-> diff --git a/drivers/pcmcia/cardbus.c b/drivers/pcmcia/cardbus.c
-> index 5e5cf2c3e2c8..19df3f9228a7 100644
-> --- a/drivers/pcmcia/cardbus.c
-> +++ b/drivers/pcmcia/cardbus.c
-> @@ -81,8 +81,7 @@ int __ref cb_alloc(struct pcmcia_socket *s)
->  	/*
->  	 * Size all resources below the CardBus controller.
->  	 */
-> -	pci_bus_size_bridges(bus);
-> -	pci_bus_assign_resources(bus);
-> +	pci_bus_size_and_assign_resources(bus);
->  	cardbus_config_irq_and_cls(bus, s->pci_irq);
->  
->  	/* socket specific tune function */
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index aa3765a20a96..d89aeb7c9ff7 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -1569,6 +1569,7 @@ resource_size_t pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx);
->  void pci_bus_assign_resources(const struct pci_bus *bus);
->  void pci_bus_claim_resources(struct pci_bus *bus);
->  void pci_bus_size_bridges(struct pci_bus *bus);
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus);
->  int pci_claim_resource(struct pci_dev *, int);
->  int pci_claim_bridge_resource(struct pci_dev *bridge, int i);
->  void pci_assign_unassigned_resources(void);
+diff --git a/arch/m68k/Makefile b/arch/m68k/Makefile
+index 0abcf994ce55..27086950e7ae 100644
+--- a/arch/m68k/Makefile
++++ b/arch/m68k/Makefile
+@@ -124,7 +124,18 @@ else
+ 	$(KBZIP2) -1c vmlinux >vmlinux.bz2
+ endif
+ 
+-CLEAN_FILES += vmlinux.gz vmlinux.bz2
++vmlinux.zst: vmlinux
++
++ifndef CONFIG_KGDB
++	cp vmlinux vmlinux.tmp
++	$(STRIP) vmlinux.tmp
++	$(ZSTD) -19 -c vmlinux.tmp >vmlinux.zst
++	rm vmlinux.tmp
++else
++	$(ZSTD) -19 -c vmlinux >vmlinux.zst
++endif
++
++CLEAN_FILES += vmlinux.gz vmlinux.bz2 vmlinux.zst
+ 
+ archheaders:
+ 	$(Q)$(MAKE) $(build)=arch/m68k/kernel/syscalls all
+-- 
+2.56.1
 
