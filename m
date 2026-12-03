@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796335387;
-	b=Ij6cSq4atF1m9DDjo9zqTP4MXoDSL4FxLGPN1R9z+LqIR1RwxC3F5Y3UZDT3/iDzEu14
-	 AnrJG5NYm3nuDc98X+xuOjMRL0mt7GdryeBQa0dDYFRyOAvYwERiCsgc3GCBmZZIHdf9h
-	 8HlAqFSB4YrSI1g3NOxe1cPvYgW+MVZx2KZjM5jr8ppZwXKtoYga7j7pSNxwKGUrMFCfV
-	 KjWN6eK6MhU6T7U452vPKuB5h4wbWFqLz920ItN1TEr16aTn8OXZYaEUiOrTYobsLzM3N
-	 ITLY/pl58lwiVRT0U7s9R5wI81ePVyVQkmxxbfN/CYNYhjObgQafXX2YKgFhsS4mWdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335387;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796342219;
+	b=n0ryKIlcaeFtIg8DQ+0XtZyYKyR3DL+MkBJUOfSkM+fFb5W5eFWK8wWtPWlyFP1848EZ
+	 rmX4yKDSBQ40hoP4tZhqvYbPQ1e62tfauKctFkZQy+e2mJzpqhQStKyZsOOUE03HSt9Cr
+	 7aEJRAwBJAsosut+dswzmUMYFvgB3Aicp/lWbjaZ0YrhY9vyxtxGglnLWtP8MdLFwuZKk
+	 gg16gibpXWuC14f3Lmupx5mO/2PgTkxnbHE0GtbXGdr/uHgiluLyRyFdRlRrkSlZD6nc9
+	 sVa2rk1EhIihGpOwwbFS+OUPY/5/drUOe38B2jpERA3ajKhy1e1VRJMldRNEz4KgVEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GS5iM4zk9bLa/BFARL8MDNwMycvqGPwmjOB4VaJ77H0=;
-	b=OI3vmlHhzGMZO4KxUUkbIsigKNZcithoz80JqwlBdakyCDv4w9IbEK0TkuRZBJm34vqw
-	 aTpmBeFXtPz6sH1UIwvoiltB6nFB3KWp/r/U3HWyJcEYhcKogk+OVoL2uhfO2c9SLy3SV
-	 SL7B6GKQkhuGFIWmN1d27cyHGi1zWzS32VCFZtRu7oeW0GbSTvTfFtd4Nsmj7NbV91LMI
-	 5zy5xhY294s2DsB04t/GwVFDpuT0BK2uuyrqu675lUl+5ge6B1MZPWhiIybWieuCbnBwe
-	 Gn6wEOCJakHmAcgY+/KwvgpjYNpJfu6QbVZyybh6/51K4xO/N+j3AOSlyvwj/NLMlhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6nbdPva;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PsVnTVjAXuFI4FsoXgBFiN3ezbpm2Wm9yc2XfgZSMpY=;
+	b=p1aMFs3/os7lBqZF7AAXBmCMjrqdw9Ys/WdWrgslPAEVMASipyjR0pGHwkXLimhVhVWa
+	 ku/GHeEDnDTwtcELmQX/28NbqwH7Uu+KSF14ndLFJRYBFiNg1CYXR1M+iSHdyMevRg5zV
+	 mYB+ln4HSYCXi98XB7RkufLz2vlBILdWpQlT5iewkmsf+WwkIE7fDb2XSvlRfa68aUX7h
+	 mZxqyosic98MaOHVOrcPV50knFrdLISLU4F5XlTcGcYUSwEWKNFy/ggYK2egkVEyCxNcl
+	 RJ7rA6J0Hwcw2ZEiIHqQ1YBlVsKUF62PoBmuv4UgV0GbRZOP/AzM5twWpA7xUm+8+2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=MccECfyv;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED80606A32C
-	for <linux-m68k@lists.linux-m68k.org>; Thu,  3 Dec 2026 22:03:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED80606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1345A606A322
+	for <linux-m68k@lists.linux-m68k.org>; Thu,  3 Dec 2026 23:56:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1345A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6nbdPva
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4e04eda5aso2090057b3.1
-        for <linux-m68k@lists.linux-m68k.org>; Thu, 03 Dec 2026 14:03:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796335386; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ga8T5hHa+LVFvWG1P4GQSljKwO8aZyTuSX3X83wz569paelisy+APBt6fBnnp9tSfV
-         JZUEI0ReTmYklVFQcfIaYSAxJtsCloxR1N9la+J4WYqbWeP7dPmt2CRK48Q9ttCfbD/S
-         X/Zi8NZGFTr0V60BhT+4bUjTfNhsT0CqIgOxyhyfxxlgAEzVgZaccCNO6DtVDeKxZkg7
-         oQIXP124zGSVkpgthoihpkdqoAmebBwCyE2zZ7rPJ35xAao4hWSQTeOBX/tGAjM75fNE
-         mEaGDD1Spxf19g7e1E79+yCIFeHOW9nK/XTiXJhc75KQ/yZX7qLEcfkBdo87+z7sNlS1
-         LgFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GS5iM4zk9bLa/BFARL8MDNwMycvqGPwmjOB4VaJ77H0=;
-        fh=izwxL/9s42iJMoxnR8gFol7URuniIk+wz18CmMTtTwo=;
-        b=Ua2GzY/0DnOpXfxY6bRTa7fgrpXS20R8+7OcX+Ykfhe7YfkLjLiXVA8VNE1DT+AGXk
-         60Efim1XqIdWx+qPkuElcGY0UsZBKaWrTrHgzYS66v90J4Wto2NLv0tGNGH6Ym9HN58b
-         jBwD1Wht1ol/TdYd/xx2aYknugHiyQMMlC9vgkVczm9Z0crDwlaOfHj4i87O2cunR33A
-         s42043bsXJmv0VwzIzrBsd3QpplPNvM+ljyIkNq2t8hGyApaf/lCUMKEiNvW70KvthD2
-         hqAbs+KJiyMuTR9cTwwkJFNgNmDk4mPAei8RG8P5s/PIsp7BuJ+XuDwnNLdwgfAOpSHq
-         m2Mw==;
-        darn=lists.linux-m68k.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=MccECfyv
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0458cc9easo4124625ad.3
+        for <linux-m68k@lists.linux-m68k.org>; Thu, 03 Dec 2026 15:56:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796335386; x=1796940186; darn=lists.linux-m68k.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GS5iM4zk9bLa/BFARL8MDNwMycvqGPwmjOB4VaJ77H0=;
-        b=A6nbdPvaT3dLo0N/W6FkPjIVyng3/4t+bd3mhS4S1bh+j5UYfcKOyB4cw4Wf8A2niT
-         cubJ+Ic9DNDrkJ32gNrg66mf5Nteir2Bl/xbF+48lhQMu/0Lj1uo/kPdOxyGcrwvkgLu
-         hZ6xOLvgjALCJ3DwnU+9LwFpTvdeRiHCAQwjpAFnsg5shkqGavEqcef6MenmFP91tRBu
-         aBIxgASqL9pws4B/K8m3UVnF80wzEdKGhbjGi7yNToezwHBryevMLVpl40rYwkJi4IVb
-         56A1D+6WwjNBoXYNfiqGlks5kSptA8Kxegn8zLCQ2W0T5xLLv+AtbqSSWZ3Fytu49wED
-         YfCQ==
+        d=0x0f.com; s=google; t=1796342217; x=1796947017; darn=lists.linux-m68k.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PsVnTVjAXuFI4FsoXgBFiN3ezbpm2Wm9yc2XfgZSMpY=;
+        b=MccECfyvpI7XeI5KufO+9ipPMT6QwP5Hp6SCC6w2BDibXTpNVjlTxcGBgnVuwwVXrB
+         OxgDt+LdRw5Qmq0uZatyohZhksbxA79EAWeps/VgkmlEhNn83bjepnyVn4I+JG9LU7DN
+         umgXnbgHnsoQiYuz9l4B0q3ehkQYq4Bd3OS7Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796335386; x=1796940186;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GS5iM4zk9bLa/BFARL8MDNwMycvqGPwmjOB4VaJ77H0=;
-        b=cer7BqoJPWJ5wjN/H6tzWiPt/jevUZDX6697X6tRtkiJRlIMsG/RRRmUY73IJP0qb0
-         JN+4c0+cU5+3ChjDF51hZ9I1dmEn9+3y0VllFLpgo1nGgBwoQnC41dy/h/yyYYdoDbhB
-         iQ93HrP5rraoFLEfe+juPqBCIsSIRC0TR8rnBIjONDZCk9GuLiWFzCxl85C3zFWecsa8
-         DKxCHtX0HaMo4DUeFW8U5GcsTq2VxJDHF44lCP8wqwZNY20L8qn/BPvps3q233xuREas
-         ygivl/fPLPxEwR3W7lX05oke7It4Mj3u5nzp1tz0VBNH1rwz8ppcnzYoHf+9/E03m+js
-         NY8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGtGzFI/F0y/hi1sTlNN5wGFx6shkihVzFtMpsnQV7ALbfd5JaHQYBKbkWnSeR56xUwkZ6Z7OsUQDit@lists.linux-m68k.org
-X-Gm-Message-State: APuU4Z9oHvuIzGEAnT9HzTehSzaccl+Xuo6kqcDMGEmXTOb3xxqRw+ld
-	LAL2s6EKRF1B06fuTtxIxf0m4XUjPZZpFSbOBe/q4cWrienRSd7i+zWbZFs9lwMcQfUX6lVnQAk
-	5NN9HB2565jlB3DKOPC2dsN96fE7kBas=
-X-Gm-Gg: AZFdTZdlBnmJPCWU8152Sa7fRY+JyUuMluo/ZHBbYJwyKjigxSHSVHQUGZaI5r75Ou8
-	+z/w0nJAn73DZiEZQNMfh/5mSJbxoryXpy10MBD4fwVu4Z47byL0XCBc29m8CGw2rPeayLEPUk3
-	+Mr0fTq45V/gHxsUOTi3OzAqqP9GkX3Ja/nYfp1wWsN0gL9HOChc2MMnTaOzz1xj56Ndx6xqKai
-	JaEM1+SH8ZNvnwrJ3uZ02JFb6fpuMQR+Vk7+PEMuPD8MMYlpa74so7xisBFFSmn5SrFb85IZrcI
-	qg82iV03bfvjd0/k4YzlsQ+ECflxDvRfC5YcX/xEbTdW/YkdsTHoYEgbU5LQ7p50E32xUjTEZ4y
-	iNee1w4QgTze7KD+nmU/jz+SEwYpVo9fhBVTl
-X-Received: by 2002:a05:690c:d8f:b0:8b4:f24d:b6f1 with SMTP id
- 00721157ae682-8b66065f920mr1848277b3.16.1796335386320; Thu, 03 Dec 2026
- 14:03:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796342217; x=1796947017;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PsVnTVjAXuFI4FsoXgBFiN3ezbpm2Wm9yc2XfgZSMpY=;
+        b=20aSyfKfxEs5DUwHEDSvF+2tYvLHkm0IIIT/AwctA2kojANh/eXTkcMeE2mpqJfDdd
+         3ksqzDGTeyTXAamzAbRUM/iqhfdoEn03vEK79dJynXuI7zmIqtBbjLCZif3J57STmUWF
+         rkhq41nw3x96kpHVXAV5jKB5VONBD64SEbAT5M1hSb5WXPi9BUpGwj3Xm74jJ8zNGY5C
+         ratDzSeZPeouNOaMyV49+OXdnzrrdQp0KbFf/pgg0tTs6U1WJlG5L0Zxvt+yRvaRQylp
+         1jdsUdy8bst3o4YbdsbjbgWKVyZBxK/IYocKYAkzvrbkSUVr+cG3JyhDl4KieQDuu35j
+         X31Q==
+X-Forwarded-Encrypted: i=1; AL+hErEyaLyY3YndykiUOap6jGlF7NVb5PyYsIAPadTO+dgTre1OajanWdpdC0KUwYG84Uob8AiZTAP4+O9C@lists.linux-m68k.org
+X-Gm-Message-State: APuU4Z+iw1KHIDNgSixxy8u92wtq8es0JIHRGwVDZ3MMHGMkzhiTIZG/
+	7/yovmooamZErruPQ9QRDfY/DfSX7rra0NCDgcTI2lrxeiLxGikbVPA9Gvreil46Pmo=
+X-Gm-Gg: AZFdTZfT0KyNXvI3luGbNaVSP0CiovhwaEr+VKes7+wRhHSqE4/QF0eBAxry1kVzFr7
+	KZhVV+rpFBoucTFz28WMY2I57PcjGNTugC1dJLxU/yyzDxSvdb6fP24d4axqvMvq0M8GqTL3HIh
+	u156rPrsgT14vVHVEZOUhv+dNg09JKAyHW5vF1irVrYNWGq8MXbVTDQbzzv4Bg8iO6qJ9I9Mnwx
+	6aVnVPvDM6X/GyD7FD7Lz+TboI6Q5Zcqdi6WXe8WmKs7D67dVDH3z8q7xyi5qfHy9fp2QG6KX+g
+	fpi49KtH10K8EEPTw9Pj3E0WG0cmQ7egyiBB37Gm6Tn89On416TvzGvbULAK/h2vOKEHbaScqtH
+	HufwdUdca9/vxHJ/Foy0spFvGl6HFol3AS61iBe1l+G0fUjxOsaadEC64Luw7T0OtMP1oB4hKyI
+	D6PSN9GJ6/wHqtztQqE1+x6BhynH2DMWhtR4vLaDrDaYM4p1En2zg1aco2SLdG3mk0nsmex27E8
+	r1bSkmwqyhmZzVIKY6yQwFo/G44SRQ6/5DRUR4PGVnk58T9blxcKh2QwP2UZAOc6f0b4A+r33SO
+	eLbvLbluHV/LWEcz9lOY9/76orzgvKGEOSx+D3oV30PgmrFw4zc6+H6TvTPidLlewfvUrjfu
+X-Received: by 2002:a17:90b:562c:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b5e0636263mr132205a91.31.1796342217015;
+        Thu, 03 Dec 2026 15:56:57 -0800 (PST)
+Received: from shiro (p1721212-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.166.141.212])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc56313sm934064a91.14.2026.12.03.15.56.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 15:56:56 -0800 (PST)
+From: Daniel Palmer <daniel@0x0f.com>
+To: geert@linux-m68k.org,
+	linux-m68k@lists.linux-m68k.org
+Cc: linux-kernel@vger.kernel.org,
+	visitorckw@gmail.com,
+	laurent@vivier.eu,
+	Daniel Palmer <daniel@0x0f.com>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Denis Ahrens <denis@h3q.com>,
+	"Steffen A. Mork" <linux-dev@morknet.de>
+Subject: [PATCH] m68k: mm: Set min_low_pfn to the start of RAM
+Date: Fri,  4 Dec 2026 08:55:21 +0900
+Message-ID: <20261203235521.2914377-1-daniel@0x0f.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -104,50 +97,63 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202073219.96697-1-artem122novak@gmail.com> <CAFr9PXmM_9BOnzrswXShPJwvcBtsxA4ZaXFHeE4K7t+4NFsq+w@mail.gmail.com>
-In-Reply-To: <CAFr9PXmM_9BOnzrswXShPJwvcBtsxA4ZaXFHeE4K7t+4NFsq+w@mail.gmail.com>
-From: Artem Novak <artem122novak@gmail.com>
-Date: Thu, 3 Dec 2026 16:02:55 -0600
-X-Gm-Features: Aa3M54pcQeBHfHJ971p0RsdtT06V1sehSwpZ_1nxYysmdxalF0w7uxH4NGlmH1k
-Message-ID: <CAPufuhZgsPMbQm+SEMG0qbwpM7Y1b4B-pSJrGTYvNx56eN8ZOw@mail.gmail.com>
-Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
-To: Daniel Palmer <daniel@0x0f.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Finn Thain <fthain@linux-m68k.org>, 
-	linux-kernel@vger.kernel.org, linux-m68k@lists.linux-m68k.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Daniel,
+Currently min_low_pfn is the first page after the kernel image.
 
-> I think I even sent patches to add lz4 a while back, some of my m68k
-> machines are booting from lz4 kernels...
+Freeing the init sections causes some memory at the tail of the kernel
+image to be freed and become available to be allocated.
 
-I'll look into those patches and the existing m68k
-LZ4 boot support before proceeding with v2.
+Since commit b12d66278dd6 ("dma-direct: check for overflows on 32 bit DMA addresses")
+dma_capable() checks the memory that is about to be used for DMA isn't
+below min_low_pfn so if memory allocated from the freed init sections
+is passed in it'll be rejected because it is below min_low_pfn resulting
+in DMA not working for SCSI etc.
 
-Best regards,
-Artem
+The kernel image itself is protected by memblock_reserve() so we can
+just set min_low_pfn to the lowest RAM pfn without having to worry
+about the kernel get stomped on.
 
-On Thu, Dec 3, 2026 at 4:16=E2=80=AFAM Daniel Palmer <daniel@0x0f.com> wrot=
-e:
->
-> Hi Artem,
->
-> On Wed, 2 Dec 2026 at 16:32, Artem Novak <artem122novak@gmail.com> wrote:
-> >
-> > Add an optional vmlinux.zst target for building Zstandard-compressed
-> > m68k kernel images.
->
-> My comment is basically the same as what Finn already said but if you
-> are going to add another compression format to m68k make it lz4.
-> Anything else is not going to decompress fast enough to make it worth
-> loading a compressed kernel from disk or network and decompressing it.
-> lz4 also has an advantage over gzip in that it's not a complete
-> nightmare to do on demand IO for the compressed data.
-> With lz4 you have a block size and can fetch a block, decompress it
-> until all blocks are decompressed without much effort.
->
->
-> Thanks,
->
-> Daniel
+This also means the workaround the virt machine had is no longer
+needed so get rid of that too.
+
+Fixes: b12d66278dd6 ("dma-direct: check for overflows on 32 bit DMA addresses")
+Tested-by: Daniel Palmer <daniel@thingy.jp> # Amiga 4000, MVME147
+Tested-by: Denis Ahrens <denis@h3q.com> # MVME177
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # Amiga 2000, Amiga 3000 (FS-UAE)
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+---
+ arch/m68k/mm/motorola.c   | 2 +-
+ arch/m68k/virt/platform.c | 3 ---
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/arch/m68k/mm/motorola.c b/arch/m68k/mm/motorola.c
+index f3efa0d13963..ad7777541100 100644
+--- a/arch/m68k/mm/motorola.c
++++ b/arch/m68k/mm/motorola.c
+@@ -511,7 +511,7 @@ void __init paging_init(void)
+ 
+ 	high_memory = phys_to_virt(max_addr) + 1;
+ 
+-	min_low_pfn = availmem >> PAGE_SHIFT;
++	min_low_pfn = min_addr >> PAGE_SHIFT;
+ 	max_pfn = max_low_pfn = (max_addr >> PAGE_SHIFT) + 1;
+ 
+ 	/* Reserve kernel text/data/bss and the memory allocated in head.S */
+diff --git a/arch/m68k/virt/platform.c b/arch/m68k/virt/platform.c
+index 764f556b4b32..1b3b99dd9557 100644
+--- a/arch/m68k/virt/platform.c
++++ b/arch/m68k/virt/platform.c
+@@ -41,9 +41,6 @@ static int __init virt_platform_init(void)
+ 	if (!MACH_IS_VIRT)
+ 		return -ENODEV;
+ 
+-	/* We need this to have DMA'able memory provided to goldfish-tty */
+-	min_low_pfn = 0;
+-
+ 	pdev1 = platform_device_register_simple("goldfish_tty",
+ 						PLATFORM_DEVID_NONE,
+ 						goldfish_tty_res,
+-- 
+2.55.0
+
