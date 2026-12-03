@@ -1,86 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302694;
-	b=3W/M5urre9G572eNyE6yKuwbQCNRQy9rbRb8vQNNXDpj/OVZREiYFxLwI8STvV4YmrzX
-	 IRVA7thYBLv4x7bO//PbLfBY6jU4vGR/61VIIZOcmIEHMldas62HfhL6RhbtcbydK0meY
-	 S+i+jiMvhhW4EU6ufoPPnskp8YFBNmYtIzCfRi0d9uApbdU+WNHUaMna8BOseceKPpj54
-	 mxQp5QT5batfzlP9S01IA6h3+R3X0afZ1Y+7TXl2ewoMwhzuRACkYgM+vmp1drin+p4xQ
-	 7tp633ZTIL2I7/7LO6esoNuTbTNNU32pEpoHxTminpUiBYzeJZfmIsWBVoWvtKPGxKg==
+	t=1796304777;
+	b=F6TSciKqfR9EyuHhPDyd4t9qs11lViiwiPiYZUNkeuaazfgvXtUOZY3q1iWcHsKV5CMa
+	 c1N3Jt50Ag3wztVJxnGRqs9ht2CoSwz6PfVKdb/i8KldYFL0UKeyAlpsSC85ye+AqrNPK
+	 urMAOGu4NL89NhDJCtwX0Tr2k618dBFe/lLWMimaYpmRXZRrejQ4z6sHKnTWV7VG8lGXU
+	 rz2AQx8zq2RueQ18TfL5VrqyMd+tRQBHujCVDHfC2Q4RjZfdQHx+jXRlLzsdNfrglJHaT
+	 Q7h9mb5gRveggjsq1qiumxMJ+Hh+GFG3jSHQMskrhEAvkdxCFR4uBZFIAJQm2lC7P/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302694;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:Autocrypt:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=tjatMcTXD7ctLZ0jE7HpOMH6nbDr9/3HP2tpotVKiiA=;
-	b=bFmgv9tJY9m9ppqXceTSU2njHqnod2PqlkemkWHN/ueJ1HbfLQzrpbHZv+BM0eBcQCxy
-	 wSpzadlrc1AoG4Gopvc1crgA9qz/olgUR3KihbD8uLY7t7LeO4RmAWj4U3Rb0aYdCY8uB
-	 RDKxoNHCHS541U+/AkGw0Hx7Ff6VdJKrW5mH4mJCBo1fqQyGzDfJVsP+VrkayPy6L+Zas
-	 XBPQRtfETgunJPpwetUt2WONbi/MjEWo/K6CeS4f4kYS2J+olaPASm3yRdk7FEfqBPGm8
-	 ZZIFzmtw+PWqHc82YSgUSL3onO44ATz2KYwNvZ/s+rvg0lhiVpMtfe99lFPC7zrfdlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304777;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VqexzPnoqulfHq3we72Y0pSPltc4LLxzj2wPCg9HUp0=;
+	b=mosDV0vLj/5Fdi0PmOR2r3Wf/piAxpChfQt9BspiywBN5bdTJwE4ahq8FqrGpaRfdMk+
+	 ts+Jlu+yn0cJeEhVD2wfLnE+rpXiJFOviKukCn7ixe695CU2As9Pv3k2L0VNxAktonR+S
+	 ws/PnP389+p+YHHGMtVHriXrXFRUzu4YSp10cgI+7UbkjxyCdZUu8cmposIlBk5cHFiAM
+	 cTzom5YWzHhsf6IBqrDccqYtJtxblyRtzBiGkT0GI1QG7rtQXtiqxvUQOjoWo4e26TDsh
+	 XxllkdG33XQfZyGC8nM/zLYF/1TpJCqNeIobqiTIbIfudUGFFOBJbeao/uaGt/uKN/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=YlO5TsNr;
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	dmarc=pass header.from=kernel.org;
+	spf=pass smtp.mailfrom=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bjd+F9bm;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6198E606A33D
-	for <linux-m68k@vger.kernel.org>; Thu,  3 Dec 2026 12:58:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6198E606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E2DC606A332
+	for <linux-m68k@lists.linux-m68k.org>; Thu,  3 Dec 2026 13:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E2DC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=YlO5TsNr
-DKIM2-Signature:  i=1; m=1; t=1796302690;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PGxpbnV4LW02OGtAdmdlci5rZXJuZWwub3JnPg==;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:pM5S9SA/2mFHVCbb4q6mGhJLkZ0z
-   zPXtVE/G5W3wnIUkXbmdejCbk6D1ErLL97CIVWGHzFnugTChMGV1I4vnmx1Z71/YWgeGtNf9AXo
-   hmTBxXqsNI561Ij9SZEXbMJ/+DL1VEUDgcFTlF14vp0LrNgpOkT334UkVMBP8s9h2UKdAqZr7gM
-   uwRnAYtU2yWUREywcoxXHmJwGiFc2u8nXizspJYc0C5odbfbI29N4gSxBCVKV3Qz6U4NNKv5ACU
-   3k0t3qqsOrylfb3h7V1aSe1fz8CyYZ5r7HVYQ74AUurlgzzHRBJXTrlUPjQl4oGOe7pV1LMldZj
-   csgu6Ok6SX/TVg==;
-Message-Instance:  m=1;
- h=sha256:
-   S32Qj3FrZNEbu1hXuK7nYjSUgXNPeZXglk7ZdHJ4wNc=:
-   lfb7gM5vnsoiDZkinIPABup4O30vdU7xyqRtA18haDs=,
-  sha512:
-   njSJn7U4lp9JUU0rX2GLyYqXqRdO71/8mMsj36pKteOwWmK861OIQTsaaTfp3+RKWssvAnWfAYJ8KrS+WD0Tiw==:
-   oBlwLfYFOgbZcYe3nssqQKqQNSjEt3gcBo1FCUdI4Aj7j9fxJTI6xh50JHd0aRIr+X1npsevQ4I/SJ2hlxHbQQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1796302678; x=1796907478; i=linux-dev@morknet.de;
-	bh=tjatMcTXD7ctLZ0jE7HpOMH6nbDr9/3HP2tpotVKiiA=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=YlO5TsNrSiNqVX+rboNHTxN8x++b8BmJdgqq4KIoQK+NFS7gvH60yrLL3cxMxMtM
-	 UmnxFm7eFmo5nOP9enQu4P7ju2/Utz449FDyTuUTBkjSAvXP/zo+2AM5r9NKtlm7g
-	 HlrPdpaS2tndETa1wC4oe0yEESya/DfgB4DY7EqkYudQusy3ZHkkQ9OhRDkJm8/LY
-	 C0sVJuVWnPGohv1e1un9jzekEfz0tfC8xY/1z7iBcynY0mXeBpaurXcyE6yE/QpxM
-	 IH24HeLcncKPOfIJA7zSTHa3li/nNhTC+odXX52J6kbxMi+5bSWrngNyafK7fO6XQ
-	 riviA0LZ4l9aNR2RzA==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1M1aQN-1xba9t2Tdr-009Xmm; Thu, 03
- Dec 2026 13:57:58 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B3Cvv8I1431163
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 3 Dec 2026 13:57:57 +0100
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B3CvuFB517810
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
-	Thu, 3 Dec 2026 13:57:56 +0100
-Message-ID: <1a81fe11-524b-43c1-b1cd-e8667f76d593@morknet.de>
-Date: Thu, 3 Dec 2026 13:57:56 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bjd+F9bm
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 539AF62932;
+	Thu,  3 Dec 2026 13:32:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 437911F000C1;
+	Thu,  3 Dec 2026 13:32:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796304775;
+	bh=VqexzPnoqulfHq3we72Y0pSPltc4LLxzj2wPCg9HUp0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Bjd+F9bmN6Xxa4wgyak9jrLEcvgvuebkkOU96weogOmZbeYH5PtC/TCkpfTLHi1hA
+	 QMwQWOzoiZChNcC/rwArIkud4e3gIgUgzgpzYcedtSRRwUGl2ZI6/zT/U3XhfNvY94
+	 SXRhI+Q4A4F1eZEssmyNTAh/S+H89vYtKPOavQVLZhwRSyif4iONN1nuTHUWhPzYJ3
+	 DSM93tq2T36JD8foKPNL+L05+Ih+vNUEYdO9O5Ddvrv1JBYf7hhCMmNBuPtIXvK8ZG
+	 NcTsm/VTxHIC6wF+cB9MMbgm51GXH2alPlfCdiK8XlygvKfL1d9UyUgotedER1W/Px
+	 SMOwy2PTDQQlg==
+Date: Thu, 3 Dec 2026 14:32:51 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Angelo Dureghello <adureghello@baylibre.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
+	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+Subject: Re: [PATCH 2/2] drivers: pwm: add mcf54415 mcPWM support
+Message-ID: <axFJHCoOAZN0EaH0@monoceros>
+References: <20261005-wip-bl-stmark2-pwm-v1-0-168b9dc653f2@baylibre.com>
+ <20261005-wip-bl-stmark2-pwm-v1-2-168b9dc653f2@baylibre.com>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -90,158 +66,791 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] m68k: amiga: lower min_low_pfn to make RAM DMA-able
-To: Daniel Palmer <daniel@0x0f.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Thorsten Blum <blum@kernel.org>,
-        Denis Ahrens <denis@h3q.com>
-References: <20261105132752.1226267-1-linux-dev@morknet.de>
- <CAFr9PXnkjAYc7OWc4TVcKZeJA93Jj+pPAz=5u8rVRLTqCq8vvg@mail.gmail.com>
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-Autocrypt: addr=linux-dev@morknet.de; keydata=
- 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
-Content-Language: en-US
-In-Reply-To: <CAFr9PXnkjAYc7OWc4TVcKZeJA93Jj+pPAz=5u8rVRLTqCq8vvg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="festxwceb6xoebyw"
+Content-Disposition: inline
+In-Reply-To: <20261005-wip-bl-stmark2-pwm-v1-2-168b9dc653f2@baylibre.com>
+
+
+--festxwceb6xoebyw
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:vkju3yE1kZ/IMHtLpNPeTxbU6KXD1LA4bslc1YFMYvKOA2yHCTv
- yAFVYyDiaduXBq4h3DmY+8cz8Q5P5TeiFE3vwWUVy14eP5CbBOYrnvIW7mHCfxNN+mYNePx
- JZ9BNGFBB/9uUlF6NAwZoZveSjinxEK3EN4BAHXiV/4Nnp1VYNWUAGiQzayA7p6MBk24Kx5
- m/NozCuQ8UUejV6URXoSA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:J7SXw7BSNJk=;vn8PkyUPU1It2VpKrvT8VUTzWmz
- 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
+Subject: Re: [PATCH 2/2] drivers: pwm: add mcf54415 mcPWM support
+MIME-Version: 1.0
 
-Am 03.12.26 um 11:50 schrieb Daniel Palmer:
-> Hi Steffen,
-Hi Daniel,
+Hey Angelo,
 
-> On Thu, 5 Nov 2026 at 22:30, Steffen A. Mork <linux-dev@morknet.de> wrot=
-e:
->>
->> With reference to the patch by Denis Ahrens for the MVME16x platform, t=
-his
->> patch works in the same way for the Amiga. Currently, all DMA-capable S=
-CSI
->> controllers have ceased to function due to the same underlying issue. W=
-hile
->> the wd33c93=3Dnodma parameter can be used as a workaround for the wd33c=
-93
->> driver on the Amiga 3000, other drivers =E2=80=94- such as the zorro_es=
-p driver
->> (tested on a Blizzard 2060) -=E2=80=94 fail completely once memory has =
-been
->> released by free_initmem().
+On Mon, Oct 05, 2026 at 12:06:24PM +0200, Angelo Dureghello wrote:
+> From: Angelo Dureghello <adureghello@baylibre.com>
 >=20
-> Can you check if the following works for you?:
-This simply works. :-)
-
->   --- a/arch/m68k/mm/motorola.c
->   +++ b/arch/m68k/mm/motorola.c
->   @@ void __init paging_init(void)
->           unsigned long max_zone_pfn[MAX_NR_ZONES] =3D { 0, };
->           unsigned long min_addr, max_addr;
->           unsigned long addr;
->           int i;
->   @@
->           high_memory =3D phys_to_virt(max_addr) + 1;
+> Add initial basic mcf54415 mcPWM (motor control PWM) support, to be
+> used with mcf54415/6/7/8 NXP SoCs.
 >=20
->   -       min_low_pfn =3D availmem >> PAGE_SHIFT;
->   +       min_low_pfn =3D min_addr >> PAGE_SHIFT;
->           max_pfn =3D max_low_pfn =3D (max_addr >> PAGE_SHIFT) + 1;
+> Signed-off-by: Angelo Dureghello <adureghello@baylibre.com>
+> ---
+>  drivers/pwm/Kconfig   |  11 +
+>  drivers/pwm/Makefile  |   1 +
+>  drivers/pwm/pwm-mcf.c | 646 ++++++++++++++++++++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 658 insertions(+)
 >=20
-It's a better place to fix a whole architecture rather than distinct
-platforms.
+> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> index 729776086879..ddb98bec33d3 100644
+> --- a/drivers/pwm/Kconfig
+> +++ b/drivers/pwm/Kconfig
+> @@ -486,6 +486,17 @@ config PWM_MC33XS2410
+>  	  To compile this driver as a module, choose M here: the module
+>  	  will be called pwm-mc33xs2410.
+> =20
+> +config PWM_MCF
+> +	tristate "NXP ColdFire mcPWM support"
+> +	depends on M5441x || COMPILE_TEST
+> +	select REGMAP_MMIO
+> +	help
+> +	   NXP ColdFire mcPWM (motor control PWM) support. This module is
+> +	   available in the mcf5441x CPU family,
+> +
+> +	   To compile this driver as a module, choose M here: the module
+> +	   will be called pwm-mcf.
+> +
+>  config PWM_MEDIATEK
+>  	tristate "MediaTek PWM support"
+>  	depends on ARCH_MEDIATEK || RALINK || COMPILE_TEST
+> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+> index 5630a521a7cf..471c29e25255 100644
+> --- a/drivers/pwm/Makefile
+> +++ b/drivers/pwm/Makefile
+> @@ -42,6 +42,7 @@ obj-$(CONFIG_PWM_LPSS_PCI)	+=3D pwm-lpss-pci.o
+>  obj-$(CONFIG_PWM_LPSS_PLATFORM)	+=3D pwm-lpss-platform.o
+>  obj-$(CONFIG_PWM_MAX7360)	+=3D pwm-max7360.o
+>  obj-$(CONFIG_PWM_MC33XS2410)	+=3D pwm-mc33xs2410.o
+> +obj-$(CONFIG_PWM_MCF)		+=3D pwm-mcf.o
+>  obj-$(CONFIG_PWM_MEDIATEK)	+=3D pwm-mediatek.o
+>  obj-$(CONFIG_PWM_MESON)		+=3D pwm-meson.o
+>  obj-$(CONFIG_PWM_MICROCHIP_CORE)	+=3D pwm-microchip-core.o
+> diff --git a/drivers/pwm/pwm-mcf.c b/drivers/pwm/pwm-mcf.c
+> new file mode 100644
+> index 000000000000..b1dec215ef64
+> --- /dev/null
+> +++ b/drivers/pwm/pwm-mcf.c
+> @@ -0,0 +1,646 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +// SPDX-FileCopyrightText: 2026 BayLibre, SAS.
+> +/*
+> + * Simple driver for mcPWM (Motor Control Pulse Width Modulation)
+> + * controller, available on ColdFire SoCs mcf54415/6/7/8.
+> + *
+> + * Reference Manual:
+> + * https://www.nxp.com/docs/en/reference-manual/MCF54418RM.pdf
+> + *
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/err.h>
+> +#include <linux/log2.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pwm.h>
+> +#include <linux/regmap.h>
+> +
+> +#define MCF_PWM_SUBMODS			0x04
+> +#define MCF_PWM_SUB_OFFS(n)		((n) * MCFPWM_SUB_SIZE)
+> +
+> +#define MCF_PWM_SM_CNT			0x00
+> +#define MCF_PWM_SM_INIT			0x02
+> +#define MCF_PWM_SM_CR2			0x04
+> +#define MCF_PWM_SM_CR2_IND		BIT(13)
+> +#define MCF_PWM_SM_CR1			0x06
+> +#define MCF_PWM_SM_CR1_FULL		BIT(10)
+> +#define MCF_PWM_SM_CR1_PRSC		GENMASK(6, 4)
+> +#define MCF_PWM_SM_VAL0			0x08
+> +#define MCF_PWM_SM_VAL1			0x0A
+> +#define MCF_PWM_SM_VAL2			0x0C
+> +#define MCF_PWM_SM_VAL3			0x0E
+> +#define MCF_PWM_SM_VAL4			0x10
+> +#define MCF_PWM_SM_VAL5			0x12
+> +#define MCF_PWM_SM_OCR			0x18
+> +#define MCF_PWM_SM_OCR_POL_A		BIT(10)
+> +#define MCF_PWM_SM_OCR_POL_B		BIT(9)
+> +#define MCF_PWM_SM_OCR_POL_X		BIT(8)
+> +#define MCF_PWM_SM_SR			0x1a
+> +#define MCF_PWM_SM_DISMAP		0x22
+> +
+> +#define MCF_PWM_OUTEN			0x140
+> +#define MCF_PWM_OUTEN_PWMA_EN		GENMASK(11, 8)
+> +#define MCF_PWM_MCR			0x148
+> +#define MCF_PWM_MCR_LDOK		GENMASK(3, 0)
+> +#define MCF_PWM_MCR_CLDOK		GENMASK(7, 4)
+> +#define MCF_PWM_MCR_RUN			GENMASK(11, 8)
+> +#define MCF_PWM_FSR			0x14e
+> +
+> +struct pwm_mcf {
+> +	struct regmap *map;
+> +	struct clk *clk;
+> +	unsigned long rate;
+> +	u64 period_ns_min;
+> +	u64 period_ns_max;
+> +};
+> +
+> +struct pwm_mcf_waveform {
+> +	u8 enable;
+> +	u8 prescaler;
+> +	s16 init;
+> +	s16 val0;
+> +	s16 val1;
+> +	s16 val2;
+> +	s16 val3;
+> +	s16 val4;
+> +	s16 val5;
+> +};
+> +
+> +static const struct regmap_config pwm_mcf_regmap_config =3D {
+> +	.reg_bits =3D 16,
+> +	.val_bits =3D 16,
+> +	.reg_stride =3D 2,
+> +	.max_register =3D MCFPWM_SIZE, /* R.M. Table 34-4, PWM Memory Map */
+> +	.val_format_endian =3D REGMAP_ENDIAN_BIG,
+> +	.reg_format_endian =3D REGMAP_ENDIAN_BIG,
+> +};
+> +
+> +static inline struct pwm_mcf *pwm_mcf_from_chip(struct pwm_chip *chip)
+> +{
+> +	return pwmchip_get_drvdata(chip);
+> +}
+> +
+> +static int pwm_mcf_regmap_read(struct regmap *map, int submod,
+> +			       unsigned int reg, unsigned int *val)
+> +{
+> +	/* Avoid any global configuration register overwrite. */
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_read(map, MCF_PWM_SUB_OFFS(submod) + reg, val);
+> +}
+> +
+> +static int pwm_mcf_regmap_write(struct regmap *map, int submod,
+> +				unsigned int reg, unsigned int val)
+> +{
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_write(map, MCF_PWM_SUB_OFFS(submod) + reg, val);
+> +}
+> +
+> +static int pwm_mcf_regmap_set_bits(struct regmap *map, int submod,
+> +				   unsigned int reg, unsigned int bits)
+> +{
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_set_bits(map, MCF_PWM_SUB_OFFS(submod) + reg, bits);
+> +}
+> +
+> +#ifdef DEBUG
+> +static void pwm_mcf_dump_regs(struct pwm_chip *chip, struct pwm_device *=
+pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	unsigned int val, ch;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	dev_dbg(dev, "***** mcPWM register set       *****\n");
+> +	regmap_read(priv->map, MCF_PWM_MCR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_MCR:        %04x *****\n", val);
+> +	regmap_read(priv->map, MCF_PWM_FSR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_FSR:        %04x *****\n", val);
+> +	regmap_read(priv->map, MCF_PWM_OUTEN, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_OUTEN:      %04x *****\n", val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR1, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CR1(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR2, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CR2(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CNT, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CNT(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_SR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_SR(%d):   %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_OCR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_OCR(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_INIT, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_INIT(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL0, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL0(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL1, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL1(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL2, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL2(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL3, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL3(%d): %04x *****\n", ch, val);
+> +}
+> +#endif
+> +
+> +/*
+> + * From R.M. 34.3.21.
+> + * Considering a submodule n, setting the n-th LDOK bit, PWM_SMnCR1[PRSC=
+],
+> + * PWM_SMnINIT, and PWM_SMnVAL are loaded into a set of buffers.
+> + * The pulse width take effect at the next PWM reload if LDMOD is cleare=
+d, or
+> + * immediately if LDMOD is set.
+> + * As per R.M., any LDOK bit must be set only by reading it, checking if=
+ it is
+> + * zero, and then writing a logic one to it.
+> + */
+> +static int pwm_mcf_set_mcr_ldok(struct pwm_chip *chip, struct pwm_device=
+ *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	unsigned int val, bit;
+> +	int ch, ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	bit =3D FIELD_PREP(MCF_PWM_MCR_LDOK, BIT(ch));
+> +	ret =3D regmap_read_poll_timeout(priv->map, MCF_PWM_MCR, val,
+> +				       !(val & bit), 10, 1000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR,
+> +			       FIELD_PREP(MCF_PWM_MCR_LDOK, BIT(ch)));
+> +}
+> +
+> +/*
+> + * Any LDOK PWM_MCF bit can be cleared manually setting respective CLDOK=
+ bit.
+> + */
+> +static int pwm_mcf_clear_mcr_ldok(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int val;
+> +
+> +	val =3D FIELD_PREP(MCF_PWM_MCR_CLDOK, BIT(pwm->hwpwm));
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR, val);
+> +}
+> +
+> +static int pwm_mcf_calc_prescaler(u64 period_ns, unsigned long *rate, u8=
+ *presc)
+> +{
+> +	u64 ticks =3D mul_u64_u32_div(period_ns, *rate, NSEC_PER_SEC);
+> +	u32 pmin =3D max(1U, DIV_ROUND_UP_ULL(ticks, 65535ULL));
+> +	u32 ps =3D roundup_pow_of_two(pmin);
+> +
+> +	*rate /=3D ps;
+> +	/* Register asks a 3 bit bitmask to reach 128 max. */
+> +	*presc =3D ilog2(ps);
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_enable(struct pwm_chip *chip, struct pwm_device *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	unsigned int ch;
+> +	int ret;
+> +
+> +	dev_dbg(pwmchip_parent(chip), "%s() enabling ch %d\n",
+> +		__func__, pwm->hwpwm);
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	/*
+> +	 * RUN specific submodule.
+> +	 * RM 34.5: initialize all registers and set the PWM_MCR[LDOK]
+> +	 * bit before setting the PWM_MCR[RUN] bit. We are here always after
+> +	 * apply, so LDOK bits has been always cleared before.
+> +	 */
+> +	ret =3D pwm_mcf_set_mcr_ldok(chip, pwm);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Remove high impedance now. */
+> +	ret =3D regmap_set_bits(priv->map, MCF_PWM_OUTEN,
+> +			      FIELD_PREP(MCF_PWM_OUTEN_PWMA_EN, BIT(ch)));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR,
+> +			       FIELD_PREP(MCF_PWM_MCR_RUN, BIT(ch)));
+> +}
+> +
+> +static int pwm_mcf_disable(struct pwm_chip *chip, struct pwm_device *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int ch, val, ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	/* STOP specific submodule. */
+> +	ret =3D regmap_clear_bits(priv->map, MCF_PWM_MCR,
+> +				FIELD_PREP(MCF_PWM_MCR_RUN, BIT(ch)));
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Set high impedance. */
+> +	val =3D FIELD_PREP(MCF_PWM_OUTEN_PWMA_EN, BIT(ch));
+> +	ret =3D regmap_clear_bits(priv->map, MCF_PWM_OUTEN, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_round_waveform_tohw(struct pwm_chip *chip,
+> +				       struct pwm_device *pwm,
+> +				       const struct pwm_waveform *wf,
+> +				       void *_wfhw)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	u16 half_period, duty;
+> +	unsigned long rate;
+> +	u64 period_ns;
+> +	u8 prescaler;
+> +	int ret, val;
+> +
+> +	/*
+> +	 * The MCF mcPWM (motor control) module allows to set up and down edges
+> +	 * separately, for each submodule (channel) and for each output line
+> +	 * (A and B). Each channel has his own counter.
+> +	 *
+> +	 * INIT and VAL0 defines the whole counter range (max steps 2^16) for
+> +	 *   both A and B channels,
+> +	 * VAL0 must be the "half" of the counter range,
+> +	 * VAL2/3, often referred in the R.M. as PWM23, are respectively
+> +	 *   turn-on and turn-off edges for channel A,
+> +	 * VAL4/5, often referred in the R.M. as PWM45 are the same for
+> +	 *   channel B and not used/set.
+> +	 *
+> +	 * Timer:      time ->
+> +	 *
+> +	 *  VAL1 0x0100            _/|            /.            /.
+> +	 *    VAL3               _/| |          /  .          /  .
+> +	 *    VAL5             _/| | |        /    .        /    .
+> +	 *  VAL0 0x0000 -----_+- |-|-|------+------.------+------. half range
+> +	 *    VAL4         _/ |  | | |    /        .    /        .    /
+> +	 *    VAL2       _/ | |  | | |  /          .  /          .  /
+> +	 *  INIT 0xff00 / | | |  | | |/            ./            ./
 
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-with Blizzard 2060Tested-by: Steffen A. Mork <linux-dev@morknet.de> #
-FS-UAE virtual Amiga 3000
+Why does the first raising timer look different to the 2nd and 3rd?
 
-> Cheers,
->
-> Daniel
-=2D-=20
-Steffen
+> +	 *              | |________|    .________.    .________,    .__
+> +	 *  A out       ._| .____. |_.__| .____. |_.__| .____. |_.__|
+> +	 *  B out       .___|   |____.____|   |____.____|    |___.____|
+> +	 *
+> +	 * Fron R.M. 34.4.1: center aligning the signals is not restricted
+> +	 * to symmetry around the zero count value, as any other number
+> +	 * also works. However, centering on zero provides the greatest range
+> +	 * in signed mode and simplifies the calculations.
 
+I don't understand that. I also tried with the reference manual, but
+failed. Isn't that hardware just a free-running counter between INIT and
+VAL1 and that for output A asserts the output at VAL2 and deasserts at
+VAL3? With that it would be more natural for the Linux waveform
+representation to use INIT =3D 0. I don't understand VAL0 though, maybe
+the counter reaching that values makes the hardware resample the
+registers? And there is a third output that is controlled by VAL0?
+
+
+> +	 *
+> +	 * Signed values are used to have the prescaler working, using unsigned
+> +	 * values no PWM signal get generated (hw bug ?) ?
+> +	 */
+> +
+> +	period_ns =3D wf->period_length_ns;
+> +
+> +	if (period_ns =3D=3D 0) {
+> +		*wfhw =3D (typeof(*wfhw)){
+> +			.enable =3D 0,
+> +		};
+> +		return 0;
+> +	}
+> +
+> +	/* Check min and max nanoseconds limits now. */
+> +
+> +	if (period_ns < priv->period_ns_min + 1) {
+> +		period_ns =3D priv->period_ns_min + 1;
+
+If period_ns_min cannot get configured, the name is wrong.
+
+> +		return 1;
+
+You still need to setup *wfhw before returning 1.
+
+> +	}
+> +
+> +	if (period_ns > priv->period_ns_max) {
+> +		dev_dbg(dev, "%s() period_ns %llu\n", __func__, period_ns);
+> +		return -EINVAL;
+
+-EINVAL is wrong here. A too big request is supposed to be capped to
+period_ns_max.
+
+> +	}
+> +
+> +	/*
+> +	 * Setting prescaler here, same function returns correct divided rate
+> +	 * to calculate period and duty_cycle counts later on.
+> +	 */
+> +	rate =3D priv->rate;
+> +	ret =3D pwm_mcf_calc_prescaler(period_ns, &rate, &prescaler);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * Minimal resolution in ns would be a number.reminder, so using a
+> +	 * mul_u64_u32_div operation, as period_ns * rate / NSEC_PER_SEC.
+
+I don't understand that comment, even when considering
+s/reminder/remainder/
+
+> +	 */
+> +	val =3D mul_u64_u32_div(period_ns, rate, NSEC_PER_SEC);
+> +	dev_dbg(dev, "%s() period val (count) %u\n", __func__, val);
+> +
+> +	half_period =3D val >> 1;
+> +
+> +	duty =3D mul_u64_u32_div(wf->duty_length_ns, rate, NSEC_PER_SEC);
+> +	dev_dbg(dev, "%s() duty val (count) %u\n", __func__, duty);
+> +
+> +	*wfhw =3D (typeof(*wfhw)){
+> +		.enable =3D 1,
+> +		.prescaler =3D prescaler,
+> +		.init =3D -half_period,
+> +		.val0 =3D 0,
+> +		.val1 =3D half_period - 1,
+> +		.val2 =3D -half_period,
+> +		.val3 =3D -half_period + duty,
+> +	};
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_round_waveform_fromhw(struct pwm_chip *chip,
+> +					 struct pwm_device *pwm,
+> +					 const void *_wfhw,
+> +					 struct pwm_waveform *wf)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	const struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned long rate;
+> +
+> +	if (wfhw->enable) {
+> +		rate =3D priv->rate >> wfhw->prescaler;
+> +
+> +		*wf =3D (typeof(*wf)){
+> +			.period_length_ns =3D
+> +				DIV_ROUND_UP_ULL((u64)(-wfhw->init << 1)
+> +				* NSEC_PER_SEC, rate),
+> +			.duty_length_ns =3D
+> +				DIV_ROUND_UP_ULL((u64)(wfhw->val3 - wfhw->init)
+> +				* NSEC_PER_SEC, rate),
+
+That is only true with val1 =3D -wfhw->init - 1
+
+> +		};
+> +	} else {
+> +		*wf =3D (typeof(*wf)){
+> +			.period_length_ns =3D 0,
+> +			.duty_length_ns =3D 0,
+
+No need to specify .duty_length_ns here.
+
+> +		};
+> +	}
+> +
+> +	dev_dbg(dev, "pwm#%u: INIT: %04x, VAL0: %04x, VAL1: %04x, VAL2: %04x\n",
+> +		pwm->hwpwm, wfhw->init, wfhw->val0, wfhw->val1, wfhw->val2);
+> +	dev_dbg(dev, "VAL3 %04x @%lu -> %lld/%lld [+%lld]\n", wfhw->val3, rate,
+> +		wf->duty_length_ns, wf->period_length_ns, wf->duty_offset_ns);
+
+=46rom the nice ASCII art in pwm_mcf_round_waveform_tohw() returning
+duty_offset_ns =3D 0 always looks wrong.
+
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_read_waveform(struct pwm_chip *chip, struct pwm_devic=
+e *pwm,
+> +				 void *_wfhw)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned int val, ch;
+> +	int ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_read(priv->map, MCF_PWM_MCR, &val);
+> +	if (ret)
+> +		goto read_rw_exit;
+> +
+> +	wfhw->enable =3D FIELD_GET(MCF_PWM_MCR_RUN, val) & BIT(ch);
+> +
+> +	if (wfhw->enable) {
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_INIT, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->init =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL0, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val0 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL1, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val1 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL2, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val2 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL3, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val3 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR1, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->prescaler =3D FIELD_GET(MCF_PWM_SM_CR1_PRSC, val);
+> +	}
+> +
+> +read_rw_exit:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_write_waveform(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm,
+> +				  const void *_wfhw)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	const struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned int ch, val;
+> +	int ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	if (!wfhw->enable) {
+> +		if (pwm->state.enabled)
+> +			pwm_mcf_disable(chip, pwm);
+> +
+> +		return 0;
+> +	}
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Be sure MCF LDOK is cleared before finally load any value. */
+> +	ret =3D pwm_mcf_clear_mcr_ldok(chip, pwm);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_INIT, wfhw->init=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL0, wfhw->val0=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL1, wfhw->val1=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL2, wfhw->val2=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL3, wfhw->val3=
+);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* Force independent mode (using sub-ch A only). */
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR2,
+> +				      MCF_PWM_SM_CR2_IND);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* Set reload fixed at full cycle as more accurate mode. */
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR1,
+> +				      MCF_PWM_SM_CR1_FULL);
+> +	if (ret)
+> +		goto out;
+> +
+> +	val =3D FIELD_PREP(MCF_PWM_SM_CR1_PRSC, wfhw->prescaler);
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR1, val);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D pwm_mcf_enable(chip, pwm);
+> +
+> +#ifdef DEBUG
+> +	pwm_mcf_dump_regs(chip, pwm);
+> +#endif
+> +	return ret;
+> +
+> +out:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_init(struct pwm_chip *chip)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int i, ret;
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * To fast-up operations, calculating here all the values that cannot
+> +	 * change after hw power on.
+> +	 */
+> +	ret =3D clk_rate_exclusive_get(priv->clk);
+> +	if (ret)
+> +		goto exit_init;
+> +
+> +	priv->rate =3D clk_get_rate(priv->clk);
+> +	if (priv->rate =3D=3D 0) {
+> +		ret =3D -EINVAL;
+> +		goto exit_init;
+> +	}
+> +
+> +	/*
+> +	 * Calculating fixed minimum/maximum nanosecs period possible,
+> +	 * considering the possible maximum prescaler value as 7 (fclk/128).
+> +	 */
+> +	priv->period_ns_min =3D div_u64(NSEC_PER_SEC, priv->rate) + 1;
+> +	priv->period_ns_max =3D mul_u64_u32_div(65535ULL, NSEC_PER_SEC,
+> +					      (priv->rate >> 7));
+> +
+> +	dev_dbg(dev, "%s() period limits: min %llu, max %llu\n",
+> +		__func__, priv->period_ns_min, priv->period_ns_max);
+> +
+> +	/*
+> +	 * Set independent mode for all submodules:
+> +	 * default is "complementary", and on apply only PWM "A" is used,
+> +	 * so in complementary mode, for safety reason (motor control with
+> +	 * a wrong complementary drive) the PWM is not started at all on RUN.
+> +	 */
+> +	for (i =3D 0, ret =3D 0; i < MCF_PWM_SUBMODS && ret =3D=3D 0; i++) {
+> +		ret =3D pwm_mcf_regmap_set_bits(priv->map, i, MCF_PWM_SM_CR2,
+> +					      MCF_PWM_SM_CR2_IND);
+> +	}
+> +
+> +exit_init:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct pwm_ops pwm_mcf_ops =3D {
+> +	.sizeof_wfhw =3D sizeof(struct pwm_mcf_waveform),
+> +	.round_waveform_tohw =3D pwm_mcf_round_waveform_tohw,
+> +	.round_waveform_fromhw =3D pwm_mcf_round_waveform_fromhw,
+> +	.read_waveform =3D pwm_mcf_read_waveform,
+> +	.write_waveform =3D pwm_mcf_write_waveform,
+> +};
+> +
+> +static int pwm_mcf_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct pwm_chip *chip;
+> +	struct pwm_mcf *priv;
+> +	void __iomem *regs;
+> +	int ret;
+> +
+> +	chip =3D devm_pwmchip_alloc(dev, MCF_PWM_SUBMODS, sizeof(*priv));
+> +	if (IS_ERR(chip))
+> +		return dev_err_probe(dev, PTR_ERR(chip),
+> +				     "Failed to allocate priv memory.\n");
+> +
+> +	priv =3D pwm_mcf_from_chip(chip);
+> +
+> +	regs =3D devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(regs))
+> +		return dev_err_probe(dev, PTR_ERR(regs),
+> +				     "Failed to get io regs\n");
+> +
+> +	priv->map =3D devm_regmap_init_mmio(dev, regs, &pwm_mcf_regmap_config);
+> +	if (IS_ERR(priv->map))
+> +		return dev_err_probe(dev, PTR_ERR(priv->map),
+> +				     "Failed mmio regmap init\n");
+> +
+> +	priv->clk =3D devm_clk_get(dev, "mcfpwm");
+> +	if (IS_ERR(priv->clk))
+> +		return dev_err_probe(dev, PTR_ERR(priv->clk),
+> +				     "Failed getting clock\n");
+> +
+> +	chip->ops =3D &pwm_mcf_ops;
+> +
+> +	ret =3D pwm_mcf_init(chip);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to initialize PWM\n");
+> +
+> +	ret =3D devm_pwmchip_add(dev, chip);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to register pwmchip\n");
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct platform_device_id pwm_mcf_ids[] =3D {
+> +	{ .name =3D "mcfpwm" },
+> +	{ }
+> +};
+> +
+> +static struct platform_driver pwm_mcf_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "pwm-mcf",
+> +	},
+> +	.probe =3D pwm_mcf_probe,
+> +	.id_table =3D pwm_mcf_ids,
+> +};
+> +module_platform_driver(pwm_mcf_driver);
+> +
+> +MODULE_DESCRIPTION("mcf54415 Motor Control Pulse Width Modulation driver=
+");
+> +MODULE_LICENSE("GPL");
+> +MODULE_AUTHOR("Angelo Dureghello <adureghello@baylibre.com>");
+
+Best regards
+Uwe
+
+--festxwceb6xoebyw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRb3gACgkQj4D7WH0S
+/k768Qf/TtlhLFsb4NshWZsHfT1byRB3wtQdHC34I2KHI2GBNHB6Tb0ZanCTHaVX
++Pk4yncjgIDF8RcgqN3XGER7aWb3dxgEMveJ80bw/RYjeiw60J7Bf+7t5rZo045P
+QzSnBaEEFAWENLIiUM08KlP+IX3tJMLUIr18tiVA5FdvgZHDXVQPVCGKU6i4myTz
+kfzjzP+gYLlnH0tQufC0sFx9Zbr4dB0yKbJl+cnP4CX22A83Iz3Fw4qrAgpwTT2N
+5BRLqjPWt/R/nKtXBiUU3LBAh/jqHl2maYNnK4lCNtBlRU3Gdd/bNWER5JaXqb1a
+PSwPP0CbjZI0fBL0RPe8ua+rQOxt2w==
+=CrAl
+-----END PGP SIGNATURE-----
+
+--festxwceb6xoebyw--
