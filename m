@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796279848;
-	b=A5RAl65KRlcMENL3rydaMx382Idd4/6he8ydHdLh4iXSiBaOpLkR10kP3NBLs4UvlQ0J
-	 Kn3qbEt52ssAPOROznpzkC/owg9rTp2W9sQOPT+EPXQdeOQRCE2IWeY/WyIUILrM4W5s0
-	 hjwiFRqun7AQIz2rPt9IREwnY47862A7SZA9kkBKXo8EttAfVTLLCBTxplEtbZop51sGb
-	 /HV+ibSc7PkiPPhrBF37I7oMmZLrKccti2NMjlqFv9sWFLdLMbYYDj9PKpUV5c14Aeeto
-	 U6wqvXn+nHGPaaemA6gOl9+AJPDDkEh0XMBXOYMahDzvq0yk1oHn/BfG67BiwJZHelw==
+	t=1796287930;
+	b=A5hIthuRONzlP/PG3PNGNorOCp9nhh3o+pbVzxxaEvAiXygwFgFeVTCodfBqwBE0APKB
+	 H9KyFni2rKqMiGA9q+3GcEbTRopQgq0YtbrgpECZYDUOSkLcA6XGS2eETUBj1g1ni/CwK
+	 GXDLXOn6VcGoX3joP/75LlaEl4FJXiDV9BSrZP5S7mk8P24+VXJ5918b4W79A3ZBlJ3TD
+	 RYsUMywXMkhTU7jt9AFLKP/EhdXwG9vD6HVbkpWgm68XDib+g+KcIll3K0diBsKgDlwB2
+	 9XfeJEYRXARW8ZoUJZ65vfOe2lI/k/edoqOJpnrHfFI4qxV9nSyBGTJpsErAUXYAdxw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287930;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Jp9qIvtGnVmw1MemYmwyYyAPUW4D+yNi62fKonaB7LE=;
-	b=ovU7oFCsQpVX73CgbD1je4P4uNAOHz46yW6H1LjNKjXM6T0HLr4QZhakOYKbM9epkIax
-	 M/ucZchiJfIxPMFF6ySkWOXhv0pOLwenTmDbKdKLOrRikKz4i/CJTxlNQj5ndKqIW1KR9
-	 R6Pc8qgtYGlWu59bxmMTecFq99hXdPabECSnIJtL7CroaDuS4KBhYQNnoWQUf6sJtYu9+
-	 Xy9e5dZWW6KJcNKev+rFT98Ple5JTvX3yBKqFImE4ACA6LCOT6x7UJVBeI7GGaBk7dvEM
-	 t7wRLlScTp5NQEDip7YprGjkmTtIfz4+1ROuYaTuo+VPoptgmWUStlJGxYbgv9gtJlQ==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=JGr4e618GJMWG7HkZfGankp+DjTmAArtQuRZ9C2sSSk=;
+	b=d9RS5KIj7tXm7V/9AxuhFzy+2okE3wgSB06lHektoGT/fhx9N3D+fnRgS0mMqUFudTZa
+	 8PP03zBoVJpCmC0S1Q34ma/suk7LNLvdq42w2Ijh6nTNNLd+4G23EdserdrcOyi2hKIpn
+	 KvJdj/DmnDn3SoKHNs9NWJBypAPMFvPlimTriGRarV1PTD9A2yFiqyXdfb7xT+v8O1Xm5
+	 X4EQ0gE2iF2yuZRmUT/SPGaxRtWC/pzH8hMemFKiQwfI22xXdWZtF5aIj9R+RhA2MPw3J
+	 rHNuWb1DEqe24QPXWUiYBUG+hJQ9TqFl12LhTxAgN27rsBIuBt7tQHzFq/6x27dEY/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=goWk8Atl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dmarc=none header.from=thingy.jp;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b="O/6XN9gF";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBD0606A322
-	for <linux-m68k@lists.linux-m68k.org>; Thu,  3 Dec 2026 06:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DBD0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4C5606A32F
+	for <linux-m68k@lists.linux-m68k.org>; Thu,  3 Dec 2026 08:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4C5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=goWk8Atl
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55c35262674so101533251cf.0
-        for <linux-m68k@lists.linux-m68k.org>; Wed, 02 Dec 2026 22:37:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796279846; cv=none;
+	dkim=pass (1024-bit key, unprotected) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=O/6XN9gF
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b589050416so7733171c88.0
+        for <linux-m68k@lists.linux-m68k.org>; Thu, 03 Dec 2026 00:52:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796287928; cv=none;
         d=google.com; s=arc-20260327;
-        b=VgVH70YXyZRq8qtl73SijcLulSvB5jxqM7kyPjMox+w/qrDD7FkybVVt3FE8ySL8t3
-         L1cGYG124C6KsoPZMRgHF8Bp419olBB/Ea+GCu7Ytrdp/FidivIRYz4ry2nWv2/dHFWR
-         YI8rHHy+6VPHH4XAnor6zb1gObTIFYGYV/H/FFqgCRp/Z1NG2AxAGMOS7mTVpfvnz7SZ
-         6QgyVfrLYVVlUniCJkQYZYIT1iiiaGVQcoPX2tEWK7V81xKEKuW13cTwU0jHlIPXVS3g
-         G/WjTj74sTFfD64I7SLWVe2OSYpXaJ5hfLG+c034tAM8GEx96CAY66G7EdftAdBtfQIT
-         Rdkw==
+        b=QEdzZ8u+3W29t2DGLKEwLGcQbFeU0PXmX1Tgx48v9k7iRQVPyCgNGcOznBKzmNi96+
+         dlmwv4HLSf2pwN1kihsCSGt5i5qe1PIkEhWTbs8Lsm7Z8742sAUc85uY7hZxZdYB2WfY
+         FIbFt3bdEReCS1KZY9uzDaJLCiW9WZd+5+FGE+z9BT1pTrLiWhtynl30l6TNICisR3ze
+         zmrhCPnEy8dzhvYsOhBbivP6lGly7O3qNiZc4JUgeuy+UwGnFElK/xi9oTKCaqxH3xFq
+         aj1Bcp2Nm6qakiPwATftqE2R5VBRbR/jalXrcaqCW6cWe6+MyKBeeU8wsPQwZeEhMOLK
+         nuXg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Jp9qIvtGnVmw1MemYmwyYyAPUW4D+yNi62fKonaB7LE=;
-        fh=aUCtZAJinfXV9yfCAsKjSATgBcJl0/BO85OosepYMOY=;
-        b=AavOfkI3M8VzosBW4+ks3QczLvp6RhSdMsAnkmGHoCSsUnVUxYKqW0LOBZyNI909Ks
-         SrjZ5LIsOtXxrmM/0jNHRKxMLcBKs2nKcN6imkY7dT7ZUlekLN7T0F6ECLLFroQENi2N
-         IeTP8yoVc/iLSaJIGcQegxfp23BaT4oMUyYECDeHSR0al5MMsplbHDyH8BC59cohrE6P
-         VO3eAe8Pka8T1Lf4+C3jga2Pt0QwreNjYNUmg51LzFxSToFt49ZX+71iOqlEOy8GawtC
-         EeURmY9TJkwvZGD/VLGCP/nSAYkDC7Fl9PzllVyUjDF+n6JIF+kjwxCQvDf7aemoooN3
-         9kvw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=JGr4e618GJMWG7HkZfGankp+DjTmAArtQuRZ9C2sSSk=;
+        fh=h5ACFmqAs6aiJJX1+5skgNB6bj/MiMNkj2sRk4H5px8=;
+        b=VPNz0pW+cxc3OaSp4cTh+nbts4bprNQWm0ZQn8M/Xm4tHDMa9BMfv/16WB4r8rEplN
+         4wSQZkQ44ypQqGXHH2Uh9gGxBhVzkFp9/OAx3sXvv+xi5RLIwy73kfMm1P+WPnqiTTs9
+         zm2svSsToLAr9W5E/y9nq2hIv/y+6/tCY5IxSybonGMbPHnNw91xDxEDdLLQ9oCOnyZ7
+         bxPubUrAGs3TQ8IUxpxXWMy0Ui3VGqGlw78aeiJL1oQlz6q4cR8dO61fE7v7iulnhf0k
+         5hkV6Q8P+Yq0KrzGjjcxKNX+w6TtVgT4v5mW89a3RdnHwUYwtYYp1c+d/8EvVcnucZ9h
+         5gDA==;
         darn=lists.linux-m68k.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796279846; x=1796884646; darn=lists.linux-m68k.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jp9qIvtGnVmw1MemYmwyYyAPUW4D+yNi62fKonaB7LE=;
-        b=goWk8Atl9WsmNZsj/EUUGs7Cj5wLTt0zMOnFmRCpz1Ge8WW0ud1Uwy5aXwzCuFE7Fs
-         6QqgpGxMa6Im4GEBUovb8A+QJyJIHcGoNNmowScflAW0Ukh793O2oR9oI/ovELEzru2M
-         vjdgpfnUND5JERy5+7ETyU9WGWNTKWH3FdKtcBamokz9S/E+3n6P9xsg79c2Rjus34rb
-         fPiwlip4zHZPJhzUl0W0Zpvps/24Ozw77CREyK14vKQSqh600opG94pppPQSZLdrlmep
-         FJbeBgL0C9367cd6TeVkyjsHWhxX+/FlHqNRysBMHZo8SzVbSln5AdYL5JDiXIQwWTzN
-         yEjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796279846; x=1796884646;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=thingy.jp; s=google; t=1796287928; x=1796892728; darn=lists.linux-m68k.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Jp9qIvtGnVmw1MemYmwyYyAPUW4D+yNi62fKonaB7LE=;
-        b=Qe7wwL2nDt7TqNujhRj0UnykC2Qsu97yXjGBMGxvWB1Qcb3gUcUWeBFZDiQ0NnoRVO
-         WZH5GPPhgAudIk+Ti870UfgSccRIyXT+zY4zT6WtllNKGV4etvnWOnybFD8g3OCYCPSX
-         U40rQ5Dpl1hWQs+tdTdhcWx38CySzbwdD4Reir0xWA8/v52zbH+Rl+csCQUsMGj6gF8T
-         RiQnoojcmdgmxiOvBfpXol03Xax13KznxoAKM4IDZoY6ZQiXxIP6NweSK1CM/MomKp8r
-         1iVrMIstn+MG6v4UPOvGhpAZHI5mFopuKLxCdHwjCcAYKQzN+DCL+i9xRGJPcivdLofS
-         weJA==
-X-Forwarded-Encrypted: i=1; AL+hErFy0/0JY2xyH8eqQjdmal1dg0I3oVosi6Ro69AGulVbhwZt1qwz6lggmUls1jAOXJ/pQAoDLx3LyYy/@lists.linux-m68k.org
-X-Gm-Message-State: APuU4Z8lYnGahXlg98SvJDvzPrgeFjUc6NcHztiaNLtW+8IvqF00DXPQ
-	tM7aIhlvRDizUntN8+7+4lRZfMRruYa3LolrWVteKdGEQdFl6qSBOLL6S9dtxtoh3IXyVHygQSM
-	0XMRMxWlJYbPHAsEdsrTCV6FJs8h9oZY=
-X-Gm-Gg: AZFdTZc1dVdBdfSXa1KEiLqLkbpbN/zaDk1czw4xykVFAD2lSrHirgbp8NBm79ZTjg5
-	WiG42czFn5mWsR8PWZ1/SCzMEEYartywNShzuQKpHhAeS8msqC7dS/8nZwSuUYKFdK0+Djt94my
-	SmmOcOsUWbdScn6GshzOUi+P7QtbuRl5wuvHPmBuW98khq1/8M6b0eUx/oqCS7OVqQAPC9LSix+
-	5TiE5mPLOLsVJqpfVMaYTST8BGeeqiYTVo2OEQW0AyhPipNX0O9AjS/yQ32YfGA0LidOvLDC8gs
-	8dt/9lvooWO5reZpMAXLWunMquhLWj/eIzrMjHuudIxa3JRcgdy7CcroGKWbMf+dZ0yWNHaki/Y
-	+6Jf+ehtx03+RTSMcKlaMSPYMvBHRFFRQRTxZm8gPNwQpYopxZ2OP+STyqg==
-X-Received: by 2002:ac8:59d4:0:b0:533:3af3:43b9 with SMTP id
- d75a77b69052e-55d76a1c9a7mr861084331cf.44.1796279845075; Wed, 02 Dec 2026
- 22:37:25 -0800 (PST)
+        bh=JGr4e618GJMWG7HkZfGankp+DjTmAArtQuRZ9C2sSSk=;
+        b=O/6XN9gF1wH9SaHd1UjmOMoRiK1KpM8TzLN+tfc3ZK4oPpQHg8KaD3Ha1Wwasj4N4x
+         sLYA0Kr+D24m6QgfNYAjHmIntzh5HDsfQqEeg1R6bEJdRoEXMn1OdVabqJbtZl5+T600
+         7ssJaWK9g3m9Wc6ST5O9bfALCVycKmZ73ReGQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796287928; x=1796892728;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JGr4e618GJMWG7HkZfGankp+DjTmAArtQuRZ9C2sSSk=;
+        b=ZUXGrmxZa3zy0+sSCfbgN7BW9IgpZzR8KJvHjt4DcDMxgyU2/VMr3qBsmE2krFP13y
+         YX7jgrVLiCYYHnl4xL+fsnXJHlbKj1f1AmbLAMM7OXZwuPRi05tRrKiuNDfRuqLrsge3
+         6iC9WQHPodaTROQ9VW3oUSOkPIcjcD0CsGTqTwjkzi0OrCyEAVyVJYljPrs3/1RgezAM
+         E2Q0Ps0/UNlPJOwqEwPFfFcxTQyHO4hbvcwnLsejSxVDA+l0ziqTqKfpsOuwZnfTEYqd
+         KmHhCUdsXG2e4ELPWUWeqybTGkP9A8y5yC0MZTMmZ5B/WGv1sPUJzbvUCXzlkuRf8Jy9
+         JZkA==
+X-Forwarded-Encrypted: i=1; AL+hErHFTLKsn5WPtDtxvdYsaYciGbepSP033ITnYlYASJRFhCjPvwW7DZI3Qr9iZyFj8BJRRpMsKEBxfrQ7@lists.linux-m68k.org
+X-Gm-Message-State: APuU4Z8zLsWISLPgsglE70aazkfVqvt6ZWWUgijZVuqR5v+eezi7c+dk
+	S+IRXCg7APPEQQmU+c/W0gR/x54sbd2eIyzJVFeL6QeAd7nh7pS4svnGf6+9UnIYSuIyY+qBx2x
+	7OXFqeIRCx/C1b3w9dIPBorqzf1HgawiDtkNfWtLHMQ==
+X-Gm-Gg: AZFdTZdO1rXnoXl2Ivltd9S2OqYQQYt3epd6IDga+/VT1nnCLTe8JUrr+xD462xhyns
+	FfzUI9Kk51VgiJYPIjLHUXIQ4rlaWFgyzOBY+v0AFWT+7JgrK5tSUHU1lLOL4/6ecZBCCX+dGqQ
+	5Zjje8OE7krzZ+gfvqF79UnDqJjNVp9LX0SPYMvhb9m+vh1ZDXhfuDMMQihzeOk3KpEcuVZQEyz
+	hIgSB9rl20B8ECxqPnVGNCx82xufWYk1Gr0kgwwR8yg/qMcfLNtT2tImj1N2RrhkheOAjU2CrA2
+	lIMOTd/lP1H+cif5FtLupJ4Px9jOOE+9+ix7v6wHa+SqFA0VYH6ZcPYX7+6wPnDiGzrSkSaQ5Hd
+	bfNzUFC5GzM+3mUHYyOBHwXwURd2ksj+Vi0Rzbzc=
+X-Received: by 2002:a05:701b:2815:b0:1b5:22d1:1eb5 with SMTP id
+ a92af1059eb24-1b55693615emr42963820c88.37.1796287927902; Thu, 03 Dec 2026
+ 00:52:07 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -104,108 +100,28 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202073219.96697-1-artem122novak@gmail.com> <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org>
-In-Reply-To: <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org>
-From: Artem Novak <artem122novak@gmail.com>
-Date: Thu, 3 Dec 2026 00:37:14 -0600
-X-Gm-Features: Aa3M54reuqYRDo849XFLwilL_3fBO2C8uqb6PukJ2FmfHAkLs5anDtPcN0sxb8w
-Message-ID: <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com>
-Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-	linux-kernel@vger.kernel.org
+References: <20261130133611.1442856-2-blum@kernel.org>
+In-Reply-To: <20261130133611.1442856-2-blum@kernel.org>
+From: Daniel Palmer <daniel@thingy.jp>
+Date: Thu, 3 Dec 2026 17:51:56 +0900
+X-Gm-Features: Aa3M54p7tXg6knzMZMbjN0Qy4cGf8ytWQ0Y7b8ZCRcUt-Wt62tNGmFPxpZwBKvc
+Message-ID: <CAFr9PXm5AoA8mVDxGYhKXdwrA3BLLXM2O65nJy3CFD5XSpW2PQ@mail.gmail.com>
+Subject: Re: [PATCH] m68k: Bound writes in *_get_model() callbacks
+To: Thorsten Blum <blum@kernel.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Philip Blundell <philb@gnu.org>, 
+	Joshua Thompson <funaho@jurai.org>, Sam Creasey <sammy@sammy.net>, 
+	Michael Schmitz <schmitzmic@gmail.com>, Miro Kropacek <miro.kropacek@gmail.com>, 
+	Kuan-Wei Chiu <visitorckw@gmail.com>, linux-m68k@lists.linux-m68k.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hello,
+Hi Thorsten,
 
-On Wed, Dec 2, 2026 at 5:38=E2=80=AFPM Finn Thain <fthain@linux-m68k.org> w=
-rote:
-> With which bootloader did you test your patch? How shall reviewers test
-> it?
+On Mon, 30 Nov 2026 at 22:36, Thorsten Blum <blum@kernel.org> wrote:
+>
+> The machine-specific callbacks use unbounded string operations and rely
+> on the caller to provide a sufficiently large buffer.
 
-I tested the decompressed kernel under QEMU,
-but I haven't tested a bootloader loading the Zstandard compressed
-image directly.
+I guess this is to just clean up unsafe string function usage.
+I build/boot tested on Amiga 4000 and MVME147.
 
-Regarding the reviewers part, I will provide steps on how to verify
-the target in the v2.
-Also how am I going to reach out to them?
-
-> A compression level of 19 would be infeasible on m68k hardware as it's to=
-o
-> expensive to uncompress it. Compared to level 1, level 19 costs about 30x
-> the CPU time (measured on this IA32 laptop, with huge caches relative to
-> 68040).
->
-> Recall that any bootloader needs sufficient RAM for the dictionary, the
-> uncomressed kernel image, plus an initrd, as well as whatever overhead is
-> imposed by the loader operating system. So your code probably won't work
-> on small systems (anything with less than about 32 MB of memory).
->
-> $ f=3Dvmlinux ; zstd -1 -c < $f | ( time zstd -M1M -dc ) | cmp - $f
->
-> real    0m0.089s
-> user    0m0.037s
-> sys     0m0.000s
-> $ f=3Dvmlinux ; zstd -19 -c < $f | ( time zstd -M8M -dc ) | cmp - $f
->
-> real    0m2.835s
-> user    0m0.049s
-> sys     0m0.005s
-> $ f=3Dvmlinux ; zstd -19 -c < $f | ( time zstd -M7M -dc ) | cmp - $f
-> /*stdin*\ : Decoding error (36) : Frame requires too much memory for deco=
-ding
-> /*stdin*\ : Window size larger than maximum : 8388608 > 7340032
-> /*stdin*\ : Use --long=3D23 or --memory=3D8MB
->
-> real    0m1.404s
-> user    0m0.002s
-> sys     0m0.000s
-> cmp: EOF on '-' which is empty
-> $
-
-Oh I see. I'll revise the patch to v2 in a day or so.
-Also one more thing: does your testing laptop have i386 instructions
-or familiar?
-
-Thanks
-Artem.
-
->
->
-> On Wed, 2 Dec 2026, Artem Novak wrote:
->
-> > Add an optional vmlinux.zst target for building Zstandard-compressed
-> > m68k kernel images.
-> >
-> > Follow the existing vmlinux.gz and vmlinux.bz2 targets, including
-> > stripping vmlinux when CONFIG_KGDB is disabled, and add the
-> > generated artifact to CLEAN_FILES.
-> >
-> > Signed-off-by: Artem Novak <artem122novak@gmail.com>
->
->
-> > ---
-> >  arch/m68k/Makefile | 13 ++++++++++++-
-> >  1 file changed, 12 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/arch/m68k/Makefile b/arch/m68k/Makefile
-> > index 0abcf994ce55..27086950e7ae 100644
-> > --- a/arch/m68k/Makefile
-> > +++ b/arch/m68k/Makefile
-> > @@ -124,7 +124,18 @@ else
-> >       $(KBZIP2) -1c vmlinux >vmlinux.bz2
-> >  endif
-> >
-> > -CLEAN_FILES +=3D vmlinux.gz vmlinux.bz2
-> > +vmlinux.zst: vmlinux
-> > +
-> > +ifndef CONFIG_KGDB
-> > +     cp vmlinux vmlinux.tmp
-> > +     $(STRIP) vmlinux.tmp
-> > +     $(ZSTD) -19 -c vmlinux.tmp >vmlinux.zst
-> > +     rm vmlinux.tmp
-> > +else
-> > +     $(ZSTD) -19 -c vmlinux >vmlinux.zst
->
+Tested-by: Daniel Palmer <daniel@thingy.jp> # Amiga 4000 + MVME147
