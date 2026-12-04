@@ -1,93 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.94
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400172;
-	b=1IH7Vw883SJEnleNjIX+QK+9X9bmCo0BYZM7Jc7mjzAa377VqJW+rqKZjAJasu1xVCAG
-	 SFe43uucexBbvJVANAyY/tx78itrJAtI5WpUXFG/J8JkZzDHaRl+SCQX7cTT7nKzJOT4w
-	 wQQ8/ZnfdbnIrzGpJPTGWRQhzCMXRG5jEqivuj75PRYIKAykRfhz9H+9RQaH3fi8Lq0eN
-	 09Oq0H/xOXAEIwH+pxeN/G7vUTAh+x35DZS8KzsrjmOmuKnBPsPRRFcA8ttt+iUSZuwED
-	 t7UkVLNWrxcupj5nyMw+5Opzx/RMNyUKoPlQzG5R9lhBGDSE215f6rZrY3lrl7bYPtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400172;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization:x-ms-reactions:X-purgate-ID:X-purgate-type:
-	 X-purgate-size:X-purgate:X-purgate:X-pfmilter;
-	bh=QrXNzbWx5g7bQleTcREXxPLV54nzmWpVKOefEuA1FJQ=;
-	b=fV/qXBPXL7ldWTHGo/Ww0rDH+ayHKrlMlBEn/U8M3dIkGwv7B5adkIqTvUWhtTkavVCq
-	 2cG1IcHH55a4dpSiGpEfQEEq/tt2/kv3FtFWUcXBdWjbSgXNGymahyP+5C5EV9e9bxXcp
-	 nOPDOwjR6HYrWM6M/MBj2SN5gvXv09P8UV0FvWTGIEHthSgEm24ZEoyyAO7Jjtc3czxYu
-	 8yhix5QeKk8DuGE+6hxYj8cDZomioQNug9YNT4H3nZpvzvIoMCyhE2TOZlsjnI/vmvNQr
-	 k4ZMKtz9l4zQ3e0GMOfgBuoixYkpdsUOplIwu+T/E4+gKSiPC/PgD9oGf2MUYjcZNCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX;
-	arc=none smtp.remote-ip=212.42.244.94
-Received: from mail.avm.de (mail.avm.de [212.42.244.94])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796400270;
+	b=5tHB2NIQ4IOqOabHaCOHZRIpOkn4xUlAtikwjsJCi6m7as6zgRAttaNR7CvQaRrT5S5E
+	 QlFghQqCzQvBfH8a2rHmRwTOYjdSZyH3d+5U4EzhSk22CdQXAYOrNwYtrYewwiuxUoVsq
+	 FGPdnAdrWLf35TZ3Ht/fJc5hKq9+JYDfK+wS4Fp9op8gx36kD4WkSLQyaOM6fJNPN/qRl
+	 pIgGQsHv3wilb9+TLjyBnMtRCwVxULY0oVuQrx90s68AOP6cW2JLHZh5TqbyuE00OQoph
+	 QCveOqkpnsrwWSNqgGt1SqYCCz2+yez3ONFCG5BNy2JWHo+ZW6thkJLHJ1uw+7beIlg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400270;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hltK00UY+7V3Pl8J6I2zjb9JyqBT0J6qU7+VMuTFDvY=;
+	b=zT2Us4oOmkFUhMZ0s6F3cH7YAXohchU2IfAYuUBaYWjmVrI75s5vlcEr2eZhooa9VgMY
+	 +UpfxIQ7H7UEfPF4z0EsjSvpn0l9UjNEFJnL9xaDMG84a1RJ0g3Vbw3NQLoxixseprhZV
+	 YRanFXpUqCf9DKKbapO8iTVcpPrFFE/p4uzwZqKb4mtgX1Ng5JwZnt3B9UwqxdybZeqO4
+	 IcIfzcmnyFbV14CIGtwvBj3aSVO5HQOXCnk41DYmTgnJCodYlgYcpVcAn62IrPY+HYMd2
+	 KIYFWQ/mJbjpOQvfqpB6vFk9WYHurBBKRpvvAyFBO1Rundz8dG7IAMYmMUjawy7HBqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aoI+5/G5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F780606A322
-	for <linux-m68k@lists.linux-m68k.org>; Fri,  4 Dec 2026 16:02:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F780606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D448606A322
+	for <linux-m68k@lists.linux-m68k.org>; Fri,  4 Dec 2026 16:04:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D448606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796400169; bh=NyIJ5asqgg0Ij7xQkCzDVR6KMldobEE90eZMthOeluU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=U4dmrXrXaq1qiPR1JtzHVaZVDpMoa4e5mB4jxZm7Mq7dqI2CQ4FaJ8ZMDkeIpSVyz
-	 gdWDYb4+Qn4IxIDooyqg8ejgBo2T/MxnUZwL7418Xk9zfGykOZouEKZ2rDzMAh6TKB
-	 1LJYAvRRypOo0hdgxeLg+x/yKStrjBh5+OsofPyhEjgKq2PhH7Inzz3NgchfXi1IEB
-	 NUdhHMFq1zE5C834OfzW4pY90iwnMYGcPmO5Cv56OwyIyGffyBna//sneS7Cc5gAMX
-	 FH71FpktjIJD8SBvk1+j6608j1nzS8SaXQpoJgBue311U6UWNEOr1yWykhcFdGNFs1
-	 oRaini6+l70lg==
-Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b12e429-072e-7f0000032729-7f0000019118-1
-	for <multiple-recipients>; Fri, 04 Dec 2026 17:02:49 +0100
-Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 17:02:49 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:02:47 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
-	linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-Message-ID: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
-References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
- <axLT1tUkIwtwx4W7@monoceros>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aoI+5/G5
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-91c1f548f87so13716206d6.2
+        for <linux-m68k@lists.linux-m68k.org>; Fri, 04 Dec 2026 08:04:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796400269; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SYssOnVmST/xz+mOGcrtWV7fpNXBTMk9BUCI96ccFzXSREhC3CTOUbCzzOvD1Ystgn
+         Kaz71YeaHAGamdoRZ0ENEYeIVdNERvg24loomAydeiVTKahPWQNxQvl96RV+ifdqA/ws
+         PrGoM0v2wzRJiniu4bWZQ1c3bWXQI9hXi8LYnHxtUxAtMxPyoi+X6EKkopemMCzerfMV
+         RUXmh8235rCa0NtZlGNVFXFKsoWg6eXHkd55zNRizrnB1zJQMJmyYGY1eJ7nHmXXtsqi
+         YOsDPHwo2CEjflB165foEelXyZlFfK/eMS0lPgIywUEvSX+BM294dZvkzWqF29zDAw3+
+         f5Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hltK00UY+7V3Pl8J6I2zjb9JyqBT0J6qU7+VMuTFDvY=;
+        fh=UjTMWzAbpRlP9akMi8DSQgqclZpFLZPUA5JkO43CfN4=;
+        b=R2EnuiZvp19R/u1mmsYkBTyU7t5S8YmROCekSXXQCcHif6BNUtHw21JZ8KUyKG1khT
+         nTSMIr10oz+pWpf+piTED8TkBrNz9xrPvj2K2xSGogJgqFcxcLMrJ/y0XrcEhE9/0oYF
+         kuwVFgG+PivKGvhdQKbs0JBECvSXLFKQOjmLL3hnkq+qZJ0aimJKqD7SC3Pue7vjuFGk
+         Akcrde+5fKrgmLAAe3+jO51jaQMLWgKkNyZejdwXKtz6vzXUXWPN1hrqDdGqSqp8z1MY
+         H5JomQJFioYh3rJ9VyHH0CSUueStZNhBuEOCCLwBV2Va/fQmxfvBqajl2eSrDMCnDl5g
+         wBuA==;
+        darn=lists.linux-m68k.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796400269; x=1797005069; darn=lists.linux-m68k.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hltK00UY+7V3Pl8J6I2zjb9JyqBT0J6qU7+VMuTFDvY=;
+        b=aoI+5/G52fzJu8dAFHlTUdtrW9lqQjJ0dWfZNzZdFiqxlYgEZcgvr8FJCx9ucabm0W
+         jJGbA7jDPA0/d4Y4ddCkqPBA7qGxY9CnxLEifr5HkZU+W4EIKDXOKZD71WD1zGhHtVgO
+         L/Emr/shzi5ja5faQU5doJwBdc+b8C0IWeejBiTsd+XqjH32FMxJlb2NFRWg7XIvoKdI
+         cCCkNDfoIf7zQdkBGe4RIpideQ4TBsLO5+CR6PWMICvWu8Zhw2YhB2rvorKUx/YFgORe
+         1YDTzky/E6YS6HlUcvGBXVVmisKH0mGpF3fyjhVZWiPoMxwi/fYIBrrfHx7lKYqB1hIE
+         T5Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796400269; x=1797005069;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hltK00UY+7V3Pl8J6I2zjb9JyqBT0J6qU7+VMuTFDvY=;
+        b=iV2Bz0a8THRrC+XIv8dU8t1QBop3pRca5DA8PungV4C9r34TIG/ZJq07dZAiKUD7Qy
+         L7lG2mbFeVGkPeLDBe1GIu0B2J2xxGBfhd64WSDYoKO6fXe79Ds+/1KPwdcxWOYs/M0G
+         BUgSAZP9eIN3UBAl+dtWNUYx/+/+BXiH4r+NAikDSSrqnTrOnkyIULz0sCSdovcEkvL4
+         ZJEHvrrWbRjkVGmVyctefkPglXzqCMa13ihZ/jMWxl7r/d36U1CwbFV289DmxvoqBkVM
+         mab3WdA4M0ocH6SOidMPOQb/xFVnHVqDA+ZbQZZ+3cPsP9AvelEcLECil6kQ5eC+87qM
+         KDsQ==
+X-Gm-Message-State: AB4q+uFQ9SkaURB/qZ6FGbLw5hyvvryG+ztLGGVeLo3+b4DwLMNlHn3b
+	bzZLK9CxO/iM1wEXhVYhG9e5H2M8z0gFbustrq02OfBoCv+vwUCt4jvvktPe4YMFdfIVc3zgnZ/
+	u+/ZK2AwtLH8XFsC9qj0vzqF2VDug/0E=
+X-Gm-Gg: AZFdTZeDpZu/XGemb/YER9WjbA+Em0eW61xhQekRglNAPIHlxQR1hP1rzyWvkjewf47
+	Vbs2ZaGC8+K1Xn3cbMemwdyMkybLDa0wARDH0SOVLTmWzW046OMRybEceX2IE3C8LCdZnEhzee4
+	E22Q2CVFWMc8KkBSBs+rMSb/IKeAUfFdc6GxOl7yv+erD23QIMBuyeLve0kFWaencI1oppmOKTt
+	TwqjQhfn27Z/n7X+61EEZcOV6m5iLrM/JPfyT+t7bMLYfXItIDvObBgiLuxXb1q0FsBCzhB1u1G
+	MI+XvysT+njPhc3e8Lx3j3VCXYvURStGeyaCWr7TOeyo3/asAk5Gk4utaYZoWCziupH87QqJ99N
+	YThMediWY94dLiWyuG37zcgjsO/DhTc6PtG4K
+X-Received: by 2002:a05:6214:3014:b0:921:167f:b6d with SMTP id
+ 6a1803df08f44-921e269d133mr38528486d6.26.1796400269024; Fri, 04 Dec 2026
+ 08:04:29 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -97,55 +103,63 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+References: <20261202073219.96697-1-artem122novak@gmail.com>
+ <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org> <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com>
+ <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org> <CAPufuhYvGhg1J5pu9E0S5g9Cx6Vwn8m1mpPsAFzbUP-L0aytEw@mail.gmail.com>
+ <d2b7ab99-26a4-4239-aef5-da64d84a4843@app.fastmail.com>
+In-Reply-To: <d2b7ab99-26a4-4239-aef5-da64d84a4843@app.fastmail.com>
+From: Artem Novak <artem122novak@gmail.com>
+Date: Fri, 4 Dec 2026 10:04:17 -0600
+X-Gm-Features: Aa3M54qqSLQ-IWDjuffGZ9JBo3J-KYam7gikOEmlwaqciV2m_lYt6HgjtywVsys
+Message-ID: <CAPufuhZFPh3=Kwb8sxo=csbEYHjRR-gOnDg8SrHz1rvR1eJn7g@mail.gmail.com>
+Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
+	Finn Thain <fthain@linux-m68k.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <axLT1tUkIwtwx4W7@monoceros>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796400169-6259AA2B-991F2E03/0/0
-X-purgate-type: clean
-X-purgate-size: 1595
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-03  mail-id: 4C393A05ED  external: no
 
-On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > A typical kernel build consists of a frustratingly large amount of time
-> > spent stuck in single-threaded bottlenecks.
-> >=20
-> > It turns out that there's a lot we can do about this and doing so
-> > significantly impacts kernel build times.
-> >=20
-> > This series makes allmodconfig builds up to 36% faster, incremental bui=
-lds
-> > up to ~70% faster, and noop builds up to ~90% faster.
->=20
-> On top of next-20261130 a build test with ARCH=3Dm68k of mine experienced:
->=20
-> 	cp vmlinux vmlinux.tmp
-> 	m68k-linux-gnu-strip vmlinux.tmp
-> 	gzip -9c vmlinux.tmp >vmlinux.gz
-> 	cp vmlinux vmlinux.tmp
-> 	gzip: vmlinux.tmp: file size changed while zipping
-> 	rm vmlinux.tmp
-> 	m68k-linux-gnu-strip vmlinux.tmp
-> 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
-> 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
-> 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] E=
-rror 1
->=20
-> It built fine on retrying (which I guess isn't a big surprise).
->=20
-> I didn't try to bisect, but it seems to fit the other errors reported
-> here, so I just throw in my error, too.
+Hello,
 
-Thanks for the report.  This is actually a long-standing issue that=20
-shows up now.  'make -j2 ARCH=3Dm68k vmlinux.gz vmlinux.bz2' was able to=20
-trigger that before.  A fix is proposed at
-https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-fil=
-es-v1-1-afcc9016a0ce@fritz.com
+On Fri, Dec 4, 2026 at 2:02=E2=80=AFAM Geert Uytterhoeven <geert@linux-m68k=
+.org> wrote:
+> While Coldfire systems using U-Boot might support loading
+> zstd-compressed kernel images, most other boot loaders don't support
+> it yet.
 
---=20
-Nicolas
+Looks pretty obvious for projects like U-Boot.
+
+Best regards,
+Artem
+
+
+
+
+>
+> Hi Artem
+>
+> On Fri, Dec 4, 2026, at 02:16, Artem Novak wrote:
+> > On Thu, Dec 3, 2026 at 7:00=E2=80=AFPM Finn Thain <fthain@linux-m68k.or=
+g> wrote:
+> >> If this is intended for CONFIG_VIRT then it's hard to see much benefit=
+.
+> >
+> > FYI, this isn't intended for CONFIG_VIRT just for clarification;
+> > I was considering it as an additional compression option for m68k
+> > kernel images in general.
+>
+
+> Gr{oetje,eeting}s,
+>
+>                                                 Geert
+>
+> --
+> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m6=
+8k.org
+>
+> In personal conversations with technical people, I call myself a hacker. =
+But
+> when I'm talking to journalists I just say "programmer" or something like=
+ that.
+>                                                             -- Linus Torv=
+alds
