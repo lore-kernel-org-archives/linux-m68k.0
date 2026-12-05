@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416127;
-	b=E38OMy+ZFuFDxQpaSIudV9wgd2we3A9fryAEqVlPREUCUGi5LN+SC07ydxfZjHVHVzTP
-	 JKwTny1JlSrAl59POQJrqu2UyKXwyfo0VQ4GuqW5/F46HVbuVbrWJeevq1xK+yc9JXiJg
-	 +HC4bpmm298CgyY0svS9Cy/s8m7+3x/Ud0AETYgywKLGoOchr2H+etjBDLQ0Vr2X1xXGb
-	 CMQUGDLIStaybJyC/G7JsRYbnM/zevLzaUnpw8T6GgQQzsBrOQkK8yAUd6qWKJXn5Y2DJ
-	 Kc7W8L4m+PYeoEgUQLdHfxymKyQrMrjBHhsvs3qvI6A7UPEdK+zeHQLZr/9u9pFhXAA==
+	t=1796431282;
+	b=xDbQb7+GLjX7sLMZpfusnGE6YLmi/0UDaPuTd2q/CK+90RRo5irZ2DQmwQqd4XdHFznW
+	 DVL3jTT13OlsobeGxDGHIq3zJEX7C95R/YEaCY2g+tjb7bBnQXasBLZ5ljYtKA4Q1jlDt
+	 j//4Gbwa/ksl6xt5HoM8cHb7h1c2iay+pEO56z+gazktuIjvX6HdaUp8Ovppx+N+V/sZZ
+	 3YeMdwFDllUf/EUd/bGL9xi6suA7rsl5nC8Zwvkd1uSv5nhH4NQkz4Bn4f/1adDYaXEZ5
+	 pg4TIle+rBhNw8YRq5Yyw9DMpPm9NJ9nR9qTOHKReNerDVZJJJzCmZIED4m3tLxEWiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416127;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=gEIiCpOTqPjci9LBgad06fmd4agar9BQpTTrrkb0yKo=;
-	b=iiQE8rAMmaXghnqnE9KiU/UpQddxVJ3YOw76YX8h0H4bZVrcr0t5iWLGxJCNRGyBUYbu
-	 WVajwBpXZ3D3yiVl4e+JzvMbv4N39xPeQD7rOIncIgyfvWuivt1ilImhwAnBrdYrOttL2
-	 6MdkspAF7kh4JIbRHgMPuS1B7XVtheh4rDNDOHmocNQURwwN+cP6Ta5UjeJL5qHowntle
-	 BWAlkKU0Xb7d4qPRAw0YnFBuRjIvra5MZWFFQ9GHWRex4TyOjenFrrYvnTGWi3dXt/5ti
-	 k1PTUJahm7zK2MNgtsnajT4aN0ayYrZLHHDbUKDgimlyR5X7rmMP2W33uCh+AU7R2hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431282;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=K17OOtzF6WGPcaGzc8B6IuxU+KsswmZ3ORycrIB/VgY=;
+	b=wErIPFadfSWaS4LH/Y39Mh9OKipdDVx4+BHDFUZsbw/k/V2ICvDpfONcv/iKxLqwP8BY
+	 tvdpWTMv3/YwQM2oT222U86MDC38mKmod+cZkxHqpSKDvjgfXWT2FXPTnLB3HRAwuwJa1
+	 hmcqaqq/SCcHRC+6LaSEcBRB9N3oS73shLt0xmeUEk7JwpkPYcNUzz9uh0rmGj529rbJ4
+	 O5p7zMTVI9mx7rdfTPSFbld2RanunLBVXyhoxlUSOP7TfeUGAleR2qUUQJIbG4iBzeSep
+	 giZ8EhCuGSAiusw0XcZJgLBOx4/OMagDghNVaYTPwtigPZJ+WTU8HD3BeoyG9Nbn8vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1VjMvN5;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tuX7u7Z9;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A385606A32D
-	for <linux-m68k@lists.linux-m68k.org>; Fri,  4 Dec 2026 20:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A385606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FA9606A32F
+	for <linux-m68k@lists.linux-m68k.org>; Sat,  5 Dec 2026 00:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FA9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1VjMvN5
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1D4A94160D;
-	Fri,  4 Dec 2026 20:28:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B141F0093B;
-	Fri,  4 Dec 2026 20:28:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416127;
-	bh=gEIiCpOTqPjci9LBgad06fmd4agar9BQpTTrrkb0yKo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=J1VjMvN5ztuwTdnzDPioHbtgCvEvC0veZi6ieseR16dwWSxyNB9CnCdzcqqjXkfBh
-	 nybcvhgH7QvtsLbJb3UzMdQjqC8SMUd4UqT8k/dLKWmYmCF02GWkDQ+wPypmJyFxwL
-	 U9l/vzzPSo40oySPXjXt//R09KYDvpiv92c0U+c4BGUaFkbY8UaVoOZ6LhpYYzAif9
-	 lqvE3s5Jn6xFvZTRQW8RboA23R5scCbiau8YXyyzgtMztHMTgbk9xbeotiVqGE37+G
-	 xUfC7bF4IR2091SYMn7Z0x2baWs9PNFRH2DrMqzhnPilquwp1x6wrMYoUCCnI2ncdY
-	 qbKqcx4Sjeuew==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Fri, 04 Dec 2026 20:27:38 +0000
-Subject: [PATCH v7 7/7] kbuild: build rust crates in parallel with the rest
- of the build
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tuX7u7Z9
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 0186E7A0100;
+	Fri,  4 Dec 2026 19:41:20 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 19:41:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796431280; x=1796517680; bh=K17OOtzF6WGPcaGzc8B6IuxU+KsswmZ3ORy
+	crIB/VgY=; b=tuX7u7Z9OwLgxcptb+CWEE/ojWM/of+3pq3gOTdGcyYUGuhjr3N
+	sYmCt+sdrDjj6piagvxx7DJqr0NKWzAaJjaKRhizT4ei8jlejNaFckGoiRGFzUyi
+	AjeT7WUKq7aj/vf3aq21nnufw2TN+uSYbObEzdbAdv//hcM9pMvRcrce7DjXFEW5
+	sckcp/3Ukr6LOgt2sLQjEYjUsva0lh5RIvj7n/troTEkT3DP9HbQs5Qb7xvwCfO1
+	3oPQoK6KuSBaC9duqICdgGnDoRgLKdxvpFlVqooYxlJjHphxQSC7/UncdvBeySOa
+	6OiHF57IalhDDCAQ+BPRzWxCtg+TxlmJ7Lw==
+X-ME-Sender: <xms:sF0Ta6b7Z75Fo-zW0W_RWmSiVs1ALK7nuak0RAeuEPRiRHQ0-z9drQ>
+    <xme:sF0Ta7NXhUikiBu6W3UzrC78UYQD4URhQyaMNyesLF2zIqU4IA2-BSMUdItCgejyB
+    3XbjWlNcQ5GDb8VdJSbXIsxQFm5FDiLiEt-2lVG97UDQSf0jAcoE_1F>
+X-ME-Received: <xmr:sF0Ta_Ze1m1bbL2nlXSh95dKwpKU7OEe3jtlEuTqqQT3vWxiLzPCkINGKB652yx-ZfzNW8xvBjM5-F1y6ea1txW6Q45T7UOAjGE>
+X-ME-Proxy-Cause: dmFkZTGdv9OcUB7Ke3fuBFdoXL7fR1Y4BvjE9xx1vZuQSWzQvoRNghticMuj262FIPQ2M8
+    lgFlQq7xj0QSS9aXMsuKdIrh5gTnDIQectT1gsSxD9tzm0fRgTQLD64EWWVyDAQw81QC8C
+    wpV4NDYj7Ir5ctVozF63TDTNcvFbV3NnAYhsYf25x+iN6x/SmonL6BPmai902zwczJYUQU
+    BsWBCpGA/+hokgHIPtq56xY1q7+MSaaXY87ck+t4sRtVC4RTm0Gt1kWXj6rANODNdskLf0
+    rSzDq93RlxmSSgNsdyj4cu9F69XNlJRwcxlxGtQMyfYDhik4XbN8sBdA/B/LGYgdkiXwgx
+    hnrKJIw689ooZ//DSmt37ik7i1IoWfxBvAQEBi23hHmR8wiv7f8EOLdEWuMih/hqlwpTqv
+    76gB6sILK4gNE6qvdJQkn5DmVsUBkgNL1/zECM/s/KV7eQJDZf+RjbYbnlHjbNG6uoHnqb
+    w/r5PQB7jbmoWzNsZO9rgzBHqZX6ogmw73cCUEIZY8huV7KAmt+7gbFB4gOuadJWfVR/Bu
+    7/kEiuSLgRsmQtuH4fClpckTJH62+haB1WBjAlRRJKo3rKguFoI/OXmzFGeotDqtSmtABQ
+    s3lb03Sl0rjD8zhiV5dO4xe/TgNiKWTK1yjxpKcDVeNTIxccyoGnm9dKJ2PQ
+X-ME-Proxy: <xmx:sF0Ta53A9Yr1zck4ejjSVqiQCBoBkVovNddmZf09xLcaiSbL3hLx0A>
+    <xmx:sF0Ta1ckVzQlPToZWvr3dPHm3i6E-U1D-vjPQwiu2w-cV8yTfJJyFQ>
+    <xmx:sF0Ta6GJIaH6u_g1IG-YXNQi-xMT8oK7SHvq3IOPq8nU5Ba-wxIRnQ>
+    <xmx:sF0Ta23SbN5XIuB07DfRV-CMpRdi9E0MVn8oKudMUz1_1Wy687prGw>
+    <xmx:sF0Ta3q6PpE400CoA2-j_ExeiZI9AQ551ujbr_Gi0OG2_bgYovE7eVTc>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 19:41:17 -0500 (EST)
+Date: Sat, 5 Dec 2026 11:41:10 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Artem Novak <artem122novak@gmail.com>
+cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
+In-Reply-To: <CAPufuhZFPh3=Kwb8sxo=csbEYHjRR-gOnDg8SrHz1rvR1eJn7g@mail.gmail.com>
+Message-ID: <2647cd41-2205-c25d-fd59-af78caa24a9f@linux-m68k.org>
+References: <20261202073219.96697-1-artem122novak@gmail.com> <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org> <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com> <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org>
+ <CAPufuhYvGhg1J5pu9E0S5g9Cx6Vwn8m1mpPsAFzbUP-L0aytEw@mail.gmail.com> <d2b7ab99-26a4-4239-aef5-da64d84a4843@app.fastmail.com> <CAPufuhZFPh3=Kwb8sxo=csbEYHjRR-gOnDg8SrHz1rvR1eJn7g@mail.gmail.com>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -62,176 +92,29 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-build-speedup-v7-7-19a89034d8d1@kernel.org>
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
-In-Reply-To: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Geert Uytterhoeven <geert@linux-m68k.org>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>
-Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
- rust-for-linux@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4608; i=ljs@kernel.org;
- h=from:subject:message-id; bh=YrMgcfw0iKwiNTgr8GoTeIHKGoFjr/h8vZK95LQjFV0=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKFlex+H5Ob59R5NpZN/i5X7F3eJ/taaxb1P2yPOLH+/
- rsN3HMUOkpZGMS4GGTFFFmefxHfHyQSNq/zgr8bzBxWJpAhDFycAjARcyFGhk8rew/91p97acOF
- bWlPd9T4vA2TN3x5T9G+Y4bGxzbm2iaGf3o3C347sxx4Xcf/7NXN1+nxttbvruZFyye1J6S73N2
- 8jgkA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+Content-Type: multipart/mixed; boundary=8323328117306042179643127038
 
-When CONFIG_RUST is specified make prepare builds all of the rust
-components before descending into the tree.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-This means nothing can be done until all of these are compiled, resulting
-in a stall at the start of every clean CONFIG_RUST build.
+--8323328117306042179643127038
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-This also implicitly slows down every rust-capable LLVM allmodconfig build
-as this enables the CONFIG_RUST option.
 
-Fix this by allowing rust crates to be built alongside the C code.
+On Fri, 4 Dec 2026, Artem Novak wrote:
 
-Remove the rust build from the make prepare step, then establish a
-dependency between rust code located elsewhere in the tree upon rust
-components contained in rust/.
+> On Fri, Dec 4, 2026 at 2:02=E2=80=AFAM Geert Uytterhoeven <geert@linux-m6=
+8k.org>=20
+> wrote:
+>=20
+> > While Coldfire systems using U-Boot might support loading=20
+> > zstd-compressed kernel images, most other boot loaders don't support=20
+> > it yet.
+>=20
+> Looks pretty obvious for projects like U-Boot.
+>=20
 
-Do this by establishing a top-level list of directories containing rust
-code, KBUILD_RUST_DIRS, upon which the dependency is expressed.
-
-Finally, ensure that no rust code is located elsewhere and fail the build
-if any is found to ensure that nothing is missed in future.
-
-Care is taken to ensure the rust/ dependency is also established for any
-module being built to account for external rust modules which rely upon it,
-and that only one rust/ build will be performed at any one time.
-
-External rust modules builds are unaffected - make modules_prepare ...
-(where ... are other goals) will build rust/ first.
-
-The rustdoc and rusttest goals invoke rust/ directly rather than via
-Kbuild, so build rust/ first there too.
-
-Every Rust and C object was confirmed to be byte-for-byte identical after
-this change.
-
-Whole build, 128-thread Threadripper 9980X, best of N runs:
-
-                                         before   after     delta
-                                         -------------------------------
-  x86 defconfig+RUST, clean                36.5s    32.6s     -3.9s (-11%)
-  x86 allmodconfig, clean                 297.0s   278.3s    -18.7s (-6%)
-
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- Kbuild                 |  5 +++++
- Makefile               | 17 ++++++++++++++++-
- scripts/Makefile.build |  5 ++++-
- 3 files changed, 25 insertions(+), 2 deletions(-)
-
-diff --git a/Kbuild b/Kbuild
-index a6a0192dea08..9670556059dd 100644
---- a/Kbuild
-+++ b/Kbuild
-@@ -115,3 +115,8 @@ obj-$(CONFIG_NET)	+= net/
- obj-y			+= virt/
- obj-y			+= $(ARCH_DRIVERS)
- obj-$(CONFIG_DRM_HEADER_TEST)	+= include/
-+
-+# Rust code elsewhere in the tree depends upon rust/.
-+ifdef CONFIG_RUST
-+$(KBUILD_RUST_DIRS): | rust
-+endif
-diff --git a/Makefile b/Makefile
-index b41f613e42e4..879d124e1f69 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1416,11 +1416,14 @@ prepare0: archprepare
- 	$(Q)$(MAKE) $(build)=. prepare
- 	$(Q)$(MAKE) $(build)=scripts/mod
- 
-+ifdef CONFIG_RUST
-+export KBUILD_RUST_DIRS := drivers lib mm samples
-+endif
-+
- # All the preparing..
- prepare: prepare0
- ifdef CONFIG_RUST
- 	+$(Q)$(CONFIG_SHELL) $(srctree)/scripts/rust_is_available.sh
--	$(Q)$(MAKE) $(build)=rust
- endif
- 
- PHONY += remove-stale-files
-@@ -1767,6 +1770,14 @@ modules: modules_prepare
- # Target to prepare building external modules
- modules_prepare: prepare
- 	$(Q)$(MAKE) $(build)=scripts scripts/module.lds
-+ifdef CONFIG_RUST
-+# Avoid two instances of rust/ being built at any one time.
-+ifneq ($(filter modules_prepare,$(MAKECMDGOALS)),)
-+ifeq ($(filter all vmlinux modules %Image% dtbs rustdoc rusttest,$(MAKECMDGOALS)),)
-+	$(Q)$(MAKE) $(build)=rust
-+endif
-+endif
-+endif
- 
- endif # CONFIG_MODULES
- 
-@@ -2035,13 +2046,17 @@ rustavailable:
- # Documentation target
- #
- # Using the singular to avoid running afoul of `no-dot-config-targets`.
-+#
-+# rust/ is built alongside the rest of the tree, so must be built first here.
- PHONY += rustdoc
- rustdoc: prepare
-+	$(Q)$(MAKE) $(build)=rust
- 	$(Q)$(MAKE) $(build)=rust $@
- 
- # Testing target
- PHONY += rusttest
- rusttest: prepare
-+	$(Q)$(MAKE) $(build)=rust
- 	$(Q)$(MAKE) $(build)=rust $@
- 
- # Formatting targets
-diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-index 0c4ec5b71658..5fad2bc6130e 100644
---- a/scripts/Makefile.build
-+++ b/scripts/Makefile.build
-@@ -381,8 +381,11 @@ quiet_cmd_rustc_o_rs = $(RUSTC_OR_CLIPPY_QUIET) $(quiet_modtag) $@
- 		$(cmd_ld_single)) \
- 	$(cmd_objtool)
- 
-+rust-dir-ok = $(or $(KBUILD_EXTMOD),$(filter rust $(KBUILD_RUST_DIRS),$(firstword $(subst /, ,$@))))
-+
-+# Ensure that any rust code located elsewhere from rust/ is listed in KBUILD_RUST_DIRS.
- define rule_rustc_o_rs
--	$(call cmd_and_fixdep,rustc_o_rs)
-+	$(if $(rust-dir-ok),,$(error $@: Rust code in a directory not listed in KBUILD_RUST_DIRS, see the top Makefile))$(call cmd_and_fixdep,rustc_o_rs)
- 	$(call cmd,gen_objtooldep)
- endef
- 
-
--- 
-2.56.1
-
+Everything is obvious given sufficient assumptions (e.g. unlimited boot=20
+time). Problem is, such assumptions often lead to bugs and churn.
+--8323328117306042179643127038--
