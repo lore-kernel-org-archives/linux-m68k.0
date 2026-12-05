@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796502546;
-	b=wtwJHK/eqv7Dy8pXhc41ZrRrO4j7Uksc8gaT+iaFAWRLGcILHhu/61Vzx1pzI4Esxl2T
-	 7vF4vClpo/PDB6km99+HiGEiwB4Vjjd5yAJMUs8nhz9kYhOqMGPfXZjH3uSKnyLwL68pq
-	 67c5xDb3AjNzN6gFpW/rdXo83v9ohT50P4bAhYXPrpTppQMnS0b1iR5gOWqkG6PeaoUVR
-	 EDJKulRz2NAxEcKwu8DRXghMB2OQ3GF6f+Jnz84pxqR/U6in97n/BP3nggkk1Y8Pon+B0
-	 hzyB8H9Qq3ialMvKLCzf+hE371Ibu23iQeUb67BbgNARXA8noMSsKZrgtDjMijUUCiA==
+	b=gj5GQhHfb26VWM6sAhQavgctpRWDzFphFKtJlFmaHMtkui7Hgfe4x12TWnP4+r7NdJxC
+	 vRM+pnvYz1jNFzRw+NND0h4q6itotNCQs2HWVQc8NCCDbaxJkdYmqKE+yj0ycapBeHQ0c
+	 thVi8geYEBnMpLYt9fcIXw9rC7Rj6sp8c0bdEzyXESdmHxSx66UIUbdjayEe3U/Q9TpUP
+	 pEyFME/UIhPu+dGcv5eclJUPIhhRPHAV2JPza6Gk6rOn6MbOItD+v/c5JVNExhSrxKy+F
+	 OtNG2h3eDaipqvyv8DYh8/zYVdh46h6kjVyD0WOxHqs8pieRvqqWEv7bLV74fFPWI1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796502546;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
 	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:Date;
-	bh=DLZkKThWVgL+c2mrqsxTjysBCXByqXxpnq7qTv7DMKI=;
-	b=ssYt1g8dTloE+INl5/BLrWOfWFyHhE/OehriJh4Qf1tV/r52oA9OXhmD1anP3j/HR+k5
-	 +GG0mdsY5Wft1GFc6KIEFSs8XdEv7DtGzCjILdPC+vJ+pwFqbow6Ux7ITtqPTrdOyAkKz
-	 vRSq72y/PC7Ooo1o5qe4NhJtDRU/mZVIN4RByZrgrXVpaXDBIcrKM8fKPPiTHCiXSLrUa
-	 Vd18L0hvVcHWrrX2pr5MBePTDFivJZA4dcPFywNu5PJvNSRKI5lqSsG53JzZdy6bQ/wLa
-	 e78QG8xUM2qWu3k/i3Bxtn48xLubox94lbG+x386W88VZfwj3NXr79Qh9XeK04GzwjA==
+	bh=RC1gcT6EhDcBoP4AW72OTk7XnMWmuW/Hc87ouPwIsWg=;
+	b=hD6ea8dycJdx54peuPrWKUGVyAk+c+z07aQnP9awBM4mV7ZOp6VOk3fyX6L1iEwg6gfX
+	 4Bd8KYDV/Id6ZsjUO9n3HHkOxTzHp7JPFHRa9gzwfa+rr2i/Wbmc99HakNEqXMLGfFFmq
+	 GDyp1mlv9Ro39QmACaoZiEKLd9UxAGPm0tJlkj2NJu2HLkcTNLDv9LBA6t6nm5jCXUAOn
+	 XK8XhGfmqF5eqQdvxmAwEkdDf3V25NjbDAIYek3YfkoUz5ZdM9ma8Jfy5/e7GuHcqsObB
+	 Tf2iQPJGh0yxmtjiKHFTF6mFKqs6nsbSQ+uLy7453+7HppYycB10flDiRolW0MNtceQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="beEty/5i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsxlFUwN;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBE8606A338
-	for <linux-m68k@lists.linux-m68k.org>; Sat,  5 Dec 2026 20:29:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECBE8606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7F0606A330
+	for <linux-m68k@lists.linux-m68k.org>; Sat,  5 Dec 2026 20:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7F0606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beEty/5i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsxlFUwN
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4EB016128F;
-	Sat,  5 Dec 2026 20:29:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEAE81F00A07;
+	by tor.source.kernel.org (Postfix) with ESMTP id C1E2360CAD;
 	Sat,  5 Dec 2026 20:29:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DBB1F0092B;
+	Sat,  5 Dec 2026 20:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796502545;
-	bh=DLZkKThWVgL+c2mrqsxTjysBCXByqXxpnq7qTv7DMKI=;
+	s=k20260515; t=1796502543;
+	bh=RC1gcT6EhDcBoP4AW72OTk7XnMWmuW/Hc87ouPwIsWg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=beEty/5ipt8mpHDdec+g8uSqOo5Y2nEQa2Wh3sMGY0H93j+JntC7E3TT4r7AKiBV6
-	 LWAPTSSVnHw2x+ZeVcFSEixONlB+dkNUWYKi/n12fnhQweUZGQ8XdgoyZXt3QsXXrE
-	 fendBpHGeISZ5vtnYJikI2nb1nPlbhkkXbMLJAFmiHDf1l6kbrptuLqUZhMLJ4Rn+b
-	 8KdHbCJtKEq3Q2XMJU9wzRp9YmuU7vVAS1E31fNs15XR1S6ukrO2NDagLpkFXAEG7y
-	 oF4uVapCoyKGhvwii8m0UqNZHtNCHboJzrDgBdd6tHX2Bh432kpQ8xKwhxOhN0RJ1b
-	 HsV3BQOsNBP8A==
-Message-ID: <sashiko-outbox-251887@kernel.org>
+	b=XsxlFUwNmkLy5OEHO2bjQJ4NcRiqUxmdz+JvpnwuVgbtkhWUPxPYO99+19ehgvW+U
+	 suKOVX7rH9fNXF3XxGZ/wAhGH7bxccZQvGq6CsW5H0BsQ1IsnlmJfJ4a4XKn7nHIvh
+	 4o82sqqzRlngmAxUvRl8z/OR1RpzmzlXdbQIBlujWS6dMO8LN5MiEaohiPIvhAXQ2M
+	 bc+jvs9OdGlQAr8md0je5i00LJHBGm1MS71PsDCcXKsY4XyYV0mWhbc/gJtusRGvn2
+	 rRMbPnRnZ+Qy37F01tSL/V/HwlzzYPeF12ylHu92el0JSfsMx8o/2v3J32THslQoVX
+	 AwU8rhgrkXawg==
+Message-ID: <sashiko-outbox-251886@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/7] modpost: cache section relocation mismatch state
+Subject: Re: [PATCH v7 2/7] kbuild: implement and use depcheck to check
+ dependency timestamps
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
@@ -69,12 +70,12 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
  Cook" <kees@kernel.org>
 Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
+In-Reply-To: <20261204-build-speedup-v7-2-19a89034d8d1@kernel.org>
 References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
- <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-2-19a89034d8d1@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 20:29:03 +0000
+Date: Sat, 05 Dec 2026 20:29:01 +0000
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -84,32 +85,278 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] modpost: commit message inaccurately claims SHN_UNDEF takes
-  uncached path
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] kbuild: depcheck ignores MAKEFLAGS, breaking -W/-L and
+  writing on -n/-q
+- [Medium] kbuild: depcheck process() concatenates truncated .cmd files
+  without fallback
+- [Medium] kbuild: depcheck shell invocation hits 128 KiB MAX_ARG_STRLEN
+  via /bin/sh -c
+- [Medium] kbuild: depcheck treats truncated or unclosed deps blocks as
+  fresh
+- [Low] kbuild: depcheck invocation spawns /bin/sh and runs on dep-less
+  directories
+- [Low] kbuild: depcheck process() omits newline/continuation break
+  after .cmd files
 --
 
-commit ede990163f6a2969037e5b7d90127679cd414a2c
+commit d40b5bf6ef4883f8af87fca5ed44b1b1cea0e1ba
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-modpost: cache section relocation mismatch state
+kbuild: implement and use depcheck to check dependency timestamps
 
-This commit caches section relocation mismatch lookups in modpost per source
-section check class, indexed by destination section.
+This commit adds scripts/basic/depcheck to check .cmd file dependency
+timestamps in C and emit a pruned .depcheck.mk fragment for
+scripts/Makefile.build to include in place of individual .cmd files.
 
-> Special indices (undefined, absolute, common) take the uncached path as
-> before.
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index bbe9555c47a8b..0c4ec5b71658b 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -613,7 +613,24 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-built=
+in)) \
+> =20
+>  existing-targets :=3D $(wildcard $(sort $(targets)))
+> =20
+> --include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
+> +cmd-files :=3D $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(=
+notdir $(f)).cmd))
+> +
+> +# depcheck checks timestamps first and outputs only saved command lines =
+of
+> +# up-to-date targets, falling back to .cmd files if it fails. A directory
+> +# whose targets all lie elsewhere may not exist in the output tree.
+> +depcheck :=3D $(wildcard $(objtree)/scripts/basic/depcheck)
+> +
+> +# A single target such as foo.s may depend on a header depcheck cannot s=
+ee
+> +# being remade, so leave single-target builds to make.
+> +ifeq ($(MAKECMDGOALS),)
+
+[Severity: Medium]
+Should this also check MAKEFLAGS before invoking depcheck?
+
+GNU Make propagates flags such as -W (--what-if) and -L
+(--check-symlink-times) via MAKEFLAGS while MAKECMDGOALS stays empty in
+recursive Makefile.build runs.  Because lookup_dep() only inspects
+on-disk mtimes via stat(), depcheck treats objects depending on a -W
+header as fresh and strips their dependency rules, so make silently skips
+rebuilding or reporting them.
+
+In addition, make still evaluates $(shell ...) under -n (--dry-run) and
+-q (--question), so depcheck runs mkstemp() and rename() to create or
+overwrite $(obj)/.depcheck.mk in every visited directory (or prints
+perror() errors on read-only build trees).
+
+> +ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
+> +ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files) && echo ok),o=
+k)
+
+[Severity: Medium]
+Can this $(shell ...) invocation hit the 128 KiB MAX_ARG_STRLEN limit?
+
+The && operator forces GNU Make to run /bin/sh -c with all $(cmd-files)
+packed into a single argv[2] string, which execve() caps at 128 KiB on
+4 KiB-page Linux hosts.  In Documentation/devicetree/bindings/, targets
+includes over 10,400 .example.dts and .example.dtb files whose .cmd paths
+expand to roughly 800 KiB, causing execve() to fail with E2BIG on
+incremental dt_binding_check runs and fall back to make.
+
+Having depcheck print ok itself allows dropping && echo ok so make can
+exec depcheck directly, and passing the list via stdin or $(file >...)
+would also avoid total argument limits.
+
+> +cmd-files :=3D $(obj)/.depcheck.mk
+> +endif
+> +endif
+> +endif
 
 [Severity: Low]
-Does SHN_UNDEF actually take the uncached path?
+Does this spawn /bin/sh and run depcheck even on directories that have no
+dependency lists to prune?
 
-get_secindex() only remaps reserved indices in SHN_LORESERVE..SHN_HIRESERVE
-(covering SHN_ABS and SHN_COMMON) above elf->num_sections, while SHN_UNDEF
-is returned as 0.  Since 0 is below elf->num_sections, get_section_mismatch=
-()
-caches it at elf->mismatch_cache[0] instead of taking the uncached path.
+Because && echo ok prevents make's direct execvp() fast path, every
+visited directory pays an extra /bin/sh fork and exec.  Also, rules using
+if_changed such as built-in.a and modules.order always populate cmd-files
+with one-line .cmd files that contain no deps_ block, so pure parent and
+empty-config directories still fork depcheck, create a temp file, copy
+the lines verbatim, and rename it to .depcheck.mk.
+
+Printing ok from depcheck and filtering out known if_changed-only .cmd
+files before invoking it would avoid that overhead.
+
+> diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
+> new file mode 100644
+> index 0000000000000..339c058ba1602
+> --- /dev/null
+> +++ b/scripts/basic/depcheck.c
+
+[ ... ]
+
+> +static bool deps_are_fresh(const char *pos, const char *end,
+> +			   const struct timespec *target)
+> +{
+> +	struct line line;
+> +
+> +	while (next_line(&pos, end, &line)) {
+> +		if (line_is_blank(&line))
+> +			return true;
+> +		if (!dep_is_fresh(line, target))
+> +			return false;
+> +		if (!line_is_continued(&line))
+> +			return true;
+> +	}
+> +
+> +	/* The list was cut off by the end of the file. */
+> +	return false;
+> +}
+
+[ ... ]
+
+> +static bool find_deps(const char *buf, size_t len, size_t *deps_off,
+> +		      const char **list)
+> +{
+> +	const char *pos =3D buf, *end =3D buf + len;
+> +	struct line line;
+> +
+> +	while (next_line(&pos, end, &line)) {
+> +		if (!line_starts_with(&line, DEPS_PREFIX))
+> +			continue;
+> +
+> +		*deps_off =3D line.text - buf;
+> +		*list =3D line_is_continued(&line) ? pos : NULL;
+> +		return true;
+> +	}
+> +
+> +	return false;
+> +}
+
+[ ... ]
+
+> +static bool target_is_fresh(const char *cmd_path, const char *buf, size_=
+t len,
+> +			    size_t *deps_off)
+> +{
+> +	char target[PATH_MAX];
+> +	struct stat st;
+> +	const char *list;
+> +
+> +	if (!target_of(cmd_path, target, sizeof(target)) || stat(target, &st))
+> +		return false;
+> +	if (!find_deps(buf, len, deps_off, &list))
+> +		return false;
+> +	if (!list)
+> +		return true;
+> +
+> +	return deps_are_fresh(list, buf + len, &st.st_mtim);
+> +}
+
+[ ... ]
+
+> +static size_t deps_block_end(const char *buf, size_t len, size_t deps_of=
+f)
+> +{
+> +	const char *pos =3D buf + deps_off, *end =3D buf + len;
+> +	struct line line;
+> +
+> +	while (next_line(&pos, end, &line)) {
+> +		if (line_starts_with(&line, DEPS_RULE_PREFIX) &&
+> +		    line_ends_with(&line, RULE_SUFFIX))
+> +			return pos - buf;
+> +	}
+> +
+> +	return len;
+> +}
+
+[Severity: Medium]
+Can truncated or unclosed deps_ blocks be misclassified as fresh here?
+
+If a build is killed after creating the target while cmd_and_fixdep is
+still writing $(dot-target).cmd, the .cmd file can be cut off mid-write:
+
+- A deps_ header truncated before its trailing " \" causes find_deps()
+  to set *list to NULL and target_is_fresh() to return true immediately.
+- A dependency line truncated before its trailing " \" returns true at
+  !line_is_continued(&line) in deps_are_fresh(), bypassing the
+  end-of-file fallback.
+- A file truncated after the blank line without its closing $(deps_...):
+  rule causes deps_block_end() to return len, so write_without_deps()
+  silently discards everything from deps_off to the end of the file.
+
+In all three cases, depcheck strips the broken block and hides errors
+that make would otherwise catch.  Requiring a continued deps_ header,
+continued dependency lines, and a matching closing $(deps_...): line in
+target_is_fresh() would avoid this.
+
+> +
+> +/* The target is fresh: pass on everything but the dependency block. */
+> +static void write_without_deps(FILE *out, const char *buf, size_t len,
+> +			       size_t deps_off)
+> +{
+> +	const size_t tail_off =3D deps_block_end(buf, len, deps_off);
+> +
+> +	fwrite(buf, 1, deps_off, out);
+> +	fputc('\n', out);
+> +	fwrite(buf + tail_off, 1, len - tail_off, out);
+> +}
+
+[Severity: Low]
+Does concatenating .cmd files into .depcheck.mk need a newline or line
+continuation break between entries?
+
+write_without_deps() copies the tail after $(deps_...): verbatim, and
+process() writes non-fresh .cmd files verbatim without ensuring a
+trailing newline.  If a truncated .cmd file lacks a final newline or
+ends with a backslash continuation, the next file's savedcmd_ line is
+appended directly onto it rather than starting a new assignment, which
+cannot happen when make includes each .cmd file separately.
+
+> +
+> +/*
+> + * Generate a fragment for make from one .cmd file - without the depende=
+ncy
+> + * block if the target is fresh, otherwise all of it. Returns false if t=
+he file
+> + * cannot be read.
+> + */
+> +static bool process(FILE *out, const char *cmd_path)
+> +{
+> +	size_t len, deps_off;
+> +	char *buf;
+> +
+> +	buf =3D read_file(cmd_path, &len);
+> +	if (!buf) {
+> +		perror(cmd_path);
+> +		return false;
+> +	}
+> +
+> +	if (target_is_fresh(cmd_path, buf, len, &deps_off))
+> +		write_without_deps(out, buf, len, deps_off);
+> +	else
+> +		fwrite(buf, 1, len, out);
+> +
+> +	free(buf);
+> +	return true;
+> +}
+
+[Severity: Medium]
+Should process() return false when a .cmd file is truncated instead of
+writing it into .depcheck.mk?
+
+When deps_are_fresh() detects a dependency list cut off by end of file,
+it returns false and target_is_fresh() propagates that to process(),
+which then writes the truncated buffer verbatim and returns true.
+Because fixdep ends every dependency entry with a backslash continuation,
+a truncated .cmd file swallows the next target's savedcmd_ line into
+deps_ or causes a make parse error for the directory.
+
+This can happen during a parallel build with CONFIG_HEADERS_INSTALL=3Dy,
+where scripts_unifdef rewrites scripts/.unifdef.cmd via shell
+redirection in cmd_and_fixdep concurrently with depcheck reading it.
+Returning false from process() on truncated input would let kbuild fall
+back to the original .cmd files as intended.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-build-spee=
-dup-v7-0-19a89034d8d1@kernel.org?part=3D3
+dup-v7-0-19a89034d8d1@kernel.org?part=3D2
