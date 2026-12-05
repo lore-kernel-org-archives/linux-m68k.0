@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796502546;
-	b=gj5GQhHfb26VWM6sAhQavgctpRWDzFphFKtJlFmaHMtkui7Hgfe4x12TWnP4+r7NdJxC
-	 vRM+pnvYz1jNFzRw+NND0h4q6itotNCQs2HWVQc8NCCDbaxJkdYmqKE+yj0ycapBeHQ0c
-	 thVi8geYEBnMpLYt9fcIXw9rC7Rj6sp8c0bdEzyXESdmHxSx66UIUbdjayEe3U/Q9TpUP
-	 pEyFME/UIhPu+dGcv5eclJUPIhhRPHAV2JPza6Gk6rOn6MbOItD+v/c5JVNExhSrxKy+F
-	 OtNG2h3eDaipqvyv8DYh8/zYVdh46h6kjVyD0WOxHqs8pieRvqqWEv7bLV74fFPWI1A==
+	t=1796502547;
+	b=gap3sk5x1A3ZFcXTkWxJYVJQIresdGBaATMVwbuj/YPNYlCdT2AYK4wb4gnuZJnhkvmb
+	 i41wnXKTmbmyaNqM6ec8veU6VdGIwjGxubi4/gBoK0cF2Trkr25ypgun0nInGDpZjfwHx
+	 BTyDJgBoRNX88ZrOhZsoP82nVeLRs+WuCLn+QALzZtO3xmby+mbovhG3KR+BtRwF5NapZ
+	 4T9tNkAYkfUFs+Sw5z0HmRBx6W5jXE0j1RN5ZDU2bWL61LSRDHKCcLE6AzJvse5Oh+orS
+	 g8HntQvlIxe3EAhPhKA0SUZOZ/rpeoRolz5i7nSoF7ZrKN08Z4qVZ+23zPwGkXELvGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502547;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
 	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:Date;
-	bh=RC1gcT6EhDcBoP4AW72OTk7XnMWmuW/Hc87ouPwIsWg=;
-	b=hD6ea8dycJdx54peuPrWKUGVyAk+c+z07aQnP9awBM4mV7ZOp6VOk3fyX6L1iEwg6gfX
-	 4Bd8KYDV/Id6ZsjUO9n3HHkOxTzHp7JPFHRa9gzwfa+rr2i/Wbmc99HakNEqXMLGfFFmq
-	 GDyp1mlv9Ro39QmACaoZiEKLd9UxAGPm0tJlkj2NJu2HLkcTNLDv9LBA6t6nm5jCXUAOn
-	 XK8XhGfmqF5eqQdvxmAwEkdDf3V25NjbDAIYek3YfkoUz5ZdM9ma8Jfy5/e7GuHcqsObB
-	 Tf2iQPJGh0yxmtjiKHFTF6mFKqs6nsbSQ+uLy7453+7HppYycB10flDiRolW0MNtceQ==
+	bh=gS+Swzf7BAbDeOfNsPlZ8foydsy2JdCI6jh6+yzaSbM=;
+	b=0VXaafv/WAbpwZnaG1dTLoY/UsHA9iTYUUDNQ+0vXYPX7tnacdqW6ZePbLAHmfEYKEyx
+	 K/TxyiGCRlkEVxiSWTA25eass3LvuJfOyub8DJYBflkFn739MGJo96voiPby7j+76+1W8
+	 9B9YNQzdecVwjteq/EmxRQc5KL7Sn0A9GNKaEsCcWDlXDNCmagRCoyR7TsnsWMnfc9Vhj
+	 iK5J0lgqaTnxj7ZdQBPZ3QInyt5CmKTJ0t0rbIrCfBMtoWhmv4DHA9TG+pByl+nrU00nq
+	 VA0CiD79T9edKqRbCII/EA0AAraKVVDqtQ0UdTRL0clnRheBLAiXlKMNkVA6xG/rLqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsxlFUwN;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f3R2U/5q";
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7F0606A330
-	for <linux-m68k@lists.linux-m68k.org>; Sat,  5 Dec 2026 20:29:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7F0606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2692A606A333
+	for <linux-m68k@lists.linux-m68k.org>; Sat,  5 Dec 2026 20:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2692A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsxlFUwN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3R2U/5q
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C1E2360CAD;
-	Sat,  5 Dec 2026 20:29:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DBB1F0092B;
-	Sat,  5 Dec 2026 20:29:02 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9FD5D40EFC;
+	Sat,  5 Dec 2026 20:29:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4D51F00936;
+	Sat,  5 Dec 2026 20:29:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796502543;
-	bh=RC1gcT6EhDcBoP4AW72OTk7XnMWmuW/Hc87ouPwIsWg=;
+	s=k20260515; t=1796502546;
+	bh=gS+Swzf7BAbDeOfNsPlZ8foydsy2JdCI6jh6+yzaSbM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XsxlFUwNmkLy5OEHO2bjQJ4NcRiqUxmdz+JvpnwuVgbtkhWUPxPYO99+19ehgvW+U
-	 suKOVX7rH9fNXF3XxGZ/wAhGH7bxccZQvGq6CsW5H0BsQ1IsnlmJfJ4a4XKn7nHIvh
-	 4o82sqqzRlngmAxUvRl8z/OR1RpzmzlXdbQIBlujWS6dMO8LN5MiEaohiPIvhAXQ2M
-	 bc+jvs9OdGlQAr8md0je5i00LJHBGm1MS71PsDCcXKsY4XyYV0mWhbc/gJtusRGvn2
-	 rRMbPnRnZ+Qy37F01tSL/V/HwlzzYPeF12ylHu92el0JSfsMx8o/2v3J32THslQoVX
-	 AwU8rhgrkXawg==
-Message-ID: <sashiko-outbox-251886@kernel.org>
+	b=f3R2U/5que7s4rTu5wRzwDJg9vMgcCfGhzVjLYaMltes6SRxMsWKLANKlxv/5bB93
+	 KkAa9LKhTzeMUFjM+IrLErD2amgxXXcnu46piMWarEglWQRxXYtEg2IYwMK8W8OlbJ
+	 U80aLEqHZgPYJ2RPqD0uTRfSGydKLbpspjWCRk1+d1zkGc/S9XoP3rVCGlUGY7BQnO
+	 MtsDmlur3YCzeBxKTF7dUsXR9SphR7/aDyOHfd7P6Rfd1I2fWfJiW+dB0TdixPrQdx
+	 /DVh5jtqeoTWUhxmPbyM7wbTqVLpNFCFHEpWaW2rKyeV/kWQj13hhtS1vJNeNmmfjN
+	 XZpHEgQEDHA7g==
+Message-ID: <sashiko-outbox-251888@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/7] kbuild: implement and use depcheck to check
- dependency timestamps
+Subject: Re: [PATCH v7 4/7] modpost: emit module descriptors as assembly
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
@@ -70,12 +69,12 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
  Cook" <kees@kernel.org>
 Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261204-build-speedup-v7-2-19a89034d8d1@kernel.org>
+In-Reply-To: <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
 References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
- <20261204-build-speedup-v7-2-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 20:29:01 +0000
+Date: Sat, 05 Dec 2026 20:29:05 +0000
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -85,278 +84,135 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] kbuild: depcheck ignores MAKEFLAGS, breaking -W/-L and
-  writing on -n/-q
-- [Medium] kbuild: depcheck process() concatenates truncated .cmd files
-  without fallback
-- [Medium] kbuild: depcheck shell invocation hits 128 KiB MAX_ARG_STRLEN
-  via /bin/sh -c
-- [Medium] kbuild: depcheck treats truncated or unclosed deps blocks as
-  fresh
-- [Low] kbuild: depcheck invocation spawns /bin/sh and runs on dep-less
-  directories
-- [Low] kbuild: depcheck process() omits newline/continuation break
-  after .cmd files
+- [Low] modpost: overlong module name triggers fatal() abort in
+  add_asm_this_module()
+- [Low] cpupower: debug kernel Makefile clean target omits *.mod.S files
+- [Low] modpost: buf_escaped() invokes buf_printf() per character
 --
 
-commit d40b5bf6ef4883f8af87fca5ed44b1b1cea0e1ba
+commit 7d565296db2d42a69262e66c5af6b91f8029de16
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-kbuild: implement and use depcheck to check dependency timestamps
+modpost: emit module descriptors as assembly
 
-This commit adds scripts/basic/depcheck to check .cmd file dependency
-timestamps in C and emit a pruned .depcheck.mk fragment for
-scripts/Makefile.build to include in place of individual .cmd files.
+This commit changes modpost to emit <module>.mod.S assembly files instead of
+<module>.mod.c files, deriving structure layouts from a new
+scripts/mod/module-offsets.h header.  It also updates Kbuild, .gitignore,
+clean rules, and scripts/tags.sh for the new .mod.S files.
 
-> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-> index bbe9555c47a8b..0c4ec5b71658b 100644
-> --- a/scripts/Makefile.build
-> +++ b/scripts/Makefile.build
-> @@ -613,7 +613,24 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-built=
-in)) \
-> =20
->  existing-targets :=3D $(wildcard $(sort $(targets)))
-> =20
-> --include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
-> +cmd-files :=3D $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(=
-notdir $(f)).cmd))
-> +
-> +# depcheck checks timestamps first and outputs only saved command lines =
-of
-> +# up-to-date targets, falling back to .cmd files if it fails. A directory
-> +# whose targets all lie elsewhere may not exist in the output tree.
-> +depcheck :=3D $(wildcard $(objtree)/scripts/basic/depcheck)
-> +
-> +# A single target such as foo.s may depend on a header depcheck cannot s=
-ee
-> +# being remade, so leave single-target builds to make.
-> +ifeq ($(MAKECMDGOALS),)
+> diff --git a/Makefile b/Makefile
+> index 809ae80d5d70a..b41f613e42e40 100644
+> --- a/Makefile
+> +++ b/Makefile
 
-[Severity: Medium]
-Should this also check MAKEFLAGS before invoking depcheck?
+[ ... ]
 
-GNU Make propagates flags such as -W (--what-if) and -L
-(--check-symlink-times) via MAKEFLAGS while MAKECMDGOALS stays empty in
-recursive Makefile.build runs.  Because lookup_dep() only inspects
-on-disk mtimes via stat(), depcheck treats objects depending on a -W
-header as fresh and strips their dependency rules, so make silently skips
-rebuilding or reporting them.
-
-In addition, make still evaluates $(shell ...) under -n (--dry-run) and
--q (--question), so depcheck runs mkstemp() and rename() to create or
-overwrite $(obj)/.depcheck.mk in every visited directory (or prints
-perror() errors on read-only build trees).
-
-> +ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
-> +ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files) && echo ok),o=
-k)
-
-[Severity: Medium]
-Can this $(shell ...) invocation hit the 128 KiB MAX_ARG_STRLEN limit?
-
-The && operator forces GNU Make to run /bin/sh -c with all $(cmd-files)
-packed into a single argv[2] string, which execve() caps at 128 KiB on
-4 KiB-page Linux hosts.  In Documentation/devicetree/bindings/, targets
-includes over 10,400 .example.dts and .example.dtb files whose .cmd paths
-expand to roughly 800 KiB, causing execve() to fail with E2BIG on
-incremental dt_binding_check runs and fall back to make.
-
-Having depcheck print ok itself allows dropping && echo ok so make can
-exec depcheck directly, and passing the list via stdin or $(file >...)
-would also avoid total argument limits.
-
-> +cmd-files :=3D $(obj)/.depcheck.mk
-> +endif
-> +endif
-> +endif
+> @@ -2259,7 +2259,7 @@ clean: $(clean-dirs)
+>  		-o -name '*.dt.yaml' -o -name 'dtbs-list' \
+>  		-o -name '*.dwo' -o -name '*.lst' \
+>  		-o -name '*.su' -o -name '*.mod' \
+> -		-o -name '.*.d' -o -name '.*.tmp' -o -name '*.mod.c' \
+> +		-o -name '.*.d' -o -name '.*.tmp' -o -name '*.mod.c' -o -name '*.mod.S=
+' \
+>  		-o -name '*.lex.c' -o -name '*.tab.[ch]' \
+>  		-o -name '*.asn1.[ch]' \
+>  		-o -name '*.symtypes' -o -name 'modules.order' \
 
 [Severity: Low]
-Does this spawn /bin/sh and run depcheck even on directories that have no
-dependency lists to prune?
+Should the clean target in tools/power/cpupower/debug/kernel/Makefile also
+remove *.mod.S?
 
-Because && echo ok prevents make's direct execvp() fast path, every
-visited directory pays an extra /bin/sh fork and exec.  Also, rules using
-if_changed such as built-in.a and modules.order always populate cmd-files
-with one-line .cmd files that contain no deps_ block, so pure parent and
-empty-config directories still fork depcheck, create a temp file, copy
-the lines verbatim, and rename it to .depcheck.mk.
-
-Printing ok from depcheck and filtering out known if_changed-only .cmd
-files before invoking it would avoid that overhead.
-
-> diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
-> new file mode 100644
-> index 0000000000000..339c058ba1602
-> --- /dev/null
-> +++ b/scripts/basic/depcheck.c
+That Makefile builds an external module via Kbuild but runs its own rm
+command on clean (deleting *.mod.c without *.mod.S), so make clean will
+leave cpufreq-test_tsc.mod.S behind.
 
 [ ... ]
 
-> +static bool deps_are_fresh(const char *pos, const char *end,
-> +			   const struct timespec *target)
-> +{
-> +	struct line line;
-> +
-> +	while (next_line(&pos, end, &line)) {
-> +		if (line_is_blank(&line))
-> +			return true;
-> +		if (!dep_is_fresh(line, target))
-> +			return false;
-> +		if (!line_is_continued(&line))
-> +			return true;
+> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+> index b23b2bd727a81..7d908bfcd002b 100644
+> --- a/scripts/mod/modpost.c
+> +++ b/scripts/mod/modpost.c
+
+[ ... ]
+
+> +/* Append the body of an assembler string literal, escaped as needed. */
+> +static void buf_escaped(struct buffer *buf, const char *str)
+>  {
+> -	struct buffer buf =3D { };
+> -	struct module_alias *alias, *next;
+> -	char fname[PATH_MAX];
+> -	int ret;
+> +	unsigned char chr;
+> =20
+> -	add_header(&buf, mod);
+> -	add_exported_symbols(&buf, mod);
+> -	add_versions(&buf, mod);
+> -	add_extended_versions(&buf, mod);
+> -	add_depends(&buf, mod);
+> +	while ((chr =3D *str++)) {
+> +		if (chr =3D=3D '"' || chr =3D=3D '\\')
+> +			buf_printf(buf, "\\%c", chr);
+> +		else if (isprint(chr))
+> +			buf_printf(buf, "%c", chr);
+> +		else
+> +			buf_printf(buf, "\\%03o", chr);
 > +	}
-> +
-> +	/* The list was cut off by the end of the file. */
-> +	return false;
-> +}
-
-[ ... ]
-
-> +static bool find_deps(const char *buf, size_t len, size_t *deps_off,
-> +		      const char **list)
-> +{
-> +	const char *pos =3D buf, *end =3D buf + len;
-> +	struct line line;
-> +
-> +	while (next_line(&pos, end, &line)) {
-> +		if (!line_starts_with(&line, DEPS_PREFIX))
-> +			continue;
-> +
-> +		*deps_off =3D line.text - buf;
-> +		*list =3D line_is_continued(&line) ? pos : NULL;
-> +		return true;
-> +	}
-> +
-> +	return false;
-> +}
-
-[ ... ]
-
-> +static bool target_is_fresh(const char *cmd_path, const char *buf, size_=
-t len,
-> +			    size_t *deps_off)
-> +{
-> +	char target[PATH_MAX];
-> +	struct stat st;
-> +	const char *list;
-> +
-> +	if (!target_of(cmd_path, target, sizeof(target)) || stat(target, &st))
-> +		return false;
-> +	if (!find_deps(buf, len, deps_off, &list))
-> +		return false;
-> +	if (!list)
-> +		return true;
-> +
-> +	return deps_are_fresh(list, buf + len, &st.st_mtim);
-> +}
-
-[ ... ]
-
-> +static size_t deps_block_end(const char *buf, size_t len, size_t deps_of=
-f)
-> +{
-> +	const char *pos =3D buf + deps_off, *end =3D buf + len;
-> +	struct line line;
-> +
-> +	while (next_line(&pos, end, &line)) {
-> +		if (line_starts_with(&line, DEPS_RULE_PREFIX) &&
-> +		    line_ends_with(&line, RULE_SUFFIX))
-> +			return pos - buf;
-> +	}
-> +
-> +	return len;
-> +}
-
-[Severity: Medium]
-Can truncated or unclosed deps_ blocks be misclassified as fresh here?
-
-If a build is killed after creating the target while cmd_and_fixdep is
-still writing $(dot-target).cmd, the .cmd file can be cut off mid-write:
-
-- A deps_ header truncated before its trailing " \" causes find_deps()
-  to set *list to NULL and target_is_fresh() to return true immediately.
-- A dependency line truncated before its trailing " \" returns true at
-  !line_is_continued(&line) in deps_are_fresh(), bypassing the
-  end-of-file fallback.
-- A file truncated after the blank line without its closing $(deps_...):
-  rule causes deps_block_end() to return len, so write_without_deps()
-  silently discards everything from deps_off to the end of the file.
-
-In all three cases, depcheck strips the broken block and hides errors
-that make would otherwise catch.  Requiring a continued deps_ header,
-continued dependency lines, and a matching closing $(deps_...): line in
-target_is_fresh() would avoid this.
-
-> +
-> +/* The target is fresh: pass on everything but the dependency block. */
-> +static void write_without_deps(FILE *out, const char *buf, size_t len,
-> +			       size_t deps_off)
-> +{
-> +	const size_t tail_off =3D deps_block_end(buf, len, deps_off);
-> +
-> +	fwrite(buf, 1, deps_off, out);
-> +	fputc('\n', out);
-> +	fwrite(buf + tail_off, 1, len - tail_off, out);
 > +}
 
 [Severity: Low]
-Does concatenating .cmd files into .depcheck.mk need a newline or line
-continuation break between entries?
+Can buf_escaped() batch contiguous printable runs with buf_write() instead
+of calling buf_printf() per byte?
 
-write_without_deps() copies the tail after $(deps_...): verbatim, and
-process() writes non-fresh .cmd files verbatim without ensuring a
-trailing newline.  If a truncated .cmd file lacks a final newline or
-ends with a backslash continuation, the next file's savedcmd_ line is
-appended directly onto it rather than starting a new assignment, which
-cannot happen when make includes each .cmd file separately.
+buf_printf() is a non-static variadic helper that runs vsnprintf() on every
+call.  Because add_asm_aliases(), add_asm_ksymtab(), and
+add_asm_extended_versions() route every alias and symbol string through
+buf_escaped(), an allmodconfig build incurs millions of single-byte calls.
 
-> +
-> +/*
-> + * Generate a fragment for make from one .cmd file - without the depende=
-ncy
-> + * block if the target is fresh, otherwise all of it. Returns false if t=
-he file
-> + * cannot be read.
-> + */
-> +static bool process(FILE *out, const char *cmd_path)
+[ ... ]
+
+> +/* Zero fill up to the offset. */
+> +static void asm_skip_to(struct buffer *buf, unsigned int *pos,
+> +			unsigned int offset)
 > +{
-> +	size_t len, deps_off;
-> +	char *buf;
+> +	if (offset < *pos)
+> +		fatal("__this_module field at offset %u overlaps the previous one\n",
+> +		      offset);
+> +	if (offset > *pos)
+> +		buf_printf(buf, "\t.skip %u\n", offset - *pos);
 > +
-> +	buf =3D read_file(cmd_path, &len);
-> +	if (!buf) {
-> +		perror(cmd_path);
-> +		return false;
-> +	}
-> +
-> +	if (target_is_fresh(cmd_path, buf, len, &deps_off))
-> +		write_without_deps(out, buf, len, deps_off);
-> +	else
-> +		fwrite(buf, 1, len, out);
-> +
-> +	free(buf);
-> +	return true;
+> +	*pos =3D offset;
 > +}
 
-[Severity: Medium]
-Should process() return false when a .cmd file is truncated instead of
-writing it into .depcheck.mk?
+[ ... ]
 
-When deps_are_fresh() detects a dependency list cut off by end of file,
-it returns false and target_is_fresh() propagates that to process(),
-which then writes the truncated buffer verbatim and returns true.
-Because fixdep ends every dependency entry with a backslash continuation,
-a truncated .cmd file swallows the next target's savedcmd_ line into
-deps_ or causes a make parse error for the directory.
+> +/* Emit one field of __this_module, returning its size. */
+> +static unsigned int add_asm_this_module_field(struct buffer *buf,
+> +					      const struct this_module_field *field)
+> +{
+> +	if (field->is_name) {
+> +		buf_printf(buf, "\t.ascii \"%s\"\n", field->value);
+> +		return strlen(field->value);
+> +	}
+> +
+> +	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s\n", field->value);
+> +	return MOD_SIZEOF_LONG;
+> +}
 
-This can happen during a parallel build with CONFIG_HEADERS_INSTALL=3Dy,
-where scripts_unifdef rewrites scripts/.unifdef.cmd via shell
-redirection in cmd_and_fixdep concurrently with depcheck reading it.
-Returning false from process() on truncated input would let kbuild fall
-back to the original .cmd files as intended.
+[Severity: Low]
+Can an overlong module name abort modpost via fatal() in asm_skip_to()
+instead of letting check_modname_len()'s mod_error() stay non-fatal?
+
+When a module basename is too long, check_modname_len() records a non-fatal
+mod_error() so modpost can report remaining diagnostics, but main() still
+calls write_mod_S_file().  add_asm_this_module_field() emits the unbounded
+name and returns its full strlen(), pushing pos past the next field offset.
+
+asm_skip_to() then exits immediately with a misleading field-overlap fatal
+error (and skips checking any later modules).  Clamping or skipping the name
+when it is >=3D MOD_NAME_LEN would preserve the non-fatal behavior.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-build-spee=
-dup-v7-0-19a89034d8d1@kernel.org?part=3D2
+dup-v7-0-19a89034d8d1@kernel.org?part=3D4
