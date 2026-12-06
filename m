@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582709;
-	b=lOkJsF2JowWBVMjL9gwAIN14iNI1QG467ufd+XNfk2QZHqQn1qtwJ6h/kQu8db5204vp
-	 w9PBqBCLD1aWF8BkD/WE92ej3F+fcM3hisyuyYlbh918XiME0iqLgmiIzkgz06M1wxxg3
-	 puW3hyaw2Lv1842nXoC0KaHiskz+WbgIDgvfFWpaE314AQiMIymc7tm//s+Sh4cv+/iS3
-	 y5SMSPjcRC4u4eMyR1c+gp9tC9TWwb6DKXnbHIoxOs8CFwenH64Ms5hViG+l5WiaCDRiO
-	 DPJoedwYZmIoA9pQTsZg9Rk8emrNYCGfI1jNo0fTfqvwcxIqlGGZ+Jy3CAy9o/qWZbg==
+	t=1796582824;
+	b=cqVuPScHpE/u+HPGen8h5eHO7ycuW8R9wgr1X1Gpz75Y/r9gG4fqTxocw73+iq0oqpgm
+	 SRcQrZj9Pva0rkpG+ZVMOiQdH1n96X5jy8ibicy7wCEMSdotiXtT4+f2QbE7x52Gtp0KC
+	 4i31EcpYtsZ+jOcxPJNUP0P6yhaH8rprP3Bv4Xki7WxTkGD/69bC3vWkq16XAMmX4q0oR
+	 w6hLHONUoB0zF8MVlWA7bSBjsVbWDqBWa0Pvluv+WVa1EMT0A/s2heDku1PXyDj6DrGh2
+	 gnfs3dCAkSIELzn14z06K2nuRu2wsyqeV9i5CF55NxQjb+69NEt4K/DSsayO3lFEAGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582824;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YbOHwkHxfJ3bTM/CfB2rjrAf2WFQAP5itGxA9F9YLEo=;
-	b=x02V2XhaRaaAyFX+wpJ3KxqBKiPkUY9DGF+K4X3nr91GWBfsX1GdiSqI9IHtSsY+JSTL
-	 GFFXwWWolUEybSdG9bNeaok9dr9uJ+8z2Pn2OKMsuzbSwXkc2E8ECSn8Cfm3CGg4dxntK
-	 aiPPiWrxKOCO3wWI1iIS1aFManasnAz4QZWUAKPmTPlUA4yQbLdBHSXAkyRiPqHmyPksj
-	 nqb4+b8LG0oEWhMdcY8fz6w0FNw+n/29fTwQEWRjWnsCvlai/G12QK0fTgZtKLUxqYVBE
-	 Sb3CNzdSf5dizwVVdVZsW7d2Qxzx6iMXhKfhgW2cfL9VmDLg7vzjRMNsXh/qEAKnXHA==
+	bh=xF11l5QxEH/UiMM7sVgD0mF4lM/Zf4UNDwYO0eWYFY4=;
+	b=z72cL4cESF7uVTG0Rige/VXVpVon6J+ZGmcy90s0Sdff122OZv3zD/Cpg9qgKWDN9vK8
+	 vkb982VMxCN4xgrjMRkW+0/OkurirNGoAOBHiZ17C441HS7MyoE/2Mkn5NX198c5YBIja
+	 7WtEzSLJvbTS08qfZWIQUozDLP8/UsjvCI+c9J04Ccwg186/FreTkxvxlK0+Fb++2Ad1C
+	 3ZwqhVkgVOnhX/FvtKC9IJEpLhW54wFgqFzEEEqtU5Rjk4/PZLhM7Ovb7Or48u5Dx1mkN
+	 kReucmRhXZEaMM7i3Uj2bPVbWDlZkYa1GqY1UMSPymZDjfuvSZdRQE14ojMaHJfAS4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBOv6TYh;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0dcLjKb;
 	arc=none smtp.remote-ip=103.168.172.142
 Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F76606A322
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 18:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F76606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8100F606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 18:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8100F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBOv6TYh
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0dcLjKb
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 54E9913801EE;
-	Sun,  6 Dec 2026 13:45:07 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id A54B9138011A;
+	Sun,  6 Dec 2026 13:46:59 -0500 (EST)
 Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:45:07 -0500
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:47:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582706; x=
-	1796586306; bh=YbOHwkHxfJ3bTM/CfB2rjrAf2WFQAP5itGxA9F9YLEo=; b=O
-	BOv6TYhp3JdKImzY48CcF4RyjsFuGQm6QItOXHevJuQVsL0CwXhIdhb7o/Ibw9Ez
-	UwaEmTcRukzHLhfI1zT4QJBTls9X5IvXz9e+87SvxplR7JPWGVdBSe6Yd+BTIoCe
-	v17ZmM04UjSNWt+lQwWXqCXxMeKsd1M4Lt1eOgQ02EVSEvvrapNHXTx69crBJHGD
-	LL8DViqyz9bIDNFpRPrv0f8slHMGWgg9POw7w/J1XrKLQqzsr3iikz2xQ4u3zX2T
-	0KKJIiN0Xbb/r0lrSLUqYnOJ9ATCPbSaJuu5OreMKZCn1vGo9JlR/tJZ+FQb21uz
-	ZM06l/wQs4X8Oqx5qVf9w==
-X-ME-Sender: <xms:MK0Vaz22oup_HvKVsXx5CpDt3srLxcZZZ_L2qW8loJBCyT7yOJiOMA>
-    <xme:MK0Va845zdhMCG7dM7MID-ueEUj-g8bcQB9pRbf29FDI_VxY-zrKtYnCRQowHPdBJ
-    VX4QKbBh5Ef19JUEpEDCTIUu9u9Rrs3ffG8GX75UDVLQpW6YX6RHQ>
-X-ME-Proxy-Cause: dmFkZTFai+oLuMtpbj35V3Ki30NQtrOSpuhAG8yDJ99b3Zp8Rpl6JYuiZrAXOMvpPtO/cO
-    OWiRFvXYsl7HWewQ4xaLRQxssYel5bEIlXvvzjxZcRLtp0jRB+9qVc0B3PeB+Pma4Acc3R
-    IY80xurG4ISAy6rT5kRtLg1v99zVmpt1ASFiyki4rM5P2gADwQutfrPqiFPFmUfV1nWFJ4
-    5QUGpl/w2W+N92h3R1UCxxMPws2phFWzRuNc8pxpCmrFrL/HpG2YO4MPPvan0x9Jpm1H8Y
-    SITpW8Pl7ybWmMSY6xJX8EMysWZLyV/ChlpMZLOAoyuj6EeivVhnuU+MprEQkEEJo+Xsau
-    rbOIo80QHBEMdoYUWs/9z8cjh8qo9/TJTF7bXt1XqN6Ob5oJ+/tOfjko2PK5uaK0rHY7h7
-    24w+mbtqjyFCcyE13BuQAWtT3WrvipFFWyATHaDMUlfd9oxMQQ0J6z0gIoArpBnxR0DQAJ
-    TfpbBanNdAqaZ4pEXxEcKz5ocmYc2Mkck7z3k0UzqM3l2BB+f2m1ZlrwFtWHe/dFdDTP6D
-    bb7I1bUzXBiGbRf/NGPU+YmkUB0yVl6/xVxvLS37TyLLjk+aD+nJqk26LJ0yX+fuckJWTa
-    IvFFNh+Mi8I8O3GMnYlONQW157B1F7Bfj0+F74nVnRM+Yy/B/FZGwuoRZeGw
-X-ME-Proxy: <xmx:Ma0Va8-7pFqIqPEUrfsYhlB0Hde1jmlvQqUg_uawgVtm4Gov8-wMOA>
-    <xmx:Ma0VawI_Sox2wIljOx01tx8rOOl_7S13x2iu3BaFUeEp8nQxDPWFcA>
-    <xmx:Ma0Va1iz-8k0GqQSbpXJPgs8yUUgLNkWQial-3uRqEI9vIgOinptdQ>
-    <xmx:Ma0Vaw5TmeONdn1zGIiFg_ClxhJ1arm_9Wmg3dF3qeP3H1D8MO4Qyg>
-    <xmx:Mq0Vaxm6CdOOD9ftguKkD330yfIfcYWXVy2JKuhAtfhL0MgKzaVaZ2Zz>
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582819; x=
+	1796586419; bh=xF11l5QxEH/UiMM7sVgD0mF4lM/Zf4UNDwYO0eWYFY4=; b=C
+	0dcLjKbH2ZJlZUD4Jk3BZjBK/mveJ8FVah5yN2GCSe1MRy3UvCdjCiRWTOqvlGZ7
+	ZMj3Qm57ry5fcUA0QwscFe/yfmjYh1wAgUeUMj5+HrmBxO8C43EtI/KoPII/afJn
+	x6YrnoJfzJk1TPDHwgbn4lbIzXDaZTHtssB+tSsI8xwn/3vAUdJEjAijyPHXOMW2
+	wlQlLw9LbZTHpOK+Ebrt0+Vs1dh4/t/dOaAv16bp84tNsJhdWdIeaEa/I8MCtnpA
+	At6jluyvHRw+WqC8MM/XznxWAWy3CJIjzsLKB9WkbZwYgYJ8Ds+R7E4+Jgk9LhVo
+	8aKTHWzmiIC04S8QCKUxg==
+X-ME-Sender: <xms:ma0Va6XEpcOzC2EA24x8HYxsexaYZJpVzpZr5o1K9OkrGJFRucLxoQ>
+    <xme:ma0VaxbM63XDGnVY3k5Dgc7XcY6Tp1WDGsEwiFLl2l20W3y_KUfOTaajSHcysomxY
+    2E41IY-LeamP8_Q2C8KcBnrY0uKoawg8x5JklQPlvq3ToY04pi4lTU>
+X-ME-Proxy-Cause: dmFkZTE3fc9FeaBcZDDTTlaT9azre001/OaCAyFXrP3310EOQcCkt2XdLBdqwK/uob9LTj
+    cM6MDMBOJjs+tVdIQeL2MDrS1fwuyzP0kSj1+arOq/QSUM+r5t01rvabtxysQKuRiIekR6
+    ZclA8mwowMtOBnNjMoswxxVYrr23PBq4ZmGml0KQim9W6whvn8bLqmIWHh2T30ra0ZtHRH
+    ckmkBSZX83H1jigTVMPsVgXFC7E/GGvkJ/XLN3iZdubZSNUHl7JLIKf6cfPK/uzNHTNMYe
+    +2CybKuMfz5hbKpOFw6tnuoim2bKTAltad4ZLnTvKgUBX58Vf0cLWumdc3xTamys0GYhM0
+    WJpvHLfoVbYuIhmFSKGRkpRCQDPa7/qwkZKqXyKw0vB37+YJ6MzKVXvB3/qY6j8CsxbBDc
+    IY1bh20OvIgXl//9yTrQ/OgpuYu0XjxH8GAPK7Ptjs+zQpZGC9XrkY8La/A7QclMqIZNiK
+    zt2v1/RCga8LLr3GhGZKkDhahI6taxTHmx3ND0ozy0zZlzk7ZXn9mdMmRu0h6yT+bYfKWn
+    W3yHibDltP6zBg6q8auSR2wxAEAvNny+1xIhcrqkHzwBsbBw23Po03PqSB3nNtzAYEaWju
+    m9Nw6hKQCCqqmvs1tamGFYc+qhK6sAil4sMN16AtPkMm9D604SpjreQxb//Q
+X-ME-Proxy: <xmx:nq0Va0g0aw5KVzqPpkav-wRduyOF0yIc_ZXkX-g906kidN1MKKl_sg>
+    <xmx:nq0Vaz1YHrvZ9QMBocfYRuWW0tI8kL-NpnkM5cI035W8hKiQTSJDiA>
+    <xmx:nq0Va1D2-woqwNGWOk56ZVRtuZeHNgRow8OcU0ukDKBv0T7nq6Iabg>
+    <xmx:nq0Va4GLVZarrz8gpZili-s8t9L2EJAvPYBmetEkq77OETMDBHmpMg>
+    <xmx:o60VawM0Mbk3UVkei3gl_BmFSehHkXfprBWpqt1h6BTqYTHRAXauMsqD>
 Feedback-ID: i59e84a84:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 586AEF8009C; Sun,  6 Dec 2026 13:45:04 -0500 (EST)
+	id 15158F8009E; Sun,  6 Dec 2026 13:46:49 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
@@ -83,33 +83,141 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AY3ysDcD1Jh7
-Date: Sun, 06 Dec 2026 19:44:44 +0100
+X-ThreadId: AeKIDG5f-1vF
+Date: Sun, 06 Dec 2026 19:46:28 +0100
 From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Daniel Palmer" <daniel@0x0f.com>, "Finn Thain" <fthain@linux-m68k.org>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
-Message-Id: <9b4ecda5-971e-4e9a-b4e8-1f22c83346c2@app.fastmail.com>
-In-Reply-To: 
- <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
-References: 
- <88e752e0bca92c7b65533cc1b334052dd272f8ef.1790842086.git.fthain@linux-m68k.org>
- <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
-Subject: Re: [PATCH RESEND] m68k: Handle put_user faults more carefully
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+ linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ "Linus Torvalds" <torvalds@linux-foundation.org>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
+ "Luis Chamberlain" <mcgrof@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Daniel Gomez" <da.gomez@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>,
+ "Aaron Tomlin" <atomlin@atomlin.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>,
+ "Peter Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ "Benno Lossin" <lossin@kernel.org>,
+ "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
+ "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Nicolas Schier" <n.schier@fritz.com>, "Kees Cook" <kees@kernel.org>
+Message-Id: <73b0ca54-4c85-4c16-99aa-36131d8c880e@app.fastmail.com>
+In-Reply-To: <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
+References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
+Subject: Re: [PATCH v7 4/7] modpost: emit module descriptors as assembly
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 6, 2026, at 02:46, Daniel Palmer wrote:
-> On Thu, 1 Oct 2026 at 18:10, Finn Thain <fthain@linux-m68k.org> wrote:
->> Running 'stress-ng --sysbadaddr -1' on my MC68040 system immediately
->> produces an oops:
+On Fri, Dec 4, 2026, at 21:27, Lorenzo Stoakes (ARM) wrote:
+> modpost generates a descriptor for every module in the form of a
+> <module>.mod.c file with .modinfo strings, the __this_module descriptor,
+> exported symbol tables and (with CONFIG_MODVERSIONS set), the CRC of
+> imported symbols.
 >
-> Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
-> (040), Eltec E17 (2 x 040), Amiga 4000 (060)
+> These files are compiled like any other kernel C file with all of the
+> -include preamble, as well as including linux/module.h, header dependencies
+> generated by fixdep of a few hundred headers, an objtool run and if LTO is
+> being performed, a link is performed to generate native code.
+>
+> On an x86-64 allmodconfig build 11,189 *.mod.c files are built, each
+> taking ~0.24s of CPU time to compile, and module finalisation as a whole
+> 6,300 CPU seconds, or 64 seconds of wall time when run over 128 threads.
+>
+> It also generates ~1.3 GiB of *.mod.o.cmd files that every subsequent build
+> has to read back.
+>
+> Avoid all this by emitting the descriptors as assembly instead.
+>
+> The layout required (size and alignment of struct module, struct
+> modversion_info, the module's name offsets, init, and exit fields and
+> whether the architecture uses PREL32 ksymtab references) can all be derived
+> from scripts/mod/module-offsets.h.
+>
+> The fields of __this_module are emitted in offset order rather than
+> declaration order, as CONFIG_RANDSTRUCT shuffles struct module so the name,
+> init and exit fields can land anywhere.
+>
+> An assembly file avoids all of the issues previously mentioned so this
+> conversion results in a very significant performance win on kernel build.
+>
+> As a consequence of this change, since module-offsets.c includes
+> linux/module.h, scripts/mod is now built after the generated headers in
+> prepare0, rather than before.
+>
+> Also update .gitignore and make clean to handle .mod.S files, but keep
+> .mod.c files there to ensure that users do not end up with untracked
+> changes/dirty trees after the change takes effect.
+>
+> The sections were confirmed to be byte-for-byte identical to the C version
+> produced - each of .modinfo, .gnu.linkonce.this_module, __ksymtab*,
+> __ksymtab_strings, __kcrctab*, __kflagstab*, __versions,
+> __version_ext_crcs, __version_ext_names and their relocations - for all
+> 8,135 modules of a clang allmodconfig build with CONFIG_COMPILE_TEST off
+> and CONFIG_MODVERSIONS, CONFIG_EXTENDED_MODVERSIONS and
+> CONFIG_MODULE_SRCVERSION_ALL on, and for a sample built with gcc.
+>
+> What differs is what the compiler added around them: the __UNIQUE_ID_*
+> locals, the KASAN constructor for the .mod.c globals, and on x86 a
+> .note.gnu.property that the linker already drops from any module containing
+> an assembly file and the loader never reads.
+>
+> None of these have any impact on the build, however.
+>
+> The assembly carries no debug information, so in order to keep describing
+> __this_module in each module's debug information, define it weakly in
+> module-common.c too, in a section which the module link discards.
+>
+> Nothing initialises struct module::arch from C any more, so
+> MODULE_ARCH_INIT is removed from include/linux/module.h and from m68k, the
+> only architecture that defined it.
+>
+> x86_64 kernels built with gcc and clang, with CONFIG_MODVERSIONS,
+> CONFIG_EXTENDED_MODVERSIONS and CONFIG_MODULE_SRCVERSION_ALL, were booted,
+> every module and an external one loaded and unloaded, and the srcversions
+> checked against modinfo, i386 and arm64 defconfigs (gcc and clang) and a
+> ThinLTO build were also built as part of testing.
+>
+> An x86_64 CONFIG_RANDSTRUCT_FULL build with clang, which places the name
+> field after init and exit, was checked the same way and produces the same
+> .gnu.linkonce.this_module sections and relocations as the C version.
+>
+> On the x86_64 allmodconfig with clang 22, "make modules" with every
+> *.mod.o and *.ko deleted goes from 64.5s (6,306 CPU-s) to 28.5s (518
+> CPU-s).
+>
+> A consequence of this change is that the make jobs are now so small that
+> make cannot dispatch them quick enough, however the next commit in the
+> series addresses this issue.
+>
+> This impacts clean and no-op builds with a large number of modules most
+> noticeably.
+>
+> Whole build, 128-thread Threadripper 9980X, best of N runs:
+>
+>                                          before   after     delta
+>                                          -------------------------------
+>   x86 allmodconfig, no-op make, gcc        12.7s     2.3s    -10.4s (-82%)
+>   x86 allmodconfig, no-op make, clang      13.9s     2.8s    -11.2s (-80%)
+>   x86 allmodconfig, clean, gcc            342.6s   306.6s    -36.0s (-11%)
+>   x86 allmodconfig, clean, clang          340.1s   290.2s    -49.8s (-15%)
+>
+> Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+> Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Thanks!
+>  arch/m68k/include/asm/module.h |   6 -
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5.
+Acked-by: Geert Uytterhoeven <geert@linux-m68k.org> # m68k
 
 Gr{oetje,eeting}s,
 
