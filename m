@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583740;
-	b=rn453tX706rdAZngU1kZ5wrBCMEPehOBwrn6UARVmkNoGDB9LyiKwmLtKN5hGUHDRv0V
-	 /ZVusbuNEqPtJH15ReqMGG8uuB6U4+0UprA/rQFwCBblpHT578vsLu+N7I/BfplKT3MMk
-	 sVgzb3wH9Hi+fEoOnpuhf5vZKSRVz20rsaYWXY8wGIRf0NLx0EVKlKGjsJDDLe21qg6Oe
-	 WsBEScs7v/+lKRzEyqh6GH03d7hGJEn8eqOR9tRQ02h0o2QMwA2ViNmzWaadbcFzTIISv
-	 RIZpSTM1tjdMSts/ABXGmufc9dQGADiEDwSLAZ7FMBAFcDjsKFAo7rMBWvz59JxngtA==
+	t=1796583939;
+	b=kbJdrERv+zFkmonDEsrS2kUym6iuz6cVbClEXzy1IoVLQarDzhDakVp0w98VeHJpdjK4
+	 mlyH0RizR6e5Qe6IvgIzJRwCqF/9XNEfdS1yMq/WL+iE6lS6MccQJDv1ql5lldRzJSlrx
+	 GRJMNoCfPnyR3o4/to9cLqyHsYZya+NeSo1RwW+OfOh+w77qoMMo///qUfnMInFLp3u4W
+	 wShpv3XcMwfbSTCnf6OuefciR/rSXpBhSdD6ulJ1XWD2JJBQJtJlTGk5D+fvPCFbUUHhD
+	 Ep6ONO0h4ovIIfiNx5d6V/vn2+Mqb8JYSAiT2A23pSc6yLdX9ezPvaoiltlPkdNFFtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583939;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
 	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=GnGaVyaJ0kAc51tgqkB+unSRlsyhLOZgrRkuAp8DKH4=;
-	b=u3N0aSVFQrI39t8IuJRng/NCoC04fyybR4aSmyG4LftkFSztwxQoVxVG9L8fg6LTrebW
-	 fUy/dgcjojjT+n2g5Vpd8naJm87aYMqXUw1WwTvvEm5KRWGSSoapBfptEU/pjsFj6twsI
-	 HWll2cH/A0BiR9f7C8fjop4j8IKVP8O0FhaRT0TcvxUyu70kDlF8xXCwnePl8hc+eY2Ab
-	 4x90CBiTMCVjI7gj8O7yFJiNdRsOg+aHJRR1KIvjZ5QXzFh2blObyvWM2X8txsvJjd2fC
-	 fSGL9SRKFCrwKPXln/12Z+JMfVaw7fRDNh0pxSOfceUjR81DyL4JHBXi3M9/KWoQZ+w==
+	bh=CPOzWIciHQJzRdN8DiXONE7lwXMJKF4CdGfS6GzEnU8=;
+	b=MYqXMhnqXA98YOq1Ifhg9mD4GARKGsZshvxRfMjMqywMWVRwOtJ0ivPuqh+c40yAtgNU
+	 8jisqqpS8HNMExOaaf7qj/ZSNh5LsWi+KRbqv0mmGEz0JI+CdUQcK5tANlzP2tQfzZ3cT
+	 5v8hVDz5ZPfJSaEG1eYDPiStHeECBPeY1VXT+2ABZ6vVqX111ItP1S8LhNFrdJ28N3U6D
+	 UIbV6I4mn+2PF9mtal+2bNbiDsxOLDc+5S4OtbHb2BianceXXvHtFiUbH83NmTliEoj1a
+	 7TA4wNDbrlZtHCslqujSN69kaiDsFb6FD/yHKKh9TrxHG8y9qLcrJYjvtqiVgvLskWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.49
-Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
+	arc=none smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB84606A321
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB84606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF8A606A321
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF8A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-99e0d9b3438so641987241.0
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:02:19 -0800 (PST)
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-992f6d8cb51so495512241.3
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:05:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583739; x=1797188539;
+        d=1e100.net; s=20260707; t=1796583938; x=1797188738;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=GnGaVyaJ0kAc51tgqkB+unSRlsyhLOZgrRkuAp8DKH4=;
-        b=T1zD69VV72sqLS6LBKPOPTU8Lx4yvlVG+b7JDF4HI+NKD29KgYMuvlSDfP8JI3bSm2
-         w8D1V201tnEyG0AsK56swMTZkGlU+KsNAyTPKssbi3rHZXFftRuRU+1+Thy8mXtXQaDI
-         zV9EUgRsKfmkeYJ6kkZ2ZhpYfDNRMEaTuJiiI2/W1S09o3g7jMBa0ewWB+R8t2iEQ0MA
-         4UG750J2J2vI2+aJtnbLi9XyBUHxQcB6clLznJ36pEybmo+n41nf+73NQzva/JtZPG9y
-         Ua+UkKcXqXO9apJjTGKDr6yOlum+GoGoW6ewBSp4vZl246MRbJwMKf2A0r+02B1J8113
-         YZNA==
-X-Gm-Message-State: AB4q+uHZUEnWPHNMVZUSoKBF/nmX5eHfLx9wJkSimbnzHPlCAHTTXOYq
-	33TLEInKQj2l1fn5ANJYSF/uwipRzjgLW6uCHOJZtDcmyM+zWqEH1jSvtcaml7C6
-X-Gm-Gg: AZFdTZeU5lxkypHcBRYT8eSxnhV+snV/XwHDhjlgFf82G487S+1pT3Yv2OhAb1FtnQX
-	m9PQN2MjuWr96mj96yc6874zI1FoNP6b8qbjeaf7GmODGtm2iVWZhJaLck/M1i3mv/qoXTi20/d
-	6lGVSMfBqOsf6rFWhPXY2tCooYpCxyVJtRcOeWtAMsAqdkxPRWX0qJQbi6/E3vFe8sQqmGVsXwy
-	+XxYVMhtsGV76qN+k8rDl79YtjHsK1+DYogPGvKaX5zcD4SAF17RL5jQzSgWZj/+8QYll6CAWGX
-	HY3BtUCUxERu75IkYiTcJ+O3BMhPpb5kZES444p1axBvLHvRNF4GWCKvyYjMbDGL8PgkzX+ow11
-	UB8jODOrDRk6+QK+5Rl7wrZqvAR2Mk/ociV4MOqFWhUM2tX0PkAG8EgfOOcLBaDU0tlI8E77Rv9
-	2btesVx7DVS9nkigYtu/efjuuAV4XohZ5yMLsG+yxtTgcDWy3A5z6A1w3ZBzMqsj5yNCIFFn2ET
-	j/tjr0yJVPBPQBukdTiijV8ULJhPDagG8LD7KubvGOgWVlAcPbp2UDrxI2TmgFxuYSAad4+8MB9
-	HqbVQIB26BBJM8qZ4FCx7dQPra6me3cqs4YUejO+igDukUcB/k+I9Mv1EWTJYuVmmKHgfQ==
-X-Received: by 2002:a05:6102:d91:b0:7cb:bc5e:7dad with SMTP id ada2fe7eead31-7daec766b1fmr6168603137.10.1796583738640;
-        Sun, 06 Dec 2026 11:02:18 -0800 (PST)
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com. [209.85.221.174])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae975e7d8sm4508210137.8.2026.12.06.11.02.18
+        bh=CPOzWIciHQJzRdN8DiXONE7lwXMJKF4CdGfS6GzEnU8=;
+        b=XbT+EJdj2aWoyUi+uBvy33Wzspmfd21Z3f4lsCq+5V3Zhvbiqii6cuubUwdBGrJT5E
+         KFak1RWZrz7ekHSwknJefFPc7Ox7fSjCQzgXOAxW+0YOJVkJ/WOWCZNRhEX41kDIktgl
+         8dglgliczO44RX8TuhjTHEp/EnpujtTWoBM9aVO7a82SPPzTGNVqe0/qRdllsUW5O2jz
+         uMgwrcXvaVUBFi/sT2UHu7VeuGIQ8KHAzW6H6GK0oCO2U09ixQhI0uEE1ur+n23yGRfe
+         1bxcLN5dZYddVBL569ighmqH1kueY9zeHOE4I6OHte4V5W7ddmXNRu8a9WuFCRB+/Akk
+         6lMw==
+X-Gm-Message-State: AB4q+uFxVca42GdbMvdd5Z5iudUK30c7j8bK3IE3RuXKFSmlCm06i4yx
+	nD9IQyxeidAzu7WHJO3q+IDDO1p6JjgqnNjg4DnOj7ErEXSHNSecicOlYvz44joK
+X-Gm-Gg: AZFdTZdavbi7YIASKKcYukxExm8knbgjKiUGQTMs6HoYtobmnA9fL4D8hfQS8+yPs+p
+	NktNngcE0jKAQlkWAyz7ooHI+WUGAaeYgrpRjEWyvqkPrL0+obRB+BaVx7ia4WKh3Wl1/5bUpfw
+	gYfG5vi7CcXtht/VCb7LnrKZhuiYpbdHZ5hswfLKeCfSa0cSD/SrOXWhIV0i5YoVo1FpmVrpzYk
+	fQeU3mw3uoQZIfkP2FziXzTOglhoSsq6MQdtMo+jEMVc41MTrDVXB4qCSgJXRGb4DaOwfDtVqQQ
+	Vwi+VhDAcPy9sqPLYSU3XMeCqcMw3+xe60gcQRvEr8D1HewtryhB00klu3+akXShC+dbegyKtiz
+	SYwQK011xfZIW3hOV+1jyc2uZryZ9wB8T80ptPEaG90snPoV8X+wTTo7OdwTFpiRPrIKDREAnZR
+	hvJannsL9k2Vt8fvvsETksM9J05FMnSJ3smBojfw1URt8BLHzYEml1ZGCgpqHW/lJPnGznXG/iO
+	dKjzoPID7qWBgJ92Nlbp3/3f0Z1PJITH/ATbpoCdPCUWbG+ERih/WcJJnuoUFUR33QO+R7OU4Ad
+	c7xMliai84AkxDpzTfFqP80aSYtbwgYqkxN+bmOE1HmCR0r0xeti+XDbd2E7kMxrBBNQLNBgB9T
+	8/zvhTFKo++k=
+X-Received: by 2002:a05:6102:148a:b0:7d2:7c63:5a08 with SMTP id ada2fe7eead31-7daec88c11amr7327994137.32.1796583938233;
+        Sun, 06 Dec 2026 11:05:38 -0800 (PST)
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com. [209.85.222.46])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae96e9d30sm4551193137.6.2026.12.06.11.05.38
         for <linux-m68k@lists.linux-m68k.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 11:02:18 -0800 (PST)
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f01d17b312so623494e0c.1
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:02:18 -0800 (PST)
-X-Received: by 2002:a05:6122:6b17:b0:5f0:3ce7:832d with SMTP id
- 71dfb90a1353d-5f03ce786d1mr172912e0c.22.1796583738072; Sun, 06 Dec 2026
- 11:02:18 -0800 (PST)
+        Sun, 06 Dec 2026 11:05:38 -0800 (PST)
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-992f6d8cb51so495509241.3
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:05:38 -0800 (PST)
+X-Received: by 2002:a05:6123:12b:b0:5ea:de2e:545f with SMTP id
+ 71dfb90a1353d-5f01cf9249emr7157502e0c.8.1796583937954; Sun, 06 Dec 2026
+ 11:05:37 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -77,20 +78,21 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261108134501.404852-3-blum@kernel.org>
-In-Reply-To: <20261108134501.404852-3-blum@kernel.org>
+References: <20261108134501.404852-3-blum@kernel.org> <20261108134501.404852-4-blum@kernel.org>
+In-Reply-To: <20261108134501.404852-4-blum@kernel.org>
 From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 20:02:07 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdWpyaOxdqSQuRUb64uKCdMLUyzaY2q02r7Vupic7zOi7A@mail.gmail.com>
-X-Gm-Features: Aa3M54prFA0rRAaJvrMU45NBWSl05pNdZO84v_Eet8fHGI7ZabHkhJ2bzj0UDcc
-Message-ID: <CAMuHMdWpyaOxdqSQuRUb64uKCdMLUyzaY2q02r7Vupic7zOi7A@mail.gmail.com>
-Subject: Re: [PATCH 1/2] m68k: amiga: Mark sine_data as __initconst
+Date: Sun, 6 Dec 2026 20:05:25 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdX80EeSXW+SzYs=VcRK=Kk1+4UpLCC+j9Z53K_tKawnHw@mail.gmail.com>
+X-Gm-Features: Aa3M54o01DPtmmYNLjdCbT4MJJ-a0e3oMy1NN89kT-T8flES76VXQuVrgFivM50
+Message-ID: <CAMuHMdX80EeSXW+SzYs=VcRK=Kk1+4UpLCC+j9Z53K_tKawnHw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] m68k: amiga: Use clamp() in amiga_mksound()
 To: Thorsten Blum <blum@kernel.org>
 Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 On Sun, 8 Nov 2026 at 14:46, Thorsten Blum <blum@kernel.org> wrote:
-> sine_data is only read by the __init function amiga_init_sound().
+> Replace the open-coded period bounds checks with clamp() and remove the
+> redundant comment.
 >
 > Signed-off-by: Thorsten Blum <blum@kernel.org>
 
