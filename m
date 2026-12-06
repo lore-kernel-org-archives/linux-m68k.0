@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582597;
-	b=27cwme1gCvDx6G1lN134cY27p1QZd+bglcXpFb+rwkwodftzG8R8xIjRGUS56cexFB6E
-	 3pzyjTS1UKZjVFFxTkHDEoFxKxF7IFUSPA7+zdqOkD3D2iZNQbbPXcUK2q7xyIg08mGWU
-	 FoA3Tvp8Abqec+cqQFsDvlyizarKIRzGenibX3YEeBEctkw0plyaChtWbIYMSVaggEI8V
-	 WJn48MwI12X2fZPeBJh0x9MJxYH2IK8JGDcYaW9g5hmTm3k4CYi8y+irHV9AHxoKtyjTB
-	 x1hVbobYpPtukBxt1PzJR6hD5fnadgDWW96MjabwI0Pv+72X6YDC7GsWlOFv3rkkoGw==
+	t=1796582709;
+	b=lOkJsF2JowWBVMjL9gwAIN14iNI1QG467ufd+XNfk2QZHqQn1qtwJ6h/kQu8db5204vp
+	 w9PBqBCLD1aWF8BkD/WE92ej3F+fcM3hisyuyYlbh918XiME0iqLgmiIzkgz06M1wxxg3
+	 puW3hyaw2Lv1842nXoC0KaHiskz+WbgIDgvfFWpaE314AQiMIymc7tm//s+Sh4cv+/iS3
+	 y5SMSPjcRC4u4eMyR1c+gp9tC9TWwb6DKXnbHIoxOs8CFwenH64Ms5hViG+l5WiaCDRiO
+	 DPJoedwYZmIoA9pQTsZg9Rk8emrNYCGfI1jNo0fTfqvwcxIqlGGZ+Jy3CAy9o/qWZbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582597;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=SarUQKYdiAptZreLSab2/l/5gmpEC3sBuP1bqmrHsIU=;
-	b=3rXSrRWu+U6uL9YXa2DX3uBs6eAT3SkDVjeFfY12g/Kwu6PdKYqM7poFyXH+kj6gP/Ny
-	 4iRhWkg0u1dMKUZFPoRP0DEYDy2UNjcnEbWg8KDfYvc+Uc9l6cw6mc3STAZrajcgKmh1z
-	 wYtV8umYxYsJREHPi0ZAud3FU6W3e2jx73usPb/KFo8fbtI+p1+BaPXroQtl1MGpy7Hzd
-	 S2ybVNwxJL2JYPXmL2FR0Z8nPObV2YICUP3uU5qLE2zy9nYUjvWhU/XzveccibdPEPIX4
-	 QIo2oecVNuJmLhhFQyrEx0h2tL4epvAOsDU7Szeu2LlAm/IdUoS2c1iyOk6aGSssS9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582709;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=YbOHwkHxfJ3bTM/CfB2rjrAf2WFQAP5itGxA9F9YLEo=;
+	b=x02V2XhaRaaAyFX+wpJ3KxqBKiPkUY9DGF+K4X3nr91GWBfsX1GdiSqI9IHtSsY+JSTL
+	 GFFXwWWolUEybSdG9bNeaok9dr9uJ+8z2Pn2OKMsuzbSwXkc2E8ECSn8Cfm3CGg4dxntK
+	 aiPPiWrxKOCO3wWI1iIS1aFManasnAz4QZWUAKPmTPlUA4yQbLdBHSXAkyRiPqHmyPksj
+	 nqb4+b8LG0oEWhMdcY8fz6w0FNw+n/29fTwQEWRjWnsCvlai/G12QK0fTgZtKLUxqYVBE
+	 Sb3CNzdSf5dizwVVdVZsW7d2Qxzx6iMXhKfhgW2cfL9VmDLg7vzjRMNsXh/qEAKnXHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBOv6TYh;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FFB606A322
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 18:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FFB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F76606A322
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 18:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F76606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f0207f83a3so1321467e0c.0
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 10:43:17 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796582596; x=1797187396;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SarUQKYdiAptZreLSab2/l/5gmpEC3sBuP1bqmrHsIU=;
-        b=Ij97VO5WPD+V1t8j6tbzQisuivxPeEg2au2VKiwhwvNwaGzzxylfEoRw84p2YeKQQ+
-         e/uI26NwyKSnntKGpCJcHatpG/V6smRa7IK8h2uyK8NOhe0nPC8UBuUKi0yINWqaZm0m
-         H/bAubHKEpaETgXIgWf1x15W9snvTopdLph6MDbKbstqRsK7C8RY5jAMK1sES1SNUPJN
-         6X5T8GcdkFlmxTByWoBZ1aFotoMhYYCfj9+O+KYJVP/0KT1ShU0tYL0YZpuVMadJyRhX
-         9AfbvL5sPyhBOPu1zZd0YpZaekxOpAzyNHJJw7i5/U9j5DxGo1qNFsCpdMDPKPKKo4B1
-         9HgQ==
-X-Forwarded-Encrypted: i=1; AL+hErFygnx21LVeCKww9x0Bqu2FWZ8WNqp6qY8mhB7Cp4Jhlh01lM2ToCyVJSb0Dub3el1R/FDgFGgChNle@lists.linux-m68k.org
-X-Gm-Message-State: APuU4Z8IR4G++0wK1p9IEjVReOBUyZ4mkX28dVLhvHKnqac/Mlp3hZ7z
-	KJz9mohzrb0++fdB4refUXRfD3Vh1wPn3cNzTf6mpfllT5v2216CdngiEmfI7dE3
-X-Gm-Gg: AZFdTZefjfjMjdmOqyrdzDlsq7ME3SST76D04S7wRMEH5wgnT6Nfruvl4K/a9g8U7YJ
-	+fDPsM33D0geNm744oRMyB/Gvf+35b59TAYTTVe9lXx5u6z6yiIIMsztXH2Qu8gYmy/4lKE6jBQ
-	3TQ4foPz5MOwPaVc6/NWoaKbdUpmmoyOwNuOviYJ9EJhGElj0CsnGit1apjYJqUEpPt/YZiPssH
-	Gwbn/NvdvUXHF+8ZMa5TLkPjMI0/VPpA9Aw4W4ssXDW/fmjNxUV3JkIBJRYewznPLYkVO4aYPRd
-	qGwvVTKWyGp3A6tmcsPoHbJOTo1aMfnzwGb/cHDybnjoy94OF8PWR91VoKtGFSh9+4TCVIbHmP5
-	jrq2lga1t1Nq16NrUEhhB521MOsi/tHpoukkcB5Beor6qzPxRxw9lnsAclY6vovMzwt+0h/9Ebv
-	LQbp8P+LVuCm7AqDzASGltnjdLbRHROOOXQKf8jklxdcU/IqmMtEu2AaY/kqkW9B9Hs6X6/Msk7
-	7q+EjaZuoYsXqOEePEaE0djaXRPWsi5b2UwQzcI9ReJp6DRjtdo0CF+91DNMJYtaUcj5tFD5PIv
-	I8+1Te4OleV61JOuv/wSA4/fmeTIE8L0rEWS7OG1IXtnS6MV8+uN70OgocfEcSB8H/jVDdNDXFT
-	a0gmXW9pKRK4=
-X-Received: by 2002:a05:6122:468f:b0:5ee:5a50:be0d with SMTP id 71dfb90a1353d-5f01cdfe33emr5769595e0c.1.1796582596372;
-        Sun, 06 Dec 2026 10:43:16 -0800 (PST)
-Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com. [209.85.217.46])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d50a31csm4799445e0c.17.2026.12.06.10.43.15
-        for <linux-m68k@lists.linux-m68k.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 10:43:15 -0800 (PST)
-Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7d2d95c5d81so2035483137.0
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 10:43:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFzNo1+ye7XIYI+0rXHbDiSQ3/6NuGz3HW6DH/m8DsJ6S8y5cHRvwn1GUBiA4oKuuM+4HvVZXADFSZN@lists.linux-m68k.org
-X-Received: by 2002:a05:6102:a53:b0:7db:1b97:9798 with SMTP id
- ada2fe7eead31-7db1b97a77dmr567029137.16.1796582595429; Sun, 06 Dec 2026
- 10:43:15 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBOv6TYh
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 54E9913801EE;
+	Sun,  6 Dec 2026 13:45:07 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:45:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582706; x=
+	1796586306; bh=YbOHwkHxfJ3bTM/CfB2rjrAf2WFQAP5itGxA9F9YLEo=; b=O
+	BOv6TYhp3JdKImzY48CcF4RyjsFuGQm6QItOXHevJuQVsL0CwXhIdhb7o/Ibw9Ez
+	UwaEmTcRukzHLhfI1zT4QJBTls9X5IvXz9e+87SvxplR7JPWGVdBSe6Yd+BTIoCe
+	v17ZmM04UjSNWt+lQwWXqCXxMeKsd1M4Lt1eOgQ02EVSEvvrapNHXTx69crBJHGD
+	LL8DViqyz9bIDNFpRPrv0f8slHMGWgg9POw7w/J1XrKLQqzsr3iikz2xQ4u3zX2T
+	0KKJIiN0Xbb/r0lrSLUqYnOJ9ATCPbSaJuu5OreMKZCn1vGo9JlR/tJZ+FQb21uz
+	ZM06l/wQs4X8Oqx5qVf9w==
+X-ME-Sender: <xms:MK0Vaz22oup_HvKVsXx5CpDt3srLxcZZZ_L2qW8loJBCyT7yOJiOMA>
+    <xme:MK0Va845zdhMCG7dM7MID-ueEUj-g8bcQB9pRbf29FDI_VxY-zrKtYnCRQowHPdBJ
+    VX4QKbBh5Ef19JUEpEDCTIUu9u9Rrs3ffG8GX75UDVLQpW6YX6RHQ>
+X-ME-Proxy-Cause: dmFkZTFai+oLuMtpbj35V3Ki30NQtrOSpuhAG8yDJ99b3Zp8Rpl6JYuiZrAXOMvpPtO/cO
+    OWiRFvXYsl7HWewQ4xaLRQxssYel5bEIlXvvzjxZcRLtp0jRB+9qVc0B3PeB+Pma4Acc3R
+    IY80xurG4ISAy6rT5kRtLg1v99zVmpt1ASFiyki4rM5P2gADwQutfrPqiFPFmUfV1nWFJ4
+    5QUGpl/w2W+N92h3R1UCxxMPws2phFWzRuNc8pxpCmrFrL/HpG2YO4MPPvan0x9Jpm1H8Y
+    SITpW8Pl7ybWmMSY6xJX8EMysWZLyV/ChlpMZLOAoyuj6EeivVhnuU+MprEQkEEJo+Xsau
+    rbOIo80QHBEMdoYUWs/9z8cjh8qo9/TJTF7bXt1XqN6Ob5oJ+/tOfjko2PK5uaK0rHY7h7
+    24w+mbtqjyFCcyE13BuQAWtT3WrvipFFWyATHaDMUlfd9oxMQQ0J6z0gIoArpBnxR0DQAJ
+    TfpbBanNdAqaZ4pEXxEcKz5ocmYc2Mkck7z3k0UzqM3l2BB+f2m1ZlrwFtWHe/dFdDTP6D
+    bb7I1bUzXBiGbRf/NGPU+YmkUB0yVl6/xVxvLS37TyLLjk+aD+nJqk26LJ0yX+fuckJWTa
+    IvFFNh+Mi8I8O3GMnYlONQW157B1F7Bfj0+F74nVnRM+Yy/B/FZGwuoRZeGw
+X-ME-Proxy: <xmx:Ma0Va8-7pFqIqPEUrfsYhlB0Hde1jmlvQqUg_uawgVtm4Gov8-wMOA>
+    <xmx:Ma0VawI_Sox2wIljOx01tx8rOOl_7S13x2iu3BaFUeEp8nQxDPWFcA>
+    <xmx:Ma0Va1iz-8k0GqQSbpXJPgs8yUUgLNkWQial-3uRqEI9vIgOinptdQ>
+    <xmx:Ma0Vaw5TmeONdn1zGIiFg_ClxhJ1arm_9Wmg3dF3qeP3H1D8MO4Qyg>
+    <xmx:Mq0Vaxm6CdOOD9ftguKkD330yfIfcYWXVy2JKuhAtfhL0MgKzaVaZ2Zz>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 586AEF8009C; Sun,  6 Dec 2026 13:45:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -81,49 +83,41 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126170538.3471057-1-visitorckw@gmail.com>
- <0eb06d3a00f2e4d56c2f25db16eb8b02160387281fe455b0e0e5d7466492657e@mail.kernel.org>
- <awiK1SMNCNxNipjQ@google.com>
-In-Reply-To: <awiK1SMNCNxNipjQ@google.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 19:43:04 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdWH6W3czaAkrfrQ-3A3bYB3u2V-JNZj80+jd0CEVvD3DA@mail.gmail.com>
-X-Gm-Features: Aa3M54p6MFU_fbn5bOnMqFEnKqVIMZcfoK_OXhhOrL-7YHLKS_r_OdKwk9TGTOU
-Message-ID: <CAMuHMdWH6W3czaAkrfrQ-3A3bYB3u2V-JNZj80+jd0CEVvD3DA@mail.gmail.com>
-Subject: Re: [PATCH v12] m68k, bpf: Add initial BPF JIT compiler support
-To: Kuan-Wei Chiu <visitorckw@gmail.com>
-Cc: bot+bpf-ci@kernel.org, corbet@lwn.net, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	gerg@linux-m68k.org, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
-	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
-	marscheng@google.com, eleanor15x@gmail.com, jserv@ccns.ncku.edu.tw, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-m68k@lists.linux-m68k.org, bpf@vger.kernel.org, daniel@thingy.jp, 
-	martin.lau@kernel.org, mason@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AY3ysDcD1Jh7
+Date: Sun, 06 Dec 2026 19:44:44 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Daniel Palmer" <daniel@0x0f.com>, "Finn Thain" <fthain@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+Message-Id: <9b4ecda5-971e-4e9a-b4e8-1f22c83346c2@app.fastmail.com>
+In-Reply-To: 
+ <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
+References: 
+ <88e752e0bca92c7b65533cc1b334052dd272f8ef.1790842086.git.fthain@linux-m68k.org>
+ <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
+Subject: Re: [PATCH RESEND] m68k: Handle put_user faults more carefully
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, 26 Nov 2026 at 20:39, Kuan-Wei Chiu <visitorckw@gmail.com> wrote:
-> On Thu, Nov 26, 2026 at 05:45:05PM +0000, bot+bpf-ci@kernel.org wrote:
-> > > m68k, bpf: Add initial BPF JIT compiler support
-> >
-> > TL;DR: Nits only, no bug found: the m68k JIT hardcodes the tail-call limit
-> > (0x7021) and the 44/48-byte prologue jump offset; suggests named constants and
-> > a check so later edits don't quietly break tail calls.
+On Sun, Dec 6, 2026, at 02:46, Daniel Palmer wrote:
+> On Thu, 1 Oct 2026 at 18:10, Finn Thain <fthain@linux-m68k.org> wrote:
+>> Running 'stress-ng --sysbadaddr -1' on my MC68040 system immediately
+>> produces an oops:
 >
-> I'll hold off on respinning just for these nits and fold them in if a
-> v13 is needed.
+> Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
+> (040), Eltec E17 (2 x 040), Amiga 4000 (060)
 
-Thanks, will queue in the m68k tree for v7.5, with the hardcoded
-0x21/33 replaced by MAX_TAIL_CALL_CNT.
+Thanks!
+
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will queue in the m68k tree for v7.5.
 
 Gr{oetje,eeting}s,
 
-                        Geert
+                                                Geert
 
--- 
+--
 Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
 In personal conversations with technical people, I call myself a hacker. But
 when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+                                                            -- Linus Torvalds
