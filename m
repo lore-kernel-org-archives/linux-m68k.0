@@ -1,76 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588695;
-	b=l5WGBGa3XKOZjG/NWjMezinFBLzW0o/8WJj3FGqAMv0YGQfglwH3U8ri7DLi6GdHvwuv
-	 8iNdu9IzDh0DblRheYOqxJHxJt/inQDZKv00vj6y+/3Op4iThigSL93YKtnuHlV11PSXB
-	 /HUJh++sE2GRtUbA+Ew24WO9kqRduhPjVNF2+WFTkaPx4TatQbi7UdZd5ce9XJVxnrZEK
-	 eXJv5X7q6yjNrU/LZj+qS8ZcZwvRjBOzrzhLW8NwuNXwa5ofloxfcPJ7f0099ZDATmV32
-	 CAubemHmDvyef89rNkMYDqa+hpr0cJR90BqOj1YVI2CDmrT6p34VF8bj5C82jSBAZJg==
+	t=1796592079;
+	b=RtBt0go51eHGc8zXqpsMQ8oyBcwMpMd8EO1MB2l5XDUoikykeeXDZ5wycc20DwTsBtVv
+	 VL6T9MgjgYrejggUSpktRB+rC/SPdD0XBqSTUiwEAZX4bbmFqez58SrZgo/GGlhFMi/ES
+	 6oV+I1YKE+0S2znZBPRyxXIeoDhPhn7hOhdpbpG8lQ/AsoMYKuL0xo1UTY5jlkcvq7lzQ
+	 7Ku1zZggQY2QL7jXpk6pjhHJLhOSEjdYQ3mLGslLWjz9u2jTr99Uv4gBRspgFKCTevRxV
+	 /jHctjSllpVi9tLKLszuH/I5jju/Phm8ptm+FqDcw5PWwooi8dGrpudUZsqoCHI+opg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588695;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=t/XtdlvN7Wa7mqy7M+UlrfGsH63zqeG7+7eIUq9g/vE=;
-	b=Jk2zReqV5Nuw2+3KqE1QtBkThp2gswweiwYs2nlDxsmxwAOK9jXrWmvq4G59i0oBn8Ex
-	 51QT5fdRmh70Qvf2Xyr44fKhE3S0WdCNSI9/NYsjQV7vhw4ex1JYjNk7ZCfRgEGUJWpS4
-	 S1BgagonSApBUItZNOhE57xYGjID7Auavjzw778W7RRpr9mJopzTmY0nHMy9Re0hQUK3V
-	 dwDIO8HEYObA9f4mBY8dHyzQ948ES2kVbSzTUWb1jM4fy4twJFBINk47n7PSl2FvCD3XO
-	 6NHXD6yUX20+B3wnEGxHqPfvzGYVgF1SdU1UyzhhKN/PNKqDwsZIyrcI/Za33cOCc5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592079;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=21sDEcLJ0qHIafWgV3c816f0ZZ+qX0KxW26EwKfGWmI=;
+	b=GmkwXgwd7mwyaKTMSdgw8CBh/7W8MxrRVARWFAqp4C3hUo8BOQBLOeSKqQLbcAqR63+r
+	 OOhKkg7hmDjTCiKaFtWL8XOLBpStLGd9EeDAxiMPOWCKhU8/k7YV6t66u/Hct+Wn/mDZa
+	 EjD3YAV8pL9a5KjuI0mbKG7iCdcWU8MczwGdpHVyUKcgLSvU7SzMbfz2MuvCGpADhmxew
+	 F4hMi4P55LJmaq5VHDduIZYa4H/yycIGt2Meau72K4feSJNde7HYImmYDdfNG+zHAiWVP
+	 J6RhmN9o98DkKpqP6NPmW3ojTx0na7lizsFkbHS2xuG6H3yjBRyqRlhT9kL1/EVbIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.43
-Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=M6rChbiD;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JQOmFuT4;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C802606A33B
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 20:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C802606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so1584957241.3
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 12:24:55 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796588694; x=1797193494;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=t/XtdlvN7Wa7mqy7M+UlrfGsH63zqeG7+7eIUq9g/vE=;
-        b=LuI3Riid7vlD7RE6Wia9P0bG6EAe7BwFREWgJyMRsb5BiH84B9/ZuJXc+FVEncmKmk
-         GH6iU5gw1iNH3g/QsU/MnXFzxLWYLg9/FWpaNRzcYpYJBIS9xEMH0xv7SLvCibcCz1kq
-         FgFcl/rLlmbn3KZnRVIUnf6zSOkGvfTxZDZaZfVz2CXA+QP8rQEuunkUCgWG83A/zu2y
-         /me/+QLAQoTfv5scCRv+dArqgYGbJYnM66GTHmuGiOLUV45oW+lQGurIZG68thRnxaTd
-         CXL0K4YzLA+Fdl+/mN6mEh/QXMyKePqVewHRtJgcys4F2gkdlA4TC1MRi62a+/micNsF
-         B3UQ==
-X-Forwarded-Encrypted: i=1; AL+hErGK+voT1bsdB3dDLrxGSMaKJ1qFPX69kZ6AeBHnVx/XPf3gNJMHGcOfbK5rFXRXVGTt970ugh4qN1BT@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uEFDu0lksU0aedUR57FF5BfddKDnRlAEg4BQRCwJMkdvLpa0NzB
-	aQ35TPLnjSUvJpljcBS8BU8TzIsUBX6b0I44ieGGpA7zK7Di+mTrNwBZwToRAqa4
-X-Gm-Gg: AZFdTZeyiCiV9I7ZIHpZUMXtOKeN5MShV1uHO0EObLxBNvpX6IO3erSe1qLulxTrYdg
-	wLdOfATRVDztt7HJZ00ohwfy9DB5P9WFP9PnLyRTj5DVIbyB8hJ1O0Z8VxEUEE1qp7lkjmXhZ2E
-	k9G2jF1PXwKb7jquR49IuIDkH7h7O41W0ycMYYKsQ8cUrfV0AnZy5eyItctZUoU7j1JchWNsF+I
-	QTm6vVyXl6x6eeSnAesNXvXnSOwQGz+dK1Kf1XVsBv1TukeUDNo8Y11hnQseihXswAp7etBm8/1
-	THf1Kvp4FoMhd8dKL2KQU/AhZxV7D1pB7OcKoWRtvVRTpSdGvJwuTWMg31pIsQqebD4wdJvWPaL
-	NlGjFAEPlOVXr2fV73kvZNbDVSBui8rAud/AQ2rHwUr/VdApgf6KmpFKtSl+dtF5sScjGZ0q9Gr
-	vw263JGJnjWEDdtE+/S3TKUlbBjUUw+uZyyEG7MVTlWBaiX3ZfOy/HHtaB1Uecd3JLwJkEItUii
-	gUhy/lyX/Xo6rvB3CE9xv53E2r/b9xUphAKxdL6bVA8/CYneaJ01Xzr6j3Y7D7xHjDVv+CBQahK
-	aztrX/K3KQHqY/3gg08xvZVt471xIAC68tDcjdN4yY18+NOAN2h89PA62wPpxxOHe6jc1Q==
-X-Received: by 2002:a05:6102:2c01:b0:7a1:f7d2:e82a with SMTP id ada2fe7eead31-7daec89620fmr7502987137.35.1796588694483;
-        Sun, 06 Dec 2026 12:24:54 -0800 (PST)
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com. [209.85.221.170])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae97498c9sm4616272137.7.2026.12.06.12.24.54
-        for <linux-m68k@lists.linux-m68k.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 12:24:54 -0800 (PST)
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f031bfe1c6so490944e0c.1
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 12:24:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGwu708HxEmBE8M7c6EuXQeqti05iJdnGthZtnxNDf8CZNkMmsDqwx8+TEg3JkQZOGTOeDAhRZMI6gw@lists.linux-m68k.org
-X-Received: by 2002:a05:6122:431a:b0:5ea:9ec6:72b1 with SMTP id
- 71dfb90a1353d-5f01d1756femr8243891e0c.23.1796588693875; Sun, 06 Dec 2026
- 12:24:53 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A532606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 21:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A532606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=M6rChbiD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JQOmFuT4
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 32C831D00154
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 16:21:17 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 16:21:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796592073;
+	 x=1796678473; bh=21sDEcLJ0qHIafWgV3c816f0ZZ+qX0KxW26EwKfGWmI=; b=
+	M6rChbiDzkOgD4YLwwZLbVkHU73EblMwGcWbm/Zs0fifRM13hNGXTdr5pYNjHLgD
+	esCavje6B093rrZB1z39BWQfu+g28/KgXiYbxm2PAVCCHzkOWGm8peDDKKO14qhY
+	fF7nG839RTFg6+mMum4extyu9BByw/0GeKp/tsEM4c6Zc10K9TKzBVj93lWequ0v
+	IQgfcehPgkFb4Fos5/I4exhWrZk9kfD1kwts9ExRVYspwwwy1rf38C04q/qqpi66
+	dMKbszbJZOOlicw2IDzmAuCM8bJ06tZtoaLWSgzcwBpPcl/KfJ2s+ziiOxs+93Rx
+	iRPKyG9cVyZ6YJfkQdZnTg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796592073; x=
+	1796678473; bh=21sDEcLJ0qHIafWgV3c816f0ZZ+qX0KxW26EwKfGWmI=; b=J
+	QOmFuT47V+cjxAmZVKacUBtau3PV2m7sufgwm9o2Q4lEh3t+GhxcCBiHpj4ytXPX
+	SiUYiG9tSmUKG2HbiajyUiMCMlK7n8bGq0kVXSWSJo9HYCpmHHZfkxnIuXUSXRdg
+	cxnFhXZoOyTyK9X/MSLWIVJJ2XvHyOc1ettunq1liLIrAgoiZ7mzshDVv7akITNZ
+	yDWU/8U+lYT5kpwp5jLxpqbjLxJJwUq+W2RUgx5307qoVtDPrUXi3Nq3oRq5QDTL
+	Fa8L8bhRSWohjq+7ozYGnR6B3ObVKzjibwhygOAGtmJ68u0S9V4EUUJB7zy+jWjm
+	t+YTgZyIhqm+oCdt6OR8A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796592073; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LW02OGtAbGlzdHMubGludXgtbTY4ay5vcmc+;
+	s=fm3:rsa-sha256:WsaXzI9BnjdsoO+zgE4K7+uOCbbOd7V9QIuQBRAcbld+nGi
+	WRrGZs/jSnPq1hqLrk9xdA7cVWHDpnkcG7YSBoRE+dwKK3sxbmbJSPPzCRrfKJ+d
+	civtwkGwTFAjNPt7iarX2V8chcX90SoqXt/3hgb6zkky2HA6IvfC0jYYr98oWdwn
+	eT6AwEBNfxEpZzSDjo0fh/NnYCRyf7Dn4nKpTYSNeAmxVGQtZjHWKnIDu5zcGI+1
+	8v5nsqVtjch74ovgk2tjdjx5h1/Z/g+B5ELqGSOrgGiLCcjHa1RHfWHGRFXpza55
+	KruPguUsjq4aBHUvYmwb/YrYPh4wXPfRxh2STmg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:OUDpzZjkUKlprTHqN35HJWdDqV6YQl92hz+F7mHvDqM=:Kvy6DpLbiqCVCvicTXHLr0J7MRI62mUUoYQXIP22SZ0=;
+X-ME-Sender: <xms:xtEVayGkGIrm4SS7JKat28vsz6RQN9-Wtwjy9n1D1CYNre7HNaswTw>
+    <xme:xtEVa-Jb7rcrn_kFDrhIs8RBdZEvEDaagNCqIguShuYc6Qn-4po0E0bUIijH5GcWP
+    UBdt9S3jUIx8TAwRn5h95msoXd0KULFhzkkwmLBXKhBBLkA7LJe0Bg>
+X-ME-Proxy-Cause: dmFkZTE7o5KR7VqpBGhVSNt/m/rYKuTCEfnCD/oQcolZzPj+35NTAlKAU/JP4INx490ELb
+    ZwBRP6HNGJhRZq2m4qRf6yycUeJpJ3mPpumIFgyXScDW/f9fTPmUhIIB/1NGA0u33E/Vm4
+    HtEqa76hUsfjLR1BQd6QFgeorw6uPsliUX/x6AeYiAwtf/Y9GVxS7dW2g+HQuscr3ZWCoG
+    bIG+ef3wG7xGqT5DeW5ZzSpOrZNjrivH4vEVAC19Jps3snJFBb71dChtJSFG0kLFTsA10r
+    dPQKDuqQ579ZokBDtjcY8NJg7cb4w2ZbBdpgBPxfo1/XSFzSx8ECV4h+m+fui8+0Bkyqrd
+    hELk3hXthQFJraSwf6Gmb+Hnv+uASx3s1Xqa093vCg72gmoaTzTacICZJTph6GkCugFF6B
+    8K9vIaqO7tmFPNq/FmCQEBYuRpmE6MkdcAM0RGAIA6GmwW/PRiohBxUxLS2K3Qf5A33sUR
+    5iS9kn3A3TBmQnZRoZ+Jo1JKw1DS9mIyDreChsStCrTM+JBsyDvpfT/BLYMuhAWpCUWzPy
+    TkSgWCwQDUB9UIJWXVF8WeoV0yHhsYSVFFBanXZD7Rugt+y4eRY4AhO4hDaIZLHZzDymI5
+    jFdla0GFCaM8umh5z1+wsvTqsIgIH7mUjAqOxJqxxbvfnafALRYQ+LpntLOA
+X-ME-Proxy: <xmx:x9EVa9lQDp-PZi_Ol7M0bNwm-Znrzqglxd3RRld-mSNnXu5auD1UMg>
+    <xmx:x9EVa75jPHz_bloq1er-5fF_s_m_N9BFdUrWjeYhvo7DABY0-zAIHA>
+    <xmx:x9EVa-QDmTr6Mcsb8ZXDm4yjVeju3r_3DMqDfkDlQeU_nsfHwbULpg>
+    <xmx:x9EVa5z315O2sVb_9bvCdsrhy236ugnt9wYWh6VtNs6scHQ0bSK-Wg>
+    <xmx:ydEVa9o1fqJpwqoEFX8YSzE7PJdDB0k7r-Dmt9DnvTZBOJRKexeQdi9Q>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id F0F5132A0099; Sun,  6 Dec 2026 16:21:09 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -80,82 +115,257 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111163735.227286-1-p.pisati@gmail.com>
-In-Reply-To: <20261111163735.227286-1-p.pisati@gmail.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 21:24:42 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdU8FDeKGPXT6npYPpZCMa+fwqVzE32TMYVjpuJFRTn_tA@mail.gmail.com>
-X-Gm-Features: Aa3M54rK0EYgwdx2KmoQ4FAVKdyBdtDcGAzFLAurAdwFVOlFQPJeD33dgWAqjJ4
-Message-ID: <CAMuHMdU8FDeKGPXT6npYPpZCMa+fwqVzE32TMYVjpuJFRTn_tA@mail.gmail.com>
-Subject: Re: [PATCH v1 0/7] zorro: add a CS-Lab Warp 1260 MFD
-To: Paolo Pisati <p.pisati@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
-	linux-m68k@lists.linux-m68k.org, linux-ide@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AaQ6nIyYvnaw
+Date: Sun, 06 Dec 2026 22:19:52 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Thorsten Blum" <blum@kernel.org>,
+ "Richard Henderson" <richard.henderson@linaro.org>,
+ "Matt Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>
+Cc: linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-serial@vger.kernel.org
+Message-Id: <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
+In-Reply-To: <20261205122309.104396-7-blum@kernel.org>
+References: <20261205122309.104396-7-blum@kernel.org>
+Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Paolo,
-
-On Wed, 11 Nov 2026 at 17:37, Paolo Pisati <p.pisati@gmail.com> wrote:
-> The CS-Lab Warp 1260 is an A1200 trapdoor multifunction accelerator: it
-> contains a 68060, an FPGA, an ARM co-processor and several sub-devices
-> hanging off them. The 68k drives the IDE interface and the RTG display
-> controller directly, through the FPGA; the ARM owns most of the rest -
-> USB, SD card, WiFi, audio, the Kickstart slots, the CPU clock, fan
-> control and the board telemetry - and the 68k reaches it through a
-> dual-port RAM mailbox.
+On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
+> The legacy UART I/O port addresses are hard-coded in many places,
+> including architecture code and serial drivers.
 >
-> pata_cswarp, merged in 7.4-rc1, binds the board's Zorro device for the
-> IDE window alone. This series puts an mfd parent on the device
-> instead, hands the IDE window to pata_cswarp as a cell, and uses the
-> mailbox for a first set of board functions, exposed as sysfs
-> attributes on the Zorro device:
+> Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and start
+> by using them in Alpha and m68k code.
 >
->   1-3  the mfd parent, pata_cswarp as its first cell, defconfig
->   4    the dual-port RAM command channel and the board identity
->   5-7  voltages and temperatures, fan duty cycle, Kickstart slot
->        selection
+> No functional change.
 >
-> The layout - an mfd parent in drivers/zorro/ handing cells to the
-> function drivers - is modelled on Geert's Zorro MFD experiments [1],
-> which were the inspiration for this series.
+> Thorsten Blum (5):
+>   asm-generic: serial: Define legacy UART I/O port addresses
+>   alpha/serial: Use shared legacy UART I/O port constants
+>   alpha: Use shared legacy UART I/O port constants
+>   m68k/serial: Use shared legacy UART I/O port constants
+>   m68k: q40: Use shared legacy UART I/O port constants
 
-Thanks for your series!
+I have looked at this a while ago and I think we should remove the
+macro entirely. Here is my old patch, please have a look to see
+if this one makes sense to you. This may need to be refreshed
+to account for other changes in the 8250 driver.
 
-> The RFC [2] got no replies, so its questions still stand:
->
-> - Geert, does this fit where you wanted to take the Zorro MFD work?
+    Arnd
 
-Yes, looks nice.
+From 41e8b4759a2c5dc47eb241532d97d67c713eb165 Mon Sep 17 00:00:00 2001
+From: Arnd Bergmann <arnd@arndb.de>
+Date: Tue, 26 Nov 2024 16:48:58 +0100
+Subject: [PATCH] 8250: move SERIAL_PORT_DFNS into 8250_platform.c
 
->   Should the parent stay in drivers/zorro/, as in your experiments,
->   or move to drivers/mfd/? Lee, I have Cc'd you for this one.
+There are currently three definitions of SERIAL_PORT_DFNS, and they
+are all identical, aside from whitespace changes. The only user is
+in drivers/tty/serial/8250/8250_platform.c.
 
-I had expected drivers/mfd/, but apparently there are already lots
-of "select MFD_CORE" outside that directory.
+Simplify this a little by moving the definitions into the place
+where they are used, and use a Kconfig dependency to enable that
+in place of the complex macros.
 
-Lee?
+As Maciej Rozycki points out, the same code would be useful on any
+ISA based machine, so instead of enabling this for 'M68K && ISA',
+using all ISA machines is more complete, as this also includes
+EISA based parisc and mips machines.
 
-> - Would you rather see the voltages, temperatures and fan in hwmon
->   than as plain sysfs attributes?
+CONFIG_SERIAL_8250_DETECT_IRQ has no effect with that option and
+can be hidden from users when SERIAL_8250_LEGACY is disabled or
+unavailable.
 
-Yes please: sysfs is only a last resort. So please use hwmon or IIO.
+Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 
-> - Writing kickslot makes the ARM reset the machine on the spot. Is a
->   sysfs attribute acceptable for that?
-
-Not really.
-
-I haven't looked into the full details of the code yet, but perhaps
-the mbox and remoteproc subsystems might be helpful?
-
-Gr{oetje,eeting}s,
-
-                        Geert
-
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+diff --git a/arch/alpha/include/asm/serial.h b/arch/alpha/include/asm/serial.h
+deleted file mode 100644
+index 7fa754cab5df..000000000000
+--- a/arch/alpha/include/asm/serial.h
++++ /dev/null
+@@ -1,23 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _ASM_ALPHA_SERIAL_H
+-#define _ASM_ALPHA_SERIAL_H
+-
+-#include <asm-generic/serial.h>
+-
+-/* Standard COM flags (except for COM4, because of the 8514 problem) */
+-#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
+-#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST | UPF_AUTO_IRQ)
+-#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF | UPF_AUTO_IRQ)
+-#else
+-#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST)
+-#define STD_COM4_FLAGS UPF_BOOT_AUTOCONF
+-#endif
+-
+-#define SERIAL_PORT_DFNS			\
+-	/* UART CLK   PORT IRQ     FLAGS        */			\
+-	{ 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },	/* ttyS0 */	\
+-	{ 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },	/* ttyS1 */	\
+-	{ 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },	/* ttyS2 */	\
+-	{ 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },	/* ttyS3 */
+-
+-#endif /* _ASM_ALPHA_SERIAL_H */
+diff --git a/arch/m68k/include/asm/serial.h b/arch/m68k/include/asm/serial.h
+deleted file mode 100644
+index 866ef25a74a2..000000000000
+--- a/arch/m68k/include/asm/serial.h
++++ /dev/null
+@@ -1,25 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _ASM_M68K_SERIAL_H
+-#define _ASM_M68K_SERIAL_H
+-
+-#include <asm-generic/serial.h>
+-
+-/* Standard COM flags (except for COM4, because of the 8514 problem) */
+-#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
+-#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST | UPF_AUTO_IRQ)
+-#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF | UPF_AUTO_IRQ)
+-#else
+-#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST)
+-#define STD_COM4_FLAGS UPF_BOOT_AUTOCONF
+-#endif
+-
+-#ifdef CONFIG_ISA
+-#define SERIAL_PORT_DFNS			\
+-	/* UART CLK   PORT IRQ     FLAGS        */			\
+-	{ 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },	/* ttyS0 */	\
+-	{ 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },	/* ttyS1 */	\
+-	{ 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },	/* ttyS2 */	\
+-	{ 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },	/* ttyS3 */
+-#endif
+-
+-#endif /* _ASM_M68K_SERIAL_H */
+diff --git a/arch/x86/include/asm/serial.h b/arch/x86/include/asm/serial.h
+deleted file mode 100644
+index ece8299d2695..000000000000
+--- a/arch/x86/include/asm/serial.h
++++ /dev/null
+@@ -1,30 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _ASM_X86_SERIAL_H
+-#define _ASM_X86_SERIAL_H
+-
+-/*
+- * This assumes you have a 1.8432 MHz clock for your UART.
+- *
+- * It'd be nice if someone built a serial card with a 24.576 MHz
+- * clock, since the 16550A is capable of handling a top speed of 1.5
+- * megabits/second; but this requires a faster clock.
+- */
+-#define BASE_BAUD (1843200/16)
+-
+-/* Standard COM flags (except for COM4, because of the 8514 problem) */
+-#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
+-# define STD_COMX_FLAGS	(UPF_BOOT_AUTOCONF |	UPF_SKIP_TEST	| UPF_AUTO_IRQ)
+-# define STD_COM4_FLAGS	(UPF_BOOT_AUTOCONF |	0		| UPF_AUTO_IRQ)
+-#else
+-# define STD_COMX_FLAGS	(UPF_BOOT_AUTOCONF |	UPF_SKIP_TEST	| 0		)
+-# define STD_COM4_FLAGS	(UPF_BOOT_AUTOCONF |	0		| 0		)
+-#endif
+-
+-#define SERIAL_PORT_DFNS								\
+-	/* UART		CLK		PORT	IRQ	FLAGS			    */	\
+-	{ .uart = 0,	BASE_BAUD,	0x3F8,	4,	STD_COMX_FLAGS	}, /* ttyS0 */	\
+-	{ .uart = 0,	BASE_BAUD,	0x2F8,	3,	STD_COMX_FLAGS	}, /* ttyS1 */	\
+-	{ .uart = 0,	BASE_BAUD,	0x3E8,	4,	STD_COMX_FLAGS	}, /* ttyS2 */	\
+-	{ .uart = 0,	BASE_BAUD,	0x2E8,	3,	STD_COM4_FLAGS	}, /* ttyS3 */
+-
+-#endif /* _ASM_X86_SERIAL_H */
+diff --git a/arch/x86/kernel/jailhouse.c b/arch/x86/kernel/jailhouse.c
+index f58ce9220e0f..bc93d69cb1fd 100644
+--- a/arch/x86/kernel/jailhouse.c
++++ b/arch/x86/kernel/jailhouse.c
+@@ -149,7 +149,7 @@ static int __init jailhouse_pci_arch_init(void)
+ 	return 0;
+ }
+ 
+-#ifdef CONFIG_SERIAL_8250
++#ifdef CONFIG_SERIAL_8250_ISA
+ static inline bool jailhouse_uart_enabled(unsigned int uart_nr)
+ {
+ 	return setup_data.v2.flags & BIT(uart_nr);
+@@ -190,11 +190,11 @@ static void __init jailhouse_serial_workaround(void)
+ 	if (setup_data.hdr.version > 1)
+ 		serial8250_set_isa_configurator(jailhouse_serial_fixup);
+ }
+-#else /* !CONFIG_SERIAL_8250 */
++#else /* !CONFIG_SERIAL_8250_ISA*/
+ static inline void jailhouse_serial_workaround(void)
+ {
+ }
+-#endif /* CONFIG_SERIAL_8250 */
++#endif /* CONFIG_SERIAL_8250_ISA */
+ 
+ static void __init jailhouse_init_platform(void)
+ {
+diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial/8250/8250_platform.c
+index 76d821e3acf4..ed20a2e6da13 100644
+--- a/drivers/tty/serial/8250/8250_platform.c
++++ b/drivers/tty/serial/8250/8250_platform.c
+@@ -36,16 +36,28 @@ static bool share_irqs = IS_ENABLED(CONFIG_SERIAL_8250_SHARE_IRQ);
+ #include <asm/serial.h>
+ 
+ /*
+- * SERIAL_PORT_DFNS tells us about built-in ports that have no
++ * old_serial_port tells us about built-in ports that have no
+  * standard enumeration mechanism. Platforms that can find all
+  * serial ports via mechanisms like ACPI or PCI need not supply it.
+  */
+-#ifndef SERIAL_PORT_DFNS
+-#define SERIAL_PORT_DFNS
++
++/* Standard COM flags (except for COM4, because of the 8514 problem) */
++#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
++#define STD_COMX_FLAGS (UPF_BOOT_AUTOCONF |	UPF_SKIP_TEST	| UPF_AUTO_IRQ)
++#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF |	0		| UPF_AUTO_IRQ)
++#else
++#define STD_COMX_FLAGS (UPF_BOOT_AUTOCONF |	UPF_SKIP_TEST	| 0		)
++#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF |	0		| 0		)
+ #endif
+ 
+ static const struct old_serial_port old_serial_port[] = {
+-	SERIAL_PORT_DFNS /* defined in asm/serial.h */
++#ifdef CONFIG_SERIAL_8250_ISA
++	/* UART		CLK		PORT	IRQ	FLAGS			    */
++	{ .uart = 0,	BASE_BAUD,	0x3F8,	4,	STD_COMX_FLAGS	}, /* ttyS0 */
++	{ .uart = 0,	BASE_BAUD,	0x2F8,	3,	STD_COMX_FLAGS	}, /* ttyS1 */
++	{ .uart = 0,	BASE_BAUD,	0x3E8,	4,	STD_COMX_FLAGS	}, /* ttyS2 */
++	{ .uart = 0,	BASE_BAUD,	0x2E8,	3,	STD_COM4_FLAGS	}, /* ttyS3 */
++#endif
+ };
+ 
+ serial8250_isa_config_fn serial8250_isa_config;
+diff --git a/drivers/tty/serial/8250/Kconfig b/drivers/tty/serial/8250/Kconfig
+index 384ce5435651..ac1234bebdf4 100644
+--- a/drivers/tty/serial/8250/Kconfig
++++ b/drivers/tty/serial/8250/Kconfig
+@@ -34,6 +34,17 @@ config SERIAL_8250
+ 	  Most people will say Y or M here, so that they can use serial mice,
+ 	  modems and similar devices connecting to the standard serial ports.
+ 
++config SERIAL_8250_ISA
++	bool "Probe PC-style ISA 8250 ports at 0x2f8/0x3f8/0x2e8/0x3e8" if EXPERT
++	default (ALPHA || X86_32 || Q40 || !SERIAL_8250_PNP)
++	depends on X86 || ISA
++	help
++	  Old PC style serial ports are not discoverable other than poking
++	  at well-known I/O ports. Generally these are now discovered through
++	  one of the plug-and-play mechanisms (ACPI, ISAPNP, PNPBIOS), but
++	  machines that support none of those can still get the four
++	  default ports by enabling this.
++
+ config SERIAL_8250_PNP
+ 	bool "8250/16550 PNP device support" if EXPERT
+ 	depends on SERIAL_8250 && PNP
+@@ -216,6 +227,7 @@ config SERIAL_8250_SHARE_IRQ
+ config SERIAL_8250_DETECT_IRQ
+ 	bool "Autodetect IRQ on standard ports (unsafe)"
+ 	depends on SERIAL_8250_EXTENDED
++	depends on SERIAL_8250_LEGACY
+ 	help
+ 	  Say Y here if you want the kernel to try to guess which IRQ
+ 	  to use for your serial port.
