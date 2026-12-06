@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584366;
-	b=zFguJkwWEh0OHAmwXKUpMjwUtMFjSdSfvW6X+jw8B8q1V0eyrHf5g0GNAYlu8hgTJF1f
-	 QvJ2x0o0i7tT2F8SguUpYfOeR8Vs00dRgl9aS27WIYrRyG1qu7G2sl+04RuNs/PD0qviZ
-	 xdWre+dpYiwlg2g4OoeL3SE5x20D4PNYjKqkrHnvYppUHeyIijVofAZqopG5sNOQwooIP
-	 pOkDg+9CGpSV3T/lSoWqcFs/04m4okO13Uea/oPME7wirW6NpMkegwL1q9YxufdXLNpR9
-	 aEcun1WXlnKPBw0POy7gNBZCkc/l3/Ka5z3vKkoWuPjv0vzGn90aySCmM+DBj8zDiFA==
+	t=1796584444;
+	b=QjZ8trLGYZ0hAjdSdXXcjp5xPBVjLoJH8H8G2aUnf8Ig6g2PHAw1W1kSTglY2wqmrdoR
+	 shlnon4z5OwB75WqAZz8rDXS9AbY3dcd7/kC2q5uLE441QMQb7FMcKLNAG3R+dj2NRdvd
+	 mCnu4rs+MLJnepoMrnFDhI6LzD5wpzy84EKWXsFM+g9gzl2o6ALWnj7h7thrZWWobS31k
+	 mLEgPoEGLrnytZgWyZoQvqz9l6fCa+0S11xb6SrSjXSPF4s7oe8r3m0p3eepZtRKHwWMe
+	 BxT4aXl6N/apOYkxprEhFQSweJksH/1GX4LMYWNeWx+kVztNdI6vr529HomcHhFIj1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584444;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
 	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=ACeCDnFrx7OJtRfk2LNDXTHd9q3p4XuSddpjiT9liA8=;
-	b=g8LoPXVbNUfOoLXaJYuXSGBy2kLg4GqdaYKSyr41aIHa/3QTjYyLl7fURwPeBeBjDMX0
-	 amYkj6/ooMICtU7fDB7KRXS0wwsMH/eCihOJlMywJ2FXQ8W18OzaSRFRb9cWYNt1n71Nr
-	 dbRnvEYr6CWSeKGheyaDz6AE5D+iKqyWEzzbJx02jzBHKUtw7K83j/pjpdOb2jdYZAoIY
-	 /w828tf7QAC+onEnRa+139Bs07eh/rYaxCaQiUfFBKeF0O+5sjvEPrfQ+t833deEaiYMe
-	 erwZH9dNuSHfPjf2eFTJ/C8Lg9bnOPExOFLoK58/sJz9nAZzYgnt1ebaXPxza8xPMZA==
+	bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
+	b=scE6WC8hiqjOVl4gqoMoiGVVT+Fuyw2tKyIGcupUMxwz8j1MMCyNq0q+g9ZSb9GzWI1+
+	 9b82d5GQquXzpTctKPTQx1hcMEz+gVk3FwocUkh7dxAUp9MtFYThbLNYb2Jyke+Wi5Zxt
+	 Kw7RX/Vr8q2TaeXD6VRwbuQ8t85n/rPR9EIAU6pxGip1GtoUhC1FUFaiLjxFbXHVBjyYV
+	 NjSrS0IQJm8YwyW5AgMJFpNDfO50jrPKDxS4Ahhf4zQNgUF+9oOWQOJEbI+3pGp30wGmG
+	 WOor8XLXxXxO7cPs9baLlk1EaLcwH0yNQ3oMEO6UvW2RRNwmWP3md1qIJILES/CLh/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.217.48
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	arc=none smtp.remote-ip=209.85.222.54
+Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963D4606A321
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963D4606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68404606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68404606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7d2bf046d7fso1456257137.3
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:12:46 -0800 (PST)
+Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-98c7798ce74so515551241.1
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:14:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584365; x=1797189165;
+        d=1e100.net; s=20260707; t=1796584443; x=1797189243;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ACeCDnFrx7OJtRfk2LNDXTHd9q3p4XuSddpjiT9liA8=;
-        b=VGQRwvs8uBDblFruMFoM3bx6UriebqhyafBggR6j7wt8UpARZVWNV7Kf9eT2mXhDRA
-         ADYSqiLzXHQTox36UQ7KC03LgEw6vQaIE1IrEIUqPFerb3h1Y4fwkCSG6xly6FNUk800
-         ZUqLVfKfN7tQTw8VMpWrm/l/th4Q5Fzj1/azBkaj1vs0H4XojZYfKWR8H+O0PsGPE3cn
-         fIAnhBiXvSCY23wGlbcM6eBYx/7QP/rFluMT5Hha7Xob5VuJDk5zvtm1VUk4kKIbFWa9
-         97T/BX1Ska8YtQiCljIfu0ZHoc5IozxwAFbboWd2mlbziGAc/pRsQtEk3XTDBp8zQOkI
-         kzNA==
-X-Forwarded-Encrypted: i=1; AL+hErFNks24qWH/FJKm23APYtQ+G+E7xORA5OCN1lWuw1+5dcAN+fHovmaXb9nNXL9Flc1mKvc6Fx1+Aj4b@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uEcvQ7wCkR+Q3VL+QtNaWUFEhMFjUqrqGNcSaOIU0f8JKOR9ORv
-	sK4fK7XhjCnAkCdWbabxoTJdCcEMu25qKTovOAVv0OKrLqFUtdslJy4dtdP2CKbi
-X-Gm-Gg: AZFdTZcLnTbNH2Ea6bAlyRd0u20MmD0GTobrpemgRrd2O3Md4V6T2Kt/faPDGu7v8Es
-	GttjU+Gaa6Cl58pt76N1JolLrQL6B5j1MCOZtJPYtOMeD7nZ2osvtSDHKGf5fDNKWqn89nOCuAv
-	aLisQwBZgy+H5H5GmAKuAF+tNYLNHbwB5oE4meFVdtQjInFyc/AaqH/K4I5xq5zLVzonZEWdnPx
-	UYJiMUe6Rt9xU/BizBzFpFA+U40Bf41YqTCzMrttwm2F1JMfD+S7cCMy1GcCrPZruqzQs4EbLXE
-	Xs/G7ffgEaXyHvGl51+KH8nTwBtHVpIFk644wPOSiImLVkTLOrdkIhxpB5xHSe/jx8/EEczKsBE
-	mNtRFOjNuTTY7j8CevWg16JWum0S5FMpSsCT6JzHzy3/nh9LjcCfjNrW/vfq/1GedAhn4/+rEiy
-	LFb5u870pG6sthrfxqaPWL2Fnu62wZnRAjjdGSMEqJRRE4cOU5rMarj1Sr3Q2zwJd1+3V0DW3fT
-	pzsS81VsjSIF004TQLYvWYAWkZdm5Xmcxnmm/n7qmXMORJnlSj60intMaF4Mq82DzgP6jcnoo/i
-	J7t3v0rqXWwgDXVfnFWO7RynEXD1PZgsdaG/3UYF4IkSA0oWbhp1SIF/xgTnSzJ+dA==
-X-Received: by 2002:a67:e115:0:b0:7cc:25bc:3b30 with SMTP id ada2fe7eead31-7daec7d4e72mr5975325137.21.1796584365594;
-        Sun, 06 Dec 2026 11:12:45 -0800 (PST)
+        bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
+        b=j8eVfFF9iDbyP9H5E/aFBAXGX4cpMmaPsRpYmkEPVonXbFwp+3dmuFcHwEE+1S7DWO
+         dD2mhOhurY4ckpW5nuOBkK1VAb6SH/mnK1HPUd/CZxYQ531iJRvV0mjbAlWlAbEelhKF
+         tA26DnLD0Jj+vjn0Wys0INV+d8RBUQI5PnwI3xCN44TbiOgs8HkIk3enUdTRkLewe/q7
+         4eC3BZEnO7ToxHG38Z05emlehlUFA3v+JzHKcztXcjbPKlpK+zpESl8Ryxz8rsmnxzei
+         qD+TMb2fmOf9tscQgq602IqV4XmMF6OIHHhTvw2m0YhrZG8TdgNiKE3fijee+yFEEMyZ
+         MiHA==
+X-Forwarded-Encrypted: i=1; AL+hErFXqDGJ6sjlimaq0TJSEs3b+Rv61+e0QiSrSEAZKtsQTrspNObofHDGTPUsxymi3g9LrQUJbd+j3Ikw@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uE7l9k1w4+0KRXGWO91TVl9WDfVk11BhMQ+cgsMnAG1twyTZ+YX
+	2fWfFok2byglBQFGZsAlFLQ5YGPFeyFIvmlVWv4KGePUiJ9xKxPXy0FS+Dxy9Oyn
+X-Gm-Gg: AZFdTZeCDNuBzVr1d8GxCAxnGVWsYK2jyetGSrVfkcyb/Vy9dIX6usRI+8PZDNON55T
+	xa8tdsN2urhZM7KAVvqJSU0g3H/QPAap6JMzaUWSTbgfmYYnM+BNr+FO1Nz9Wvz1G+Www0v1iyy
+	ScZU3s27BzMIO1dnpZc2ZzZzO6F9hPgDKkSwZhkIzsRi/ynyzuA83HGFNadLTJFCFZCynA7wba+
+	W67aGH8BZXE44FIJrZAcbLh9nZE6n8PU81YKYhAsN5hcwKWGis/69oMzq0IoLuLmeNjeyyJO3PJ
+	bGCQZDsD0mfDQCX4jVzcJtuWQkhT18kD6GrY+dMRT8f6YG1ldKHCyBQiGa136++bNDRnKuUejVx
+	yPxrGMzgeCGEOfd4YqoL5z0x20a0S4r92n+xVdEJNkH3vYBNGaWDCCqzF2vKICsoNPH8FXAE98C
+	PDxXiBZ1IhsCWC7Oi2c3HioQzEUPt56YlY5qTQQJHlzapHb9dsCvyDLFaRiMZaLjhg+f1hUJ9VJ
+	Xtw6pq30MI76X29gllk+zw12+qYuysSIi3aaqbELE3KSXjHnh3MAjWHDqvVD3ca46Gfuw3lA6kz
+	x28dHfWIDr8woXD9abt0ybPyEkUkelml0JVhl0Hy+tgfWOJWvhv95UMtFezD8n3hbA==
+X-Received: by 2002:a05:6102:5047:b0:7da:dbbb:2e3a with SMTP id ada2fe7eead31-7daec7bafe6mr6549486137.17.1796584443362;
+        Sun, 06 Dec 2026 11:14:03 -0800 (PST)
 Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com. [209.85.222.52])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db14f478dfsm939933137.1.2026.12.06.11.12.45
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae96977ecsm4806911137.4.2026.12.06.11.14.02
         for <linux-m68k@lists.linux-m68k.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 11:12:45 -0800 (PST)
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso1499599241.3
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:12:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE+OmUBlZKOVtgaK6qOgRgVsKAY4TOAKi5oROJIZnn4Y8VsGYrjLeMzZHUUMJ+LmloH0KmCSjCoGBg2@lists.linux-m68k.org
-X-Received: by 2002:a67:ff8f:0:b0:7db:d7c:d5d0 with SMTP id
- ada2fe7eead31-7db0d7cd8fcmr2113020137.5.1796584364970; Sun, 06 Dec 2026
- 11:12:44 -0800 (PST)
+        Sun, 06 Dec 2026 11:14:03 -0800 (PST)
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-97ccbba8e86so520263241.3
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:14:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGND58XNKOqclWYqkqjpWuN1rgTQxBFbsvOauzCutM3E5zmIMQBk864DNwmkKKhYa9PxRfZJZU1xTIC@lists.linux-m68k.org
+X-Received: by 2002:a05:6102:a19a:10b0:7db:1890:ba72 with SMTP id
+ ada2fe7eead31-7db1890c03cmr761676137.14.1796584442724; Sun, 06 Dec 2026
+ 11:14:02 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -80,31 +80,27 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106232402.278217-3-blum@kernel.org>
-In-Reply-To: <20261106232402.278217-3-blum@kernel.org>
+References: <20261106233105.281683-2-blum@kernel.org>
+In-Reply-To: <20261106233105.281683-2-blum@kernel.org>
 From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 20:12:33 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdV0m=aFp=Ak5KBhbEBfo35rAV6ZCorCZs4kqjLX4oveSg@mail.gmail.com>
-X-Gm-Features: Aa3M54pf88pc0tco4tvZHzxVSQ-qimLs5Z1fp0yQejYbA2GImSMvqb-6tdGBetY
-Message-ID: <CAMuHMdV0m=aFp=Ak5KBhbEBfo35rAV6ZCorCZs4kqjLX4oveSg@mail.gmail.com>
-Subject: Re: [PATCH] m68k: atari: Reject bare switches parameter
+Date: Sun, 6 Dec 2026 20:13:50 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
+X-Gm-Features: Aa3M54rv-UzaikGZDKvja-fZkjXmEkUjusAxmuu_rxdYvgMsti5pyfvyZyUftiE
+Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
+Subject: Re: [PATCH] m68k: atari: Use strscpy() in atari_switches_setup()
 To: Thorsten Blum <blum@kernel.org>
 Cc: Michael Schmitz <schmitzmic@gmail.com>, Miro Kropacek <miro.kropacek@gmail.com>, 
-	Roman Zippel <zippel@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-	linux-kernel@vger.kernel.org
+	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 7 Nov 2026 at 00:24, Thorsten Blum <blum@kernel.org> wrote:
-> When a bare switches parameter is specified on the kernel command line
-> without the '=' separator, early parameter parsing passes NULL to
-> atari_switches_setup(), which then attempts to copy data from address
-> zero to the local switches buffer.
+On Sat, 7 Nov 2026 at 00:31, Thorsten Blum <blum@kernel.org> wrote:
+> strcpy() has been deprecated [1] because it performs no bounds checking
+> on the destination buffer, which can lead to buffer overflows.
 >
-> Reject a NULL argument in atari_switches_setup() by returning -EINVAL so
-> early parameter parsing reports the malformed option instead.
+> While the current code works correctly, replace strcpy() with strscpy()
+> to bound the copy to the size of the switches buffer.
 >
-> Fixes: d6713b4091a9 ("m68k: early parameter support")
-> Cc: stable@vger.kernel.org
+> Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
 > Signed-off-by: Thorsten Blum <blum@kernel.org>
 
 Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
