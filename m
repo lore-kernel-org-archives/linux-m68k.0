@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796587036;
-	b=wtUnZh7a8t3os+bl8gpZnhZ9QA8Dp3yY41tmrHACPzoDeYsbFGSmQ/eLQ1QWfdIBGBFk
-	 MWC2NKo4JZUIkCgQ1zBB/VgNIuKjycbou16IhoV35ltUMbXMjLibFqRDmrldO19tXm307
-	 4FTpmsrdNlwv8KNzY1BoPqwea4dv1bCAy2P+cjdofPrpVUdgNTTH1gz1CL46SuRVNXN2L
-	 Hy0SIWh7o6phojnmUUwPEwwklzFw89W+GQQ4AZzGtSDN2GGEoqRHcpfCLp2eGdH8RmPLq
-	 GrfYp6zMa388NICd3mPxFFaJu1MPnq5+BI721hLdMsV4JZIiH1HdcoFS5GV7MqV0ppA==
+	t=1796587566;
+	b=zFutWP804+4zO1nHwO/huaK1laBgOp0thgkk+I+1VSJwjapGWezSAs7LDG2PJDU8goci
+	 /REU4GSpvEcJrRqYgBxSnQ0AfOHFK+tTdUAXPXxr1DseJwiXCV/5Vtlu1y8BDWecBBmQr
+	 bUSp/PYwBMLPPjJMEF87vmZTaw+NfXNpJLrCHcsuF50rzbSXeBxSLMt8T98JzTp4/gAId
+	 yM+MVJAzpNgZa9ejEM+YpV7tRMzEeH4XXrWFs+FOrV33RD4se5hj8bC10oHA+WDcpuVMm
+	 Dlk4jgYoJnvmzvvF8TyriVzcZT206CMg8JiMwaYJGp0nx7n8ryA72+CtV8ErpO+mw6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796587036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796587566;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
 	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=jcCuquLWrzOFKkQM/VEArHErqXMb2gvxEJjCHjL/Vtw=;
-	b=MmNXmtOKWQiexmCyzdwBlseL/3tFFVznemCqzYddMdSNzM8DqqnZL+ISIm7N2cYssR87
-	 qIloQBbG88erZdRZ5c+NUt8cSXnx/harYN36Jmd8YdPJWsNwiP5dbvfkZfFqJx6uJx/vO
-	 Yh6Iq6+Tp2hkwcm+37jh4hREOTDp4xWezOTVx542t3OhOvP2Bsts3Xge8GgVK31ckc/Ek
-	 YCp1fpSXLn5wtoVyagCcVG9rUBkdS/kayn+j7hw4mX/mvyXtn792wraqUJn3wbW8uyZ62
-	 zT8MuubP6vmN3M2xEb7Ab1tCejFg3GEFC06H3pKwigYj7ee/WYQH4FpbfUyYFGdSiSA==
+	bh=trIzvuPG0QVVpwLUxvZQyZbUM097roWd/tOMHDeMTTE=;
+	b=GQLJnVq+w/h/9CG5pEWNo+SalJILP2831nI24TTkjiIDG0jr3ACuQtaAE+nGf5jzwRGW
+	 RjWJVV8PYo1kjyKglq0LpX3105HRjUuzMYU+LlmOSr+tMkGEnaITSKYEeNWqGbCtqkPuI
+	 SU5SJYKt4Q7hayCTjSvhrwRH7Um+HPkYtswX9s45KNNIbtO4pvyH1fjjdDD+5NA3bznKN
+	 3n8CB2gGL++mfGGfOgvz4kUltXJZyNhCfC/P0KLZKmVTyijWI1Y/FArN93pyHoszxWlV4
+	 quQuArHsmzLv0IpaxOHoypUogaMHUx+esoPgekT2bXQFMDnhgiV4mK7Zrntv/Ev6l4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.217.43
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A441606A321
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A441606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C29606A321
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 20:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C29606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-77bf892b496so829506137.0
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:57:16 -0800 (PST)
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so730141e0c.0
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 12:06:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796587035; x=1797191835;
+        d=1e100.net; s=20260707; t=1796587565; x=1797192365;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=jcCuquLWrzOFKkQM/VEArHErqXMb2gvxEJjCHjL/Vtw=;
-        b=kY/XBSVjARg8QcYlnVEFg6yqKpxD0jnkrrNP+0AK2/RAZ1fIv2JUOWTUesjIubHi6O
-         Evi6dXn8fG6YUk4CK/eWKj1wRiOX70DoxL1BZgALQp19533DpsljFiqlPUtXxIlz3EOZ
-         wT4IpJCmJtkmUVInkPWV+rWl48lxQ8JiWjm+IKHJlmBaTdwpbPnTdTd02cyr38O2ctkD
-         cJrmPZZNcZ7dKOMegB1e7R60dAvpRm7M371VOL5YxdEdyP6SPBvNY/GMzu2E8v0vtkQZ
-         OFtFdJ1DOGWbqCOvwgoBQ2F2iPs22u13CEceUu3kZW76WvzvlvEWJSqwU4hqy2CLEKa/
-         e5MA==
-X-Forwarded-Encrypted: i=1; AL+hErGfeKQAnykFTGsHGstPzEDCxok3u6slApPYTll/sue2+01aME9rPrQgs2u6CA1yqCDw+6luyTcuzQfY@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uHGH26cNWR34TQaV+yo0kG4+09N11bz+qTc3Wkz3v2/offKWSH7
-	H3b9XQmJYLKuaOozl5a042ISkJik0a9W//dF9kerQiKeos8AMVgq2q1zpIoTTlTy
-X-Gm-Gg: AZFdTZd8Nz7OePp4qV5ybJPuEN4KxmOl0DdZCwrKihr10muX8rHzt3ecs6EJ0Nx5iJF
-	HXorA0iU8lqtI9zyTlED85sAJqyAddA2akzzAEcgPEx7v9yxqiky+2VHIToW9Ave/E/QypKhJgw
-	X76TA0SG/HZkoTxpXsW7v9SA4MS2yNqc1lNs+rKPePtZ+ov08M4V8WuH3UnQ1TsWwzM3VFDUTlf
-	eJzTBoSlRUEtWrKrPrDiEMzbk+VBDt2drZZJ6RkPVxhr1YQwEIuF9ugFYQ1SCvP6cwcLRo8C2GK
-	ArxssQwxqzVcjB6lEvYEktIiHaeNGQi14qaBq24ZtQUiepV68Zx6tRd652erZB/6McIzk51upI/
-	Y5qijDR7dmw0ro/aPMydtkSsGnHnirxKYtSwzMxGs7cCoGFlFqU3drcsmsEdVCoIHjg+EwVqLuQ
-	6Ch0S+r24ijJjDGLMcFo5kf4NanBg41rT30R/5EXDIlMYk0C5lYkgZ4kG2yjYwiqhY3rWdRZvdu
-	Z7XnbjeSAT/gDKbLD5QfqBRnySTuhJ54wQ910PiBwCkY12uT0cIe9beYI8EVtsL1kwglzAbtje9
-	+wV+ecdHKTrBwtzR2vPAAKKNaNkLjQN//Ahe8z6a1ECiP3TimpK5wI4xWdx7jpFyPQ==
-X-Received: by 2002:a67:e116:0:b0:7db:1b35:5dee with SMTP id ada2fe7eead31-7db1b356705mr967149137.20.1796587035143;
-        Sun, 06 Dec 2026 11:57:15 -0800 (PST)
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com. [209.85.217.43])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22db9134sm4017437241.7.2026.12.06.11.57.14
+        bh=trIzvuPG0QVVpwLUxvZQyZbUM097roWd/tOMHDeMTTE=;
+        b=C1F5PdythpMmubZCBfiEJAaQag4zviqht14QBiReWhv+0B7gYA790vKFeZQOA4D79S
+         Y1BuJO46IZgayNY/cUESdZx8QOJCQ2rgnotBx0CYYBqOrqEhn2wL3SPiyveWap4K/bVH
+         ychuePJbyphcTHK0BoLC+6e25HzPAKFFAdFQVLbr5um28AbmUVS4h5wiyTm1wusar9yE
+         cs7NZQD9xNmb7/6ZliM77mP8a+EOOBjKk9TUc46PX+ZVSbJ5JfrvURboYkggdjz8NVv1
+         4ZcQKWJM4wD7H6PvOjMhHB+4rIWt5eTLUI6rofKFMArH4LutlFKpIvMQfs+9Q8TYSeUZ
+         Dh4w==
+X-Forwarded-Encrypted: i=1; AL+hErF4e7afNdngY60W7/Gc2DlrewaEk+ANhi1hdPobawDosNJG07iA/+X7XdWXiTwCH0Up85TDHtJMOd4l@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uGMH2aqKn9+0m4tiefCoaiFpidi2QjXD+R/COpWRVt433yJPwCk
+	wPNI0DqD9L1f6YJA/X7OP/3jfoVgksCPX5d+0TjkKZh3W4TK0YJRfZ8wAwgLfirT
+X-Gm-Gg: AZFdTZcoZPYWLiBB7CyBIH0ldP09oaLL8kjUO1PfYkmNq38B6pa9rfLNc0HHDy8Wyrl
+	vMprtUW7nbNqcXwioPadTPw3pSLYXjP8ob3npP0mE3y56DCnsuJAccU6qmKXrp/Mo2fMFrP8cCU
+	+XWpgtm18y+Fa9hVmAugFw9zaBpYU5apGzE73VE9psSQXCLa384tDTa0Ew9CFB/cp/92Go42dhR
+	33VWEuwwCICvRCnI0MXBRbOY+hivm6zoGxzSceC549Yjjhf9jzKuXLvBMYHxW6TGRFtq4FHO/Zw
+	/MZIGWxCLtrq7cCsfi4eDpknojmCQSG8dZbojPlk6UolEGRJi+u28idiqAi/Gs7C/AjABd8/v2N
+	xyyposoeG8yTEN5V4Z7NNkB5xs7kf5s+r/WLZUy6sporuOcvC7ZbIQIQgsWHX2HclLW6ad+RAR1
+	ZuCkibtX1i2Fr0cVbMvHWU7iMJInhVWMrA1S9SvT0TNM+9k6Er6iWVAHezys05rBBlSXyjfOchr
+	dtBssafA4OgRNs1JYji+Kh5WtEALjcgu1osKe9Vt5WGUjfWs5jICc3Llfct31jf7csul4l0r0cj
+	MG4pW3ao5vAZTimFyfUjq9pcQsMsvRwPzmKSpgGvy3HI0j47MuOF5eTyealIIe16KnPqyuxXf7O
+	JFu4EL+tPvNE=
+X-Received: by 2002:a05:6122:4697:b0:5ea:d14a:ef8f with SMTP id 71dfb90a1353d-5f01cf94c08mr6898230e0c.4.1796587564569;
+        Sun, 06 Dec 2026 12:06:04 -0800 (PST)
+Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com. [209.85.222.45])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf678sm5118353e0c.9.2026.12.06.12.06.04
         for <linux-m68k@lists.linux-m68k.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 11:57:14 -0800 (PST)
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7d88baba78dso799260137.1
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:57:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFQxp2d/aZ0ystilbms6q/FJ1HS56NghPzNfiQMjPZaX4nkplGTeC5xh0svehrH+eiousSl4+LOmvxZ@lists.linux-m68k.org
-X-Received: by 2002:a05:6102:2c14:b0:7cc:26e4:1943 with SMTP id
- ada2fe7eead31-7daec8a2fd6mr7212721137.28.1796587034575; Sun, 06 Dec 2026
- 11:57:14 -0800 (PST)
+        Sun, 06 Dec 2026 12:06:04 -0800 (PST)
+Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-97ccbba8e86so526435241.3
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 12:06:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHVJr9ob1HIU/iLoKk8Vg5W+tPEwjWIxyJ+8rOdEOONm5GMiJ1/tE54ZQWjOSsLPnciewwSWaMJD8Ai@lists.linux-m68k.org
+X-Received: by 2002:a05:6102:3f90:b0:7d2:d65f:b479 with SMTP id
+ ada2fe7eead31-7daec85e85amr6742492137.28.1796587563904; Sun, 06 Dec 2026
+ 12:06:03 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -80,14 +81,14 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119123558.2108296-1-daniel@0x0f.com> <20261119123558.2108296-2-daniel@0x0f.com>
-In-Reply-To: <20261119123558.2108296-2-daniel@0x0f.com>
+References: <20261119123558.2108296-1-daniel@0x0f.com> <20261119123558.2108296-3-daniel@0x0f.com>
+In-Reply-To: <20261119123558.2108296-3-daniel@0x0f.com>
 From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 20:57:03 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdUA2qqbEbxQ7M7MvL6ZO=D4iocn+QhCpfSBNiAWiRnRWw@mail.gmail.com>
-X-Gm-Features: Aa3M54rcAXMw0rZwJffwbSy-glAQXMAm3qcmRaUI7NEVxgJlq7sgP6qfEfYqQVA
-Message-ID: <CAMuHMdUA2qqbEbxQ7M7MvL6ZO=D4iocn+QhCpfSBNiAWiRnRWw@mail.gmail.com>
-Subject: Re: [PATCH 1/4] m68k: Add and use wrapper for FPU inline asm
+Date: Sun, 6 Dec 2026 21:05:52 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdVbpMMVhu+_fydfdh=TykrU02mYq5Mbe0OwhxWPS-XqPA@mail.gmail.com>
+X-Gm-Features: Aa3M54pbhYssnQqHaEjwCL76yInomkN40k_NglsxdO20RStVgXhV8Cu563kFCBw
+Message-ID: <CAMuHMdVbpMMVhu+_fydfdh=TykrU02mYq5Mbe0OwhxWPS-XqPA@mail.gmail.com>
+Subject: Re: [PATCH 2/4] m68k: Add and use defines for 68060 PCR register
 To: Daniel Palmer <daniel@0x0f.com>
 Cc: gerg@linux-m68k.org, linux-m68k@lists.linux-m68k.org, 
 	linux-kernel@vger.kernel.org
@@ -96,49 +97,38 @@ Content-Type: text/plain; charset="UTF-8"
 Hi Daniel,
 
 On Thu, 19 Nov 2026 at 13:39, Daniel Palmer <daniel@0x0f.com> wrote:
-> The assembler will refuse to assemble instructions that aren't
-> supported on the current "chip". This includes the FPU instructions.
->
-> For inline asm blocks that need to use chip specific instructions
-> we manually set chip to the one needed to get the assembler to take
-> the instructions and since chip propagates to all of the following
-> inline asm blocks in the same source file we set it to generic "68k"
-> after the instructions.
->
-> The problem with this is that in a kernel built for only the 68040 or
-> 68060 "68k" doesn't allow for the FPU instructions. Currently if the
-> above pattern happens earlier in the same file (maybe via an include)
-> chip will be set to 68k and FPU instructions will fail to assemble.
->
-> FPU instructions are a bit of pain because we also need to consider
-> coldfire. Coldfire doesn't want the same chip as classic m68k.
->
-> Add FPU_ASM() to wrap FPU instruction inline asm and do the right
-> chip dance for classic m68k and coldfire, and use it in signal.c
-> where the fsave/frestore were duplicated for coldfire.
+> Add some defines for the various bits in the 68060s
+> PCR register and then remove the magic numbers in the
+> places that use them.
 >
 > Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 
 Thanks for your patch!
 
-> --- a/arch/m68k/include/asm/fpu.h
-> +++ b/arch/m68k/include/asm/fpu.h
-> @@ -21,4 +21,10 @@
->  #define FPSTATESIZE (0)
->  #endif
->
-> +#ifdef CONFIG_COLDFIRE
-> +#define FPU_ASM(insns) insns
-> +#else
-> +#define FPU_ASM(insns) ".chip 68k/68881\n\t" insns "\n\t.chip 68k"
-> +#endif
+> --- /dev/null
+> +++ b/arch/m68k/include/asm/m68060.h
+> @@ -0,0 +1,15 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _ASM_M68K_M68060_H
+> +#define _ASM_M68K_M68060_H
+> +
+> +/* From MC68060 User's Manual (section 3.2.2.5) */
+> +#define M68060_PCR_ID          0xffff0000
 
-Yeah, an alternative would be to provide static inline functions.
-Easy for fsave() and frestore(), but much harder for fmovem*...
+Please use e.g. "GENMASK(31, 16)"  ...
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> +#define M68060_PCR_ID_68060    0x0430
+> +#define M68060_PCR_ID_68LC060  0x0431          /* LC or EC */
+> +#define M68060_PCR_REVISION    0x0000ff00
+> +#define M68060_PCR_EDEBUG      0x00000080      /* internal state on idle bus cycles */
 
-Greg: are you happy with this?
+... and e.g. "BIT(7)" . The documentation has "Bit 31--16", too.
+
+> +#define M68060_PCR_I14         0x00000020      /* Reserved: errata I14 workaround */
+> +#define M68060_PCR_DFP         0x00000002      /* disable the FPU */
+> +#define M68060_PCR_ESS         0x00000001      /* enable superscalar dispatch */
+
+The rest LGTM.
 
 Gr{oetje,eeting}s,
 
