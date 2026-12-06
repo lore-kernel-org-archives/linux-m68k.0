@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584444;
-	b=QjZ8trLGYZ0hAjdSdXXcjp5xPBVjLoJH8H8G2aUnf8Ig6g2PHAw1W1kSTglY2wqmrdoR
-	 shlnon4z5OwB75WqAZz8rDXS9AbY3dcd7/kC2q5uLE441QMQb7FMcKLNAG3R+dj2NRdvd
-	 mCnu4rs+MLJnepoMrnFDhI6LzD5wpzy84EKWXsFM+g9gzl2o6ALWnj7h7thrZWWobS31k
-	 mLEgPoEGLrnytZgWyZoQvqz9l6fCa+0S11xb6SrSjXSPF4s7oe8r3m0p3eepZtRKHwWMe
-	 BxT4aXl6N/apOYkxprEhFQSweJksH/1GX4LMYWNeWx+kVztNdI6vr529HomcHhFIj1Q==
+	t=1796585180;
+	b=r4koymi55PQUvDLbdaJSH4ivl6o4hV5cnxO0g72nnTTRIEfDTvTG4aaVuDj8mFz2eByO
+	 uDbaezX5ziIxQsls5x3C/zwIxljOE1W84RK0/c/BLkVDVi0InVoRgyuglfzXUzhMLzQMw
+	 t7Uqf8h5pEttx2uBK/juTH1NOjZSNA9+fun8HPUDKusi8KipH3DkUnZHW0UTuvOwCnJSC
+	 T7hTmXSVs0J/gXQe2Dm6nWTzBfZ94kOQsYDSf/GV+CNHmb1NAnai7RTI8iv8V1WyRlJ79
+	 RcekxOcw3TIM+uwfjItebwih3vCl1IYKAAHU+onHJC30ng2eWVT8QvPlZeO5RY4LgWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584444;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
-	b=scE6WC8hiqjOVl4gqoMoiGVVT+Fuyw2tKyIGcupUMxwz8j1MMCyNq0q+g9ZSb9GzWI1+
-	 9b82d5GQquXzpTctKPTQx1hcMEz+gVk3FwocUkh7dxAUp9MtFYThbLNYb2Jyke+Wi5Zxt
-	 Kw7RX/Vr8q2TaeXD6VRwbuQ8t85n/rPR9EIAU6pxGip1GtoUhC1FUFaiLjxFbXHVBjyYV
-	 NjSrS0IQJm8YwyW5AgMJFpNDfO50jrPKDxS4Ahhf4zQNgUF+9oOWQOJEbI+3pGp30wGmG
-	 WOor8XLXxXxO7cPs9baLlk1EaLcwH0yNQ3oMEO6UvW2RRNwmWP3md1qIJILES/CLh/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585180;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jhfjyv6A9CQrC5hOhsMfuP/wVno0pFL8VrUPKppRLFo=;
+	b=KHnEaOPJlAI+YupgBMU+KhGpLTlSj/2QVveOfrk3h1OaC2ti/Hs6ltSiAaYLvSfdTkMa
+	 bAjl2ePmHug+XpMlokx3/l3qdzyoNv30EC4GP47b6XOJHSW9I86ELPVUobQc7PoCdX3+c
+	 hoVV+U+No1GMbxzvP6344sGo5Wf9nHs1J5wd95uFKCv4UPCxPTxT4eRWO6edtA9pw6COp
+	 9R6itCFGlkWn6U7a+hacjhlw5vRJ03YdjNGyBC3NBJVuJBUrMErjmW4HiOaJlbMWi/8vR
+	 O4/xlYXqkyrdOPriCYZMSfbzytmeGV2i+gMDkcgXV1LB/fPXYKvkwI2iNh7GdOqGgzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.54
-Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1HWieo25;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68404606A31F
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68404606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C33606A321
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C33606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-98c7798ce74so515551241.1
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:14:04 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584443; x=1797189243;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
-        b=j8eVfFF9iDbyP9H5E/aFBAXGX4cpMmaPsRpYmkEPVonXbFwp+3dmuFcHwEE+1S7DWO
-         dD2mhOhurY4ckpW5nuOBkK1VAb6SH/mnK1HPUd/CZxYQ531iJRvV0mjbAlWlAbEelhKF
-         tA26DnLD0Jj+vjn0Wys0INV+d8RBUQI5PnwI3xCN44TbiOgs8HkIk3enUdTRkLewe/q7
-         4eC3BZEnO7ToxHG38Z05emlehlUFA3v+JzHKcztXcjbPKlpK+zpESl8Ryxz8rsmnxzei
-         qD+TMb2fmOf9tscQgq602IqV4XmMF6OIHHhTvw2m0YhrZG8TdgNiKE3fijee+yFEEMyZ
-         MiHA==
-X-Forwarded-Encrypted: i=1; AL+hErFXqDGJ6sjlimaq0TJSEs3b+Rv61+e0QiSrSEAZKtsQTrspNObofHDGTPUsxymi3g9LrQUJbd+j3Ikw@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uE7l9k1w4+0KRXGWO91TVl9WDfVk11BhMQ+cgsMnAG1twyTZ+YX
-	2fWfFok2byglBQFGZsAlFLQ5YGPFeyFIvmlVWv4KGePUiJ9xKxPXy0FS+Dxy9Oyn
-X-Gm-Gg: AZFdTZeCDNuBzVr1d8GxCAxnGVWsYK2jyetGSrVfkcyb/Vy9dIX6usRI+8PZDNON55T
-	xa8tdsN2urhZM7KAVvqJSU0g3H/QPAap6JMzaUWSTbgfmYYnM+BNr+FO1Nz9Wvz1G+Www0v1iyy
-	ScZU3s27BzMIO1dnpZc2ZzZzO6F9hPgDKkSwZhkIzsRi/ynyzuA83HGFNadLTJFCFZCynA7wba+
-	W67aGH8BZXE44FIJrZAcbLh9nZE6n8PU81YKYhAsN5hcwKWGis/69oMzq0IoLuLmeNjeyyJO3PJ
-	bGCQZDsD0mfDQCX4jVzcJtuWQkhT18kD6GrY+dMRT8f6YG1ldKHCyBQiGa136++bNDRnKuUejVx
-	yPxrGMzgeCGEOfd4YqoL5z0x20a0S4r92n+xVdEJNkH3vYBNGaWDCCqzF2vKICsoNPH8FXAE98C
-	PDxXiBZ1IhsCWC7Oi2c3HioQzEUPt56YlY5qTQQJHlzapHb9dsCvyDLFaRiMZaLjhg+f1hUJ9VJ
-	Xtw6pq30MI76X29gllk+zw12+qYuysSIi3aaqbELE3KSXjHnh3MAjWHDqvVD3ca46Gfuw3lA6kz
-	x28dHfWIDr8woXD9abt0ybPyEkUkelml0JVhl0Hy+tgfWOJWvhv95UMtFezD8n3hbA==
-X-Received: by 2002:a05:6102:5047:b0:7da:dbbb:2e3a with SMTP id ada2fe7eead31-7daec7bafe6mr6549486137.17.1796584443362;
-        Sun, 06 Dec 2026 11:14:03 -0800 (PST)
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com. [209.85.222.52])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae96977ecsm4806911137.4.2026.12.06.11.14.02
-        for <linux-m68k@lists.linux-m68k.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 11:14:03 -0800 (PST)
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-97ccbba8e86so520263241.3
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:14:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGND58XNKOqclWYqkqjpWuN1rgTQxBFbsvOauzCutM3E5zmIMQBk864DNwmkKKhYa9PxRfZJZU1xTIC@lists.linux-m68k.org
-X-Received: by 2002:a05:6102:a19a:10b0:7db:1890:ba72 with SMTP id
- ada2fe7eead31-7db1890c03cmr761676137.14.1796584442724; Sun, 06 Dec 2026
- 11:14:02 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1HWieo25
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id C7F1513801E9;
+	Sun,  6 Dec 2026 14:26:18 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 14:26:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796585178; x=
+	1796588778; bh=jhfjyv6A9CQrC5hOhsMfuP/wVno0pFL8VrUPKppRLFo=; b=1
+	HWieo25aTFQPl7oZtRIOZq/k74q2RXaKmCnw192PEhSyPrGygWr2Gho/BeuqiWzZ
+	c/Mds2WGPNdyZn1Ghr/NYqQGtriXQEna9Cj1B/G7UnwO+jvY+bGqKUgYYMsKZT9Q
+	gHqZwl2mjB88J5fJnkeF3yevv1DrdHKDmnS0AqEKompWP2dOOExu6mULvqJef1xZ
+	2lScTSND1FhdIwQu07oaSWHCBZ+M7GJM52Msh1UntyL/+BQPeYnc2oupTL26J9PS
+	jdAmG+qbZFL3X71LZjYc0lLhBVCsjUqEBhz8JzqImWJoZWCYa6TOljOKzhStEq5N
+	3kGP/xL4n2lIfVekOly5w==
+X-ME-Sender: <xms:17YVa_rlHvdbAF6U3GBaBW1xiPxM1QEhrD-giDvXK9nk7MjB0e8s7Q>
+    <xme:17YVa0dbzaTggT5xE3SPlLEPfHi8Ll9nTuN6o30e-a00kD5doibZNl5AYm0a5taJp
+    p-bGX8SVJbLpF6Exyg5n_r9FJEE3wnbEBNAPZV82BTykHLHvnrbv1o>
+X-ME-Proxy-Cause: dmFkZTEFmMvHvx5LL4jIP6/Mt5KNIhVwsXsUQ7mUSjwUUbUXZBMlFxm8Tuyy4KeJS1RHAF
+    1ARFfNFh+XU102zJwfEXiHqFbvLk4sF+pasf2KpOwkSG3vPZdqd5VnxLTfg5W12jv9iiuw
+    eAI6WOM3zkaIw7th9d78ECx+TTnGaY5y5+rXGD4zWanEkBA3apa30jJ41nfn6St+gs9mVz
+    XQHWrQYIadpftLJZ1+dqOi4v7dFwnDGJuYEbKULI7cGczjIoAv+jjw9TN2uHcjtq8mAwj/
+    eeLlQpglT2iohLm7C2J+pm45ZRujb9YHIXiU2d7nXUf2kgQje7auRVxodu0s5Xn2PjBCbn
+    74MJD4CeaG+n2x+2dtjnLEGyLVHWKxgVvi5fWvmhEqMtonOWSr5qRKMIt6WoZqpkTG778L
+    3y7F3mBn0gszrwztgwokWTWHtQhT0hEDZfrIkkE5cXlk2rKw6HXJeKGCBGqN0JFvKXq/rX
+    rhwO99TpFOfRTNGq22obiiJAIyCktfxopsPrptujRkn00UT+5BDmHDf+KhiDdmKA/U83t1
+    zpnDFyiTERYMikD6BL+lLFODfDCs6D2K3z9Ds71j5lCiOaUsKBJioQZtRDWyu8ZmVCHsZC
+    St9SfbehXhNBCdBOQEEdW+w40gx5Hs38kLoouVGi7nT3kdKuphCifP8fhazw
+X-ME-Proxy: <xmx:2LYVa4TCdlsstHKmr-EY7roa8rff3dn1c06lAMnZT_QrHNUHB9EMjg>
+    <xmx:2LYVaxO4mbzXnDw5NuivZQ22ZHsX_I_BYoUaz4yowpJ0Sd5k8dBPbg>
+    <xmx:2LYVa5WFQxzACfN71NR2AJM4PiFP0EtTvDlx_gvv0km2jS8lTnf2yQ>
+    <xmx:2LYVawelTCktSao1tka1yNkQXMI68c8Xp9tdSAQ21OcD9xsLMVYRfQ>
+    <xmx:2rYVa71EmjQhq3pyHuhYUigtX9vzLv_1o80Q6IhNYI3PMYOSgOmtvpua>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8CE44F8009C; Sun,  6 Dec 2026 14:26:15 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -80,39 +83,73 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106233105.281683-2-blum@kernel.org>
-In-Reply-To: <20261106233105.281683-2-blum@kernel.org>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 20:13:50 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
-X-Gm-Features: Aa3M54rv-UzaikGZDKvja-fZkjXmEkUjusAxmuu_rxdYvgMsti5pyfvyZyUftiE
-Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
-Subject: Re: [PATCH] m68k: atari: Use strscpy() in atari_switches_setup()
-To: Thorsten Blum <blum@kernel.org>
-Cc: Michael Schmitz <schmitzmic@gmail.com>, Miro Kropacek <miro.kropacek@gmail.com>, 
-	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: Ai7BhWdQCPRB
+Date: Sun, 06 Dec 2026 20:25:55 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Graeme Harker" <graeme.harker@gmail.com>
+Cc: "Finn Thain" <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <9327edda-202e-4c89-8231-8cc29d577c9c@app.fastmail.com>
+In-Reply-To: <20261205082807.1348564-1-graeme.harker@gmail.com>
+References: <31cf41a9-a2c2-6ae6-b12e-50e54875d0d1@linux-m68k.org>
+ <20261205082807.1348564-1-graeme.harker@gmail.com>
+Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and ndelay()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sat, 7 Nov 2026 at 00:31, Thorsten Blum <blum@kernel.org> wrote:
-> strcpy() has been deprecated [1] because it performs no bounds checking
-> on the destination buffer, which can lead to buffer overflows.
->
-> While the current code works correctly, replace strcpy() with strscpy()
-> to bound the copy to the size of the switches buffer.
->
-> Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
+Hi Graeme,
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5.
+On Sat, Dec 5, 2026, at 09:28, Graeme Harker wrote:
+> Finn has measured the patch on his LC 630 (thanks again, Finn) and has
+> left the remaining choice to you, so here is what I would like to send
+> as v2, if you are happy with it.
+>
+> His numbers bear out the udelay() half: every udelay() is longer than
+> before and close to what was asked, the remaining 2% shortfall with
+> interrupts off being calibrate_delay(), which this patch does not touch.
+>
+> For ndelay(), the patch is faster than the old code from 100 ns to 4 us
+> (1.17 against 2.49 us at 100 ns, 5.63 against 6.07 us at 4 us), and
+> never short, but it has one real flaw: the constant 5 that I copied from
+> x86 is 16.4% more than 2^32 / 10^9, so long ndelay()s run about 16% long
+> (46.9 against 39.2 us at 40 us). With his loops_per_jiffy of 107776 the
+> patch's formula predicts 46.6 us there.
+
+Taking longer than requested is fine; returning too early is much worse.
+Simplicity (and similarity to other architectures) is IMO more important.
+
+> For v2 I would keep udelay() as it is and change only the ndelay()
+> constant, using shifts so that it adds no multiply:
+>
+> 	static inline void ndelay(unsigned long nsec)
+> 	{
+> 		/* 4 + 1/4 + 1/32 + 1/64 = 4.296875, close to 2^32 / 10^9 */
+> 		__xdelay(nsec * 4 + (nsec >> 2) + (nsec >> 5) + (nsec >> 6));
+> 	}
+>
+> That is 0.044% over 2^32 / 10^9 rather than 16.4%. The shifts truncate,
+> so a very short ndelay() can ask for a fraction of a loop less than the
+> exact figure, under a nanosecond; __delay()'s extra loop covers that.
+> I have checked the loop counts on the host against the exact figure for
+> loops_per_jiffy of 17792 (my 68030), 107776 (Finn's LC040) and
+> 170000000. As before, ndelay() is good up to about 250 ms, where
+> xloops * 4 overflows.
+>
+> Short ndelay()s still pay for the 64-bit multiply in __xdelay(): on the
+> LC040 ndelay(20) went from 0.40 to 0.61 us. If you would rather avoid
+> that, the other choice is to drop the ndelay() change altogether and
+> send v2 as a udelay() fix only.
+
+Avoiding 64-bit multiplication in short loops is definitely a good
+thing on m68k.
 
 Gr{oetje,eeting}s,
 
-                        Geert
+                                                Geert
 
--- 
+--
 Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
 In personal conversations with technical people, I call myself a hacker. But
 when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+                                                            -- Linus Torvalds
