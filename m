@@ -1,80 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796502547;
-	b=gap3sk5x1A3ZFcXTkWxJYVJQIresdGBaATMVwbuj/YPNYlCdT2AYK4wb4gnuZJnhkvmb
-	 i41wnXKTmbmyaNqM6ec8veU6VdGIwjGxubi4/gBoK0cF2Trkr25ypgun0nInGDpZjfwHx
-	 BTyDJgBoRNX88ZrOhZsoP82nVeLRs+WuCLn+QALzZtO3xmby+mbovhG3KR+BtRwF5NapZ
-	 4T9tNkAYkfUFs+Sw5z0HmRBx6W5jXE0j1RN5ZDU2bWL61LSRDHKCcLE6AzJvse5Oh+orS
-	 g8HntQvlIxe3EAhPhKA0SUZOZ/rpeoRolz5i7nSoF7ZrKN08Z4qVZ+23zPwGkXELvGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502547;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
-	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=gS+Swzf7BAbDeOfNsPlZ8foydsy2JdCI6jh6+yzaSbM=;
-	b=0VXaafv/WAbpwZnaG1dTLoY/UsHA9iTYUUDNQ+0vXYPX7tnacdqW6ZePbLAHmfEYKEyx
-	 K/TxyiGCRlkEVxiSWTA25eass3LvuJfOyub8DJYBflkFn739MGJo96voiPby7j+76+1W8
-	 9B9YNQzdecVwjteq/EmxRQc5KL7Sn0A9GNKaEsCcWDlXDNCmagRCoyR7TsnsWMnfc9Vhj
-	 iK5J0lgqaTnxj7ZdQBPZ3QInyt5CmKTJ0t0rbIrCfBMtoWhmv4DHA9TG+pByl+nrU00nq
-	 VA0CiD79T9edKqRbCII/EA0AAraKVVDqtQ0UdTRL0clnRheBLAiXlKMNkVA6xG/rLqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f3R2U/5q";
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796521607;
+	b=eMC8Mtr15GPTVaGcO9GciwM4Dqu3NTU5fY6+TZllg9KZSBGqzhjwUvqXlU1JBOLsL12e
+	 UL/rGfonq8koZU7iJ4mK0edVj5PpeyrYSMfvqUdrm6LgEwG+U4G8Js4byWXiGNHelu701
+	 FahLJo/Rw83no40Z5Kb6JWHwvgalGVmDIgFy3Qmap82TvKepWszOYKufBzkDHP+uiTrZa
+	 S+t5YbP+U0Y50aYkr7W2Z3FOOo+ScA+QovU2lNzDIs5durHkaIntRw7bv2W3IYwyEkCvw
+	 PEqsez+s4sggBGjX0C+hPB2zec87ueK9CzvsIiP9i8QzKKgNUc53XsQ4D3TEz7QHwHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=HRaxYD9kmqTYLKNY099HYDgnGFOcMYL6/cCK6sx7tgo=;
+	b=B/b8tcZNp3evjPmguZ5mNCXQWddJVTHlmDMGaQwEdjaRbKawI4EXShOK5JuXgWOAntdj
+	 TJJjvGH36l6OpbnllZC9MmiHpCAnf4pX+ES91yiI5HbHxpA325u0QM7dDPwJYuT2zLrFo
+	 dZcBBdnuIMUVOBKtnIWe0ofST8tYvg6OhefpJy8fH+fByXkCPd7mZDkc5veZTcHSZkKdA
+	 3KpJpotDIBD3uWrFCtU5E+QcrfL/tDk87TfgXoVeLy3SW6GaMKqOogeAaSapvWgtxElip
+	 R1NQwxn9+4UrTmpX/QRZYLhq7cxq2n3tWD93lPEeBeg2Fw55210MMzQqura6abGv/Zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=EfxRyXQK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2692A606A333
-	for <linux-m68k@lists.linux-m68k.org>; Sat,  5 Dec 2026 20:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2692A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412B5606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 01:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3R2U/5q
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9FD5D40EFC;
-	Sat,  5 Dec 2026 20:29:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4D51F00936;
-	Sat,  5 Dec 2026 20:29:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796502546;
-	bh=gS+Swzf7BAbDeOfNsPlZ8foydsy2JdCI6jh6+yzaSbM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f3R2U/5que7s4rTu5wRzwDJg9vMgcCfGhzVjLYaMltes6SRxMsWKLANKlxv/5bB93
-	 KkAa9LKhTzeMUFjM+IrLErD2amgxXXcnu46piMWarEglWQRxXYtEg2IYwMK8W8OlbJ
-	 U80aLEqHZgPYJ2RPqD0uTRfSGydKLbpspjWCRk1+d1zkGc/S9XoP3rVCGlUGY7BQnO
-	 MtsDmlur3YCzeBxKTF7dUsXR9SphR7/aDyOHfd7P6Rfd1I2fWfJiW+dB0TdixPrQdx
-	 /DVh5jtqeoTWUhxmPbyM7wbTqVLpNFCFHEpWaW2rKyeV/kWQj13hhtS1vJNeNmmfjN
-	 XZpHEgQEDHA7g==
-Message-ID: <sashiko-outbox-251888@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/7] modpost: emit module descriptors as assembly
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
- Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
- Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, "Geert
- Uytterhoeven" <geert@linux-m68k.org>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
- Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Josh
- Poimboeuf" <jpoimboe@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
- Cook" <kees@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
- <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 20:29:05 +0000
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=EfxRyXQK
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3726722c88.1
+        for <linux-m68k@lists.linux-m68k.org>; Sat, 05 Dec 2026 17:46:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796521605; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mNOxt1bF82yuKkGjaG3KRHQarEBKV4dnUZ8tClrjoi7N5rE7mZU0+4iQE1CoDNhiFN
+         sgTV1/6ptC5v+2zXZHD2V60uK/K5eThwW+fATh9eWueUUijqE3bHInj4lWRa+x/HoB9J
+         SGFy7G0Z0St0y84n4qV+MfA5MQxz1f7obSOqkaZD4g8p5MJ4O6bZ3yKfIEnvRsyDESdG
+         iHB4FFYzwHyRIj1+I1VZu2pb4xyjd1JwGQP4Eo/kaQ3ygafmjcFiQlsWIgQgjcXUhZj5
+         iNtw0YFP4/ryMR/HK5fXJbGNMEuBuewA5M1ozfWeDZkm/KAW7Oh7MBfyu7CIcaKxtxWi
+         aYpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=HRaxYD9kmqTYLKNY099HYDgnGFOcMYL6/cCK6sx7tgo=;
+        fh=k6wzAqFZ1aFgB7KIKHjSIz3kHW6kSa2nOFuYhH6fufg=;
+        b=rGp7uHz3rZfW3sJUCIPFM3sTQEEfXu9shKJbcAyiXTbHt/lG6iw7owd+NXtUxGW8sL
+         Kb49UGwEHlw8t9M2NHb4jSLzBEmHB9eD3mDd2L7fiEz2A52bB3m4mVveoECdpJNAf57G
+         EQeiun1TrE1roSByPPSmYgZy0U0+ioYBwECi4/eRUJZddAiMHGuhliIMjMas2VAYr8sO
+         FNj/awY0EDpj7i52gAkZZ0WxZA/LtAT8NLmJfQ5BfBXn6c9FUcmeItuotm7VT2zGYlSY
+         jqIvEn02Q/JjDBsJ9x2NiOtgPvVdAV12pB3L2XjkfPXC/ZO6V4MCZmWqAxwNT4PW1EH9
+         BVsw==;
+        darn=lists.linux-m68k.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1796521605; x=1797126405; darn=lists.linux-m68k.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HRaxYD9kmqTYLKNY099HYDgnGFOcMYL6/cCK6sx7tgo=;
+        b=EfxRyXQK6lR+bSWKTaVAQ9e2COOAfguQtjo1TqjqijaazOYW46xoKgdrbJXpiifSMI
+         I0bVKApbO/CTPnOaIEp14IoaZO4x//NtO7lbyy4OK4WsLXNqdU8PYrV3ZeSs4Zi81GDy
+         hdQ7DAJdEeoZTGaO/rnzti2n0y6/sTXX4jc5o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796521605; x=1797126405;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HRaxYD9kmqTYLKNY099HYDgnGFOcMYL6/cCK6sx7tgo=;
+        b=CNrij2yItoIqSd6frWJTZCNGyWdVz2qMSdeT3n5t6R8zHMZWsrqh9+6N18lXyAXQ3+
+         9ZmLcK/cBO/v1Gakj9OCxKtONsd8qhdFFw7DGWHZfh2qQf4psgvq4qNydUiJXgMikujg
+         f/tfIDz/XIYyNLE0bQB1OJKrBQOoAT18odLhsywmcUZtBbbw/MrGp417IGtkvX+bGfM6
+         JwlPPzF6hTSFEhtMDzvbRExY6/vEv/ax7Q5U16kUHbGEiJHLKQQMjfdLGNWutzTqkkY5
+         7xADbAuKM3qrKZ9WQ125KPJYOE6yOFa8nMiX7XspFXJOYWS/Wqzade+9xH32M7uFOQ5E
+         xDKw==
+X-Forwarded-Encrypted: i=1; AL+hErEhrkoE+9JIausTi/b5+42tdrHUXUy5EG5NoWdfQKhEWX2raeF8rbnXS4ER/f9zjPq98H5Mp4pk+NeY@lists.linux-m68k.org
+X-Gm-Message-State: APuU4Z9v2QzcuwWlAt09TSACjD3a6LbRhXkkThq3xtQvCEGmVrji9FJN
+	i6HLOVwF0XxZq5J5zoNdTHWayN2ekSvc4qJIDraNolL2ZUshkafbV/BZKXQbZCbmqKR/zgDnNyV
+	CMWzxsT9aZjxdhAjIY2fZotTdNPGrWavZciHuie5RFw==
+X-Gm-Gg: AZFdTZe3QeaJg45/jI51COBXy6Y/s5/OMwXDifFp/whXEjg5BfKcBLOclPkXZufMrmN
+	FPpcAb/wSxPMJqMmwx+FhDTn9pCRpm8e4JRhR4MGJvhML2RtxQgL/ROOoP2s/zj9srDR8zrfPeK
+	nZamp2uSYGx4i4JSs4XxG6+0FBAollfQ9a72ygyaWmmvuOZL1oWrfdlslKGFDjVayNEcRaOrCdR
+	Nvet3MAMKak3ZNBgW2qeR7l4X8USdbyR49rSe/bPIADUOyXy4xbG/7JKm+YybthXjO4L53Mqpgq
+	W69tB0pKtDhwRmwy2F8cztsjlG8GUF3Algf9eH7n13cA0tGlHz6rzabuRSwwTLSwQrUUumjuPos
+	dIbSlwsXrAIVHVmV3iSl8gy3HzcttUHH3ddPL4SOPqJU14Sw03clvjevl2IM=
+X-Received: by 2002:a05:7022:281:20b0:1a7:e1c6:6f33 with SMTP id
+ a92af1059eb24-1b5e66455b0mr874779c88.30.1796521605237; Sat, 05 Dec 2026
+ 17:46:45 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -83,136 +99,26 @@ List-Subscribe: <mailto:linux-m68k+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <88e752e0bca92c7b65533cc1b334052dd272f8ef.1790842086.git.fthain@linux-m68k.org>
+In-Reply-To: <88e752e0bca92c7b65533cc1b334052dd272f8ef.1790842086.git.fthain@linux-m68k.org>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Sun, 6 Dec 2026 10:46:34 +0900
+X-Gm-Features: Aa3M54pl2Rqr7jybsV-8gYRcLL7650jm8kazr4scnO92pzzjZKljpt_EqkEyBkw
+Message-ID: <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
+Subject: Re: [PATCH RESEND] m68k: Handle put_user faults more carefully
+To: Finn Thain <fthain@linux-m68k.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] modpost: overlong module name triggers fatal() abort in
-  add_asm_this_module()
-- [Low] cpupower: debug kernel Makefile clean target omits *.mod.S files
-- [Low] modpost: buf_escaped() invokes buf_printf() per character
---
+Hi Finn,
 
-commit 7d565296db2d42a69262e66c5af6b91f8029de16
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+On Thu, 1 Oct 2026 at 18:10, Finn Thain <fthain@linux-m68k.org> wrote:
+>
+> Running 'stress-ng --sysbadaddr -1' on my MC68040 system immediately
+> produces an oops:
+>
 
-modpost: emit module descriptors as assembly
-
-This commit changes modpost to emit <module>.mod.S assembly files instead of
-<module>.mod.c files, deriving structure layouts from a new
-scripts/mod/module-offsets.h header.  It also updates Kbuild, .gitignore,
-clean rules, and scripts/tags.sh for the new .mod.S files.
-
-> diff --git a/Makefile b/Makefile
-> index 809ae80d5d70a..b41f613e42e40 100644
-> --- a/Makefile
-> +++ b/Makefile
-
-[ ... ]
-
-> @@ -2259,7 +2259,7 @@ clean: $(clean-dirs)
->  		-o -name '*.dt.yaml' -o -name 'dtbs-list' \
->  		-o -name '*.dwo' -o -name '*.lst' \
->  		-o -name '*.su' -o -name '*.mod' \
-> -		-o -name '.*.d' -o -name '.*.tmp' -o -name '*.mod.c' \
-> +		-o -name '.*.d' -o -name '.*.tmp' -o -name '*.mod.c' -o -name '*.mod.S=
-' \
->  		-o -name '*.lex.c' -o -name '*.tab.[ch]' \
->  		-o -name '*.asn1.[ch]' \
->  		-o -name '*.symtypes' -o -name 'modules.order' \
-
-[Severity: Low]
-Should the clean target in tools/power/cpupower/debug/kernel/Makefile also
-remove *.mod.S?
-
-That Makefile builds an external module via Kbuild but runs its own rm
-command on clean (deleting *.mod.c without *.mod.S), so make clean will
-leave cpufreq-test_tsc.mod.S behind.
-
-[ ... ]
-
-> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-> index b23b2bd727a81..7d908bfcd002b 100644
-> --- a/scripts/mod/modpost.c
-> +++ b/scripts/mod/modpost.c
-
-[ ... ]
-
-> +/* Append the body of an assembler string literal, escaped as needed. */
-> +static void buf_escaped(struct buffer *buf, const char *str)
->  {
-> -	struct buffer buf =3D { };
-> -	struct module_alias *alias, *next;
-> -	char fname[PATH_MAX];
-> -	int ret;
-> +	unsigned char chr;
-> =20
-> -	add_header(&buf, mod);
-> -	add_exported_symbols(&buf, mod);
-> -	add_versions(&buf, mod);
-> -	add_extended_versions(&buf, mod);
-> -	add_depends(&buf, mod);
-> +	while ((chr =3D *str++)) {
-> +		if (chr =3D=3D '"' || chr =3D=3D '\\')
-> +			buf_printf(buf, "\\%c", chr);
-> +		else if (isprint(chr))
-> +			buf_printf(buf, "%c", chr);
-> +		else
-> +			buf_printf(buf, "\\%03o", chr);
-> +	}
-> +}
-
-[Severity: Low]
-Can buf_escaped() batch contiguous printable runs with buf_write() instead
-of calling buf_printf() per byte?
-
-buf_printf() is a non-static variadic helper that runs vsnprintf() on every
-call.  Because add_asm_aliases(), add_asm_ksymtab(), and
-add_asm_extended_versions() route every alias and symbol string through
-buf_escaped(), an allmodconfig build incurs millions of single-byte calls.
-
-[ ... ]
-
-> +/* Zero fill up to the offset. */
-> +static void asm_skip_to(struct buffer *buf, unsigned int *pos,
-> +			unsigned int offset)
-> +{
-> +	if (offset < *pos)
-> +		fatal("__this_module field at offset %u overlaps the previous one\n",
-> +		      offset);
-> +	if (offset > *pos)
-> +		buf_printf(buf, "\t.skip %u\n", offset - *pos);
-> +
-> +	*pos =3D offset;
-> +}
-
-[ ... ]
-
-> +/* Emit one field of __this_module, returning its size. */
-> +static unsigned int add_asm_this_module_field(struct buffer *buf,
-> +					      const struct this_module_field *field)
-> +{
-> +	if (field->is_name) {
-> +		buf_printf(buf, "\t.ascii \"%s\"\n", field->value);
-> +		return strlen(field->value);
-> +	}
-> +
-> +	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s\n", field->value);
-> +	return MOD_SIZEOF_LONG;
-> +}
-
-[Severity: Low]
-Can an overlong module name abort modpost via fatal() in asm_skip_to()
-instead of letting check_modname_len()'s mod_error() stay non-fatal?
-
-When a module basename is too long, check_modname_len() records a non-fatal
-mod_error() so modpost can report remaining diagnostics, but main() still
-calls write_mod_S_file().  add_asm_this_module_field() emits the unbounded
-name and returns its full strlen(), pushing pos past the next field offset.
-
-asm_skip_to() then exits immediately with a misleading field-overlap fatal
-error (and skips checking any later modules).  Clamping or skipping the name
-when it is >=3D MOD_NAME_LEN would preserve the non-fatal behavior.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-build-spee=
-dup-v7-0-19a89034d8d1@kernel.org?part=3D4
+Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
+(040), Eltec E17 (2 x 040), Amiga 4000 (060)
