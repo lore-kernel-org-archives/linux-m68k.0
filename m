@@ -1,70 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586169;
-	b=03V68xVyxAA+VM4l4WXK60eWYnwORGypd9PLCdu9EvqPiKzxvYHJcvFM9F6lpRPj5yO+
-	 saVZTbve/mrf+7sm64iyKvifeDyZ0ZlKViPIlqc3EWDT9A1rWl5yJH14R7RrtHlAcXkdt
-	 2HbAyf9HOnMcBwT6/juA1hjefyyQchDP0m4/UkKidhQatSAO+4ywGgrMdHm/OZMTqSrwh
-	 GpuqG4XhBDHHz29AAEDDupoRQyoaPWhOtIWM10WU6+LjJVcYyLXK2SPqMyvtNbyKD4Hur
-	 guCqU1BPI5LrUspeokSVS1YxpU3iHNKBLwOH8RPEK3b/eqr7XlTrC8AJtMmjqHTI4EA==
+	t=1796586232;
+	b=rPUNvVflIcIWcYGRKMR4Oe/Ntex8Q83pICpn0foEKGqsek7tNd6XJLn+yJWyOxb6SgPd
+	 /T5YryBJHzCeAeaBtYDdP/HVEjlc6wBFFMNI+0cELcHvdA/c+f8DSQaeVFxsutUwMOIgG
+	 tOqXxuOHfrTAzNEgUN17DtaI6bjkrm78KXvUumZg+hTR1+wM4Kj/CjxecahZ1dpxi50W4
+	 ON59b/lLNNdsNOgbqj+a5OXwxLn19/wewUlg2yTYpOTWmjRpCRv7lnmsDzIkugg54mEMv
+	 c78APPcwsIqAHP4ocT+Rb8265aBQCSKVq8Sp/HEviUHzaTJ+uqDmpq+Y1syQ3iUn45Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586169;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=84NaO/Bpg8Up8LqgMZODODq8XmMgHXNeMycPpKHKmSI=;
-	b=AdnPj4dFHPRGq/2WJjHMmOU7lZpII6uZGRBux0O6cxwNj0YFoU1n0h7AX7jx3wk2Q8FO
-	 CAk9Khx7+04YjqUqMbe++OlcVc3J8/2kQf54yKb2uVtvbF/0OYR2OFdra+bBQmGfVtjv0
-	 w0n9b5QTtNR+pzOhuwdoJFbnI/eKWDolapCLqCLpzLWpbgBJ03MwBiI7Az88jYTaQfhdh
-	 iPuN9AKM6It+7iDxT6LU+H7c137oVvV7dbdSd/GbnB8rcyWx/cToVAjyZW7HaExQcUp7E
-	 N5KpDOxU7Aj9VpbkcgFe/esowiw7PEI+48TnP7fHtHD/ucE+B25zQj2VfJxc7VQkp9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586232;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=NGuLqfS7ZDGHgL6v9VU9TG0exAi5KUo2DnZtwvVQTME=;
+	b=tfDhMD9HNO3cmcIkugPzMspsxtQREQTxykej6kd1tYlU1OSG0dG6hZpsWn3ybnziVRei
+	 qnk2qVA2ANA+4yNSN7L91EPLmj057Ow7qvZpKJZUZaSHcFHxl77cgvfCt45SO7EcmyZWB
+	 VRZKW5PSg8q7JStDz7Up+V3jpkdwBNhn+LxoAlyj4DrL4pjvtiYU9+jv2Cv77SXfkRYRd
+	 1FIsNv7204h5fxzKWvQsG7+2R9c4D1wyRHQgNeVZ7eDK/mhnXFeyrC1i6Bj1heCPzFc2e
+	 k7GbSKIlSIn7amClCRRcz0q1xfjOyQ79AS4ncwrJ6dG79UOYjnHQIpUndkWNhnm7pRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf3ydpb;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.45
+Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0BBC4606A330
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBC4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf3ydpb
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 43ED243707;
-	Sun,  6 Dec 2026 19:42:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9AEFF1F0092B;
-	Sun,  6 Dec 2026 19:42:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586168;
-	bh=84NaO/Bpg8Up8LqgMZODODq8XmMgHXNeMycPpKHKmSI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mmf3ydpbd3OMpUMDnvBOMVfh6xrwfKYELjx9Q5/9m/OhRN0oyp3h+Qn4XXM2kH117
-	 CgIzf/w/cL7XlXuyk0E/5wDh2pIVZE5xoN0kiJcITB5sxhexeBV0tsWU4y3o1EinqB
-	 lLtJPz+Vee4CVkGWlslpY9BDf/uUaxUtkSkqxrJmyFKf7YDcMhS2oQ+lHOdJJQeQt2
-	 AzQYnna2th7lcl79VZpQkNs98tkIkD/KbQfj7FZFxEN1nFFSCQ6TtTmdA4hkfdGRHg
-	 cSsOG9cLfxvbA3CoCr6vuh2CDggqIczwgpf696udJIFkgtlIteKe6QZNg86yatK8WJ
-	 Z9kL4rys7hguA==
-Date: Sun, 6 Dec 2026 20:23:20 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-Message-ID: <axW2KJXo72cUJMh6@levanger>
-Mail-Followup-To: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>
-References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
- <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA7B606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 19:43:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA7B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-9906034086cso571653241.1
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:43:51 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796586231; x=1797191031;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NGuLqfS7ZDGHgL6v9VU9TG0exAi5KUo2DnZtwvVQTME=;
+        b=hhq+qqjA3mBIYnWtp2QRDsfWHbeqSnxeV2NLcsAhZvk2zu33AwQt+ZsLXYuIs3HjhI
+         xneeQsGXpInue9fJM1yC3qu5CGVx6d+LXWQ8rSJCfHClAqeg9VEB66PdGkoOywhPk+C8
+         pXpeaRDxKMJCS7wUurN/1qa/sy4JnjbeMmtfoI6ady87Izr2MqYPmEg4aijpZgHg0sfg
+         gpogsZGJTBEZf4wAG0MbrlAQWjDw5UEnnakJmaHCdQ/HtTl/wrZc6uilxoV/ocZrCK8V
+         f/okmB7m0jiIrIEXi+YilFY/KV5eF6p0NhcxIHiSfhJTum4MlMfnwTsbrdPIA3rGzbn0
+         g9Gw==
+X-Gm-Message-State: AB4q+uEOs6rzG/K1wnf/imCVzgcUWPA1Oy9orhS/SKcWVZMjLQBInuxb
+	VANzh7bGZjrDWF5CDx/zJKPiT0EOglfGqryS1zomeMWq9pZutCq2y8E8oqBKl5Pa
+X-Gm-Gg: AZFdTZfZaE/qwKSnhdwttssAJpqgvatVBLHuyyPGeXgIYxxv1QznUgntEQrokUPQ9ge
+	lej13ZetfJpvRO2exoD22zOgCY2M0XvYd40w6fIHE4wQ/TrEeNNVEGjvLx0m3/xMVw5isCyaKDS
+	XBh70W2ugzjsE6nnc9RLUeXxt06C/CrOns+DofIuaL5nt7yFOgKiNYXb8P5m3Ia1V/fgbEAbVTW
+	3oXCGLNZKTrIEDZgzREVKMUkoFqxrVhW+X7/e8xHJzg3JDOlrolwMG+m/3jOiY93TB7DKtOtCyo
+	LnSjtRIPd68pDyrXmImC5SsAOm2R9YAnHJUCT74FjeF5z4H5mVsgCDFx7oVqn0Q3HUCxp1HMoRo
+	hvwrAJ7QMMW1rBIz/f+RbolpfNaHonV6mvhgIESESLjovy4UWBTJl2Ha40Utl3ZYX3W3O3Dlwjg
+	YlQUE/ZJ02BDmoyomEXFItH5DbiXfeheWs8WJviWnS2t2JTeA7QBmFkHbdvCSK1Uf/pr7aL+Kkf
+	C5VNP/2G+rBHGSNArMmYGsi80zHSSKZ98G140nHeEXL+NSvxG+Jz5fL4Xv4ojlYVPjmon0HSeeV
+	Z9cKY6vMJwGnULHtnVeTyM3uOWXVRhAow+iRluT9vJSdyJSs4WFvnmBGaoOTeeodAg==
+X-Received: by 2002:a05:6102:a47:b0:7d6:e716:8e05 with SMTP id ada2fe7eead31-7daec54683bmr7343867137.5.1796586230843;
+        Sun, 06 Dec 2026 11:43:50 -0800 (PST)
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com. [209.85.217.47])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dd2de9sm4052801241.12.2026.12.06.11.43.50
+        for <linux-m68k@lists.linux-m68k.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 11:43:50 -0800 (PST)
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7cc3eb09dd2so707525137.2
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 11:43:50 -0800 (PST)
+X-Received: by 2002:a05:6102:290c:b0:7a1:f980:e934 with SMTP id
+ ada2fe7eead31-7daec773610mr6507155137.16.1796586230506; Sun, 06 Dec 2026
+ 11:43:50 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -74,58 +77,52 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="XSrGQ1/wOrmLlZdS"
-Content-Disposition: inline
-In-Reply-To: <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
+References: <20261113143731.167962-1-graeme.harker@gmail.com>
+In-Reply-To: <20261113143731.167962-1-graeme.harker@gmail.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 20:43:39 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdX5apA51+C5NxPHSBA4e+iQzoky38y7o8jrohkgSxVRrA@mail.gmail.com>
+X-Gm-Features: Aa3M54qxCjrPcEqMndZHOgzXv4xnARdgNjW4cfOJJb1zDIhd6L-K8wqUDSpxJXY
+Message-ID: <CAMuHMdX5apA51+C5NxPHSBA4e+iQzoky38y7o8jrohkgSxVRrA@mail.gmail.com>
+Subject: Re: [PATCH] m68k: irq: Fix irq numbering in m68k_setup_user_interrupt()
+To: Graeme Harker <graeme.harker@gmail.com>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
+	tsbogend@alpha.franken.de
+Content-Type: text/plain; charset="UTF-8"
 
+On Fri, 13 Nov 2026 at 15:37, Graeme Harker <graeme.harker@gmail.com> wrote:
+> m68k_setup_user_interrupt() is meant to set up the user vector
+> interrupts IRQ_USER to IRQ_USER + cnt - 1, as its BUG_ON() check
+> assumes.  Since the change to irq_set_chip_and_handler(), however, it
+> sets up interrupts 0 to cnt - 1 instead, having lost the IRQ_USER
+> offset on the way.
+>
+> The VME boards pass a count of 192, so the user vector interrupts they
+> use are still covered.  Sun-3 passes 128 but requests IRQ_USER + 127,
+> interrupt 135, which has been left without a chip, so its vec255
+> handler has failed to register ever since.  All of them have also had
+> user_irq_chip put on the autovector interrupts 1 to 7.  A machine with
+> only a few user vectors, such as one with a single vectored interrupt
+> source and cnt = 1, is left with its interrupt on handle_bad_irq().
+>
+> Restore the offset.  Only tested on a machine that calls this with
+> cnt = 1; the VME, Sun-3, Atari and Apollo callers have not been
+> tested.
+>
+> Fixes: 378f7ca6aa22 ("m68k/irq: Vector ints need a valid interrupt handler")
+> Signed-off-by: Graeme Harker <graeme.harker@gmail.com>
+> Assisted-by: Claude:claude-opus-5.5
 
---XSrGQ1/wOrmLlZdS
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will queue in the m68k tree for v7.5.
 
-On Sun, Dec 06, 2026 at 07:38:26PM +0100, Geert Uytterhoeven wrote:
-> On Fri, Dec 4, 2026, at 16:59, Nicolas Schier wrote:
-> > Use target specific temporary files in possibly concurrently run
-> > targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
-> > breakage.
-> >
-> > A later beautification may provide a central cmd_strip macro in
-> > scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
-> > here.
-> >
-> > Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
-> > Reported-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-> > Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
-> > Signed-off-by: Nicolas Schier <n.schier@fritz.com>
->=20
-> Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-> i.e. will queue in the m68k tree for v7.5, with the Fixes-tag corrected.
+Gr{oetje,eeting}s,
 
-Thanks!
+                        Geert
 
---=20
-Nicolas
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
---XSrGQ1/wOrmLlZdS
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsVtigACgkQB1IKcBYm
-Emkd5xAA7hBQcIi6CKgLSiapnKGTjrmRRvR36EdYD5hYA5XyOKO7Mv8aXCLQva01
-nAchNMOJf7TDc9gg9udZXttRtx6iUj0n1F6Gu6ZWvvOUHmJON+LAgorsZq4X6nfB
-9fFZCeBTIDfIBDum6hPfhpqeQqhw3U/WxLWUaRDBnmPlM972MMYk9QcgaMbfJbhN
-PGj1aptlIb1MZFDRVxKdwl/331YbfcdYQUXG5ibqb0Tcm7Qwgxw1AA5aXTGpuB3x
-/Bz8sIy/n60vunl/RzHMvsTNeHb7PQAGixNnQja84OXNyV03x8Sv0BpGuoNSMv0f
-5rY1FNXpviFO7W9ZlYJi3HK302ZJiRP7jp3i/aov5FtkH7Bbbb/lXwHWFK2xBjlI
-iFmiFrHlSy0au9NwtTyYCiUyjb++w2aBVVIeMPTPnImSVZXoML9soQpwDwHw6QZL
-/MwEV9ISmMi9U4EpNGGrnBYZCWu7iJgJZSSsR+sSaAAdkhx5pjYO0T/aNozqdwOe
-mqqaN0QhaD3j9dyA8gwF5EYq3dF2U9URvEuSDf/trZYLr8ZusLL899gqyd+0ZVfR
-ogKW7Us4WQ+UgVzzYSYVDFN82RjBnPjEKQvt+For2EgzMknDZfpNlHWJbiwJMfoB
-78QUprabeDh4RGDThFAUsRvz2N6V/M0Xc6hQXERK7WiB/TVr99o=
-=lSGH
------END PGP SIGNATURE-----
-
---XSrGQ1/wOrmLlZdS--
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
