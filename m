@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582334;
-	b=nnIe8NRP4CNr4YwaivhJZbmdoozlxhDyXbCu82kkpSkWfoK4E84ek3R5QiaKuh3RITC5
-	 OGPC2UacJ5qFiIvVj07H4PhEQynuQ/u4qsdzR8+wEzpITr9zIwnnx5g8IXZuiWdqgY8ho
-	 iJJ/Xu2f2pynblvu8/l1SHankSv849C96EBYSKDF8C+PC+1obDjBVHbgXqkaA1m+R+q+P
-	 ad+TyojM9X+sZN0ODcIOuK+uMxVvYewbnfce8FcgBrJauZL+mRBbrg64KywFC4QN8M52/
-	 k4M0tJw2+jPpYBRbtvCqm81PgYUDvth1K0I+6gsOLGMdzzcryKMyBPPfgqKkTcWxi9w==
+	t=1796582470;
+	b=d/pxNWdwiGWwmCkeEk5Efy1YHiquQfg5YPnC+Kv8/8YmPVoPDMr379agKLTbdsWj838x
+	 7API/Ee8yD+0p2fwGL6DuXMK+87kXN7TzoK7cpJyfHq8/GHTddsp8lF61T9XXqDrNDIIK
+	 g/Uf/BxCYW2EW8NcLGtBuwIqtnNvKxuzvFRCA4Q0oFAhKA6xcF8K9R9PJdZPZyfdeqezA
+	 P57tUVlAiqrF6gAgNjBO9D3/DG7CDniOzVkk9JPVN+UBmwGM2MkMyUTVIHjm/U2r2myxL
+	 Uq1uiVcF9U6IFV+fgxXi5spx+MFUpdjohYtsbTTKKdhHvpPC803ozzRi+1nbG0AP/Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582334;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=6KCNFEJBYyGdtYFMSzi6d1/me6rrpP+IpBmbbjgz+CU=;
-	b=FSfRVVcOTdPEqdREoyYS0nW6K5m9OMXuI7Ky4ILmR4Dsyg2JjcNtlZ3Xq/bWfi6D/BK/
-	 J5QKD2igP7WMjS+nnPIo8rp1WKF05mvzogfMt10iNAkss1eLenYPilUv8npgyw7yL7fji
-	 Hu28bIpy/ZI64PeiLRQ/qaPvY/akMfV6K2Dabbk9gtXZohRO1Go/zCZvqS5zCbWU209T6
-	 aTsCGyXk398Lpyi2IRWCIz81LLzkupQ3KoXwB/ouRG4Rc2i8p5isiqJm0ehBtvaA/vfEt
-	 Kxhpbe7Z+CoHjI6IrHG+OwY1TZI7fYVXtKrtuSBJGBwdfqDck6+kAQnOEYM2ikjJmdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582470;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=kpu3WKyNI6X7R//BZIv3zQUBT5OWdqSmfG/cSGB22hw=;
+	b=NaD+vTqCIH9GGzc35QWqx0D2PZ0ArUD3qHQBcwmOvSn59N9bgCm+gVlZGYyWtgvQ0y0U
+	 /qgo+BIFsovGWCQwskT5Z+qHR1+k9bkY1lktOAv9Nu5LbOqD1LlX4FxMy5clOXfrBGxQq
+	 lgjJeokJjnPyvJTb8LcLJbBbFIk+eJsLd6Dr8jK/k1m9cc29MeMWjmOpYm5d2u4emv+ji
+	 VyDazWsqRgQNaJxCRA1qMPpb/ZvA9BnKb9irrIDCkZg207ccnNdByEujGHW7RqM/G9NhW
+	 6snOf7mL4/4xANwC1lbQ0Z7fcSKwxsduvh8jiC7YpDN8UVnW/cvuDT5fmNfWzCnv8WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=icEa9MVP;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.171
+Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91899606A31F
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 18:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91899606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B164606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 18:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B164606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=icEa9MVP
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id E148313801FF;
-	Sun,  6 Dec 2026 13:38:51 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:38:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582331; x=
-	1796585931; bh=6KCNFEJBYyGdtYFMSzi6d1/me6rrpP+IpBmbbjgz+CU=; b=i
-	cEa9MVPJB/VoUqFVMZmP3Qi+6YTwJxj0ka3a7vZyrj0TPNZ4pjAjG9BT9d45S+a1
-	M1KTVoJXYzroMDOkp7gQAGgM4V/jIgRKI9eIZPUWCBe3iX6CCk3BpbOxFAxQ0SP4
-	D2LgZTLTCLUcdtX/eSacxfTnjaQ4gJettHKWPrO57hy09nFZPKR4NiSoXlWHPFTy
-	9PYQxS8cwruuvOAUvuet3C8bwz1vZh/QPPfodWEmbQTRzXHiS19G77AH33Tr2ls/
-	DtQpFhLXQN/bR49JPW8caWIuvCVBkZkxcqS4VQd2bA6negC175wicsBYrayoBX3H
-	K3JEeCVJt1dptjUB1flHg==
-X-ME-Sender: <xms:tqsVaz_k7Pmwz2HQi6zVImuk1GHTJOTaEaS08EVeoPJ94Z5BapVOtQ>
-    <xme:tqsVa6ickCYbbGcMIzSDuptLoALbrKBVaPXG8WY_I3WDZcrwSM29_o89UZLT-NpRr
-    DiFNDb9ufuqyHgYwIG5qE-Ripgd72xOJQMytwwZdYX-ymB5FXTh1hY>
-X-ME-Proxy-Cause: dmFkZTGv6QmNnZXZ3tgwdDRbPg0Xs8iDSSSX071I6yNGBOlkAuTEGJFZnGEE+3qSKpGxuz
-    Z0RNLcKcApqdAHMKb0vsDbbUnsN9bkcLidEC9uXTT8qnRSkrZef5064bRYj4od+ESlySwj
-    jjBcqp++5JmNxMlnqdUxbBPqt98QYsRm69P8z53Ps+EjskjalgcjZpSHbcW1iZp93xBsm7
-    PpRNtg3rYWdGTtSvLKNVSz8PziZU3fk8tXoJRlFWqSUTAjx60HuHcQpHA8jUcK6UDasoqf
-    fz3B0C9CJqNHmkK4QG5oE6C27qxRRKgs42TB5q5UcbmeB+/prVCLgfORKrCTXyOSdjvLN9
-    p+7RxUg9fDTqiBUBR429nx3pKtTYB1F6P4rhmtzebZd9JytxfRLhF24LrihZ7X/w0Q4Pw3
-    28xX+zR/neJT9pMAxu/Vy02MqLdr92Ki/dyJ4KK8QBKA+WWERRS8Q70B4caJjn9kqKL8sL
-    qALj6cWkNPkLvu3hT/HCVbqWO7l5MfElZQwc+6rifHQ3d6l+RPpE97CGB5hu4OvXvJS3TM
-    65HCQeaFnqM79tgvwAPSATKc+W806VtdvOZj9h4xStUHGUY2D5hKRwTGXEqfCpkk5vV9jW
-    nl1OFYrcfkqpbZTr7VTr8R1TndLWR1pVGjfg+QSIHT7jA0LleAK4wYroMzBg
-X-ME-Proxy: <xmx:uKsVawsHQ_Y-gOmV-4rSaQ9ZzHVALq4HW1p2tE3lHZvtFw1JTMLUIg>
-    <xmx:uKsVawDCtU1NpavvKZm6_R8LVSgk-x0zJKGwDLqP0yXAtCRloBJvpA>
-    <xmx:uKsVa_ZuzcG-ArpmhrNU4kRCUSwIIbQP6QBBPfxyRLDjfbmTK9i0Bw>
-    <xmx:uKsVazX4fcJh3Xp_0Abj5O0AVVuBS5zO4obsTs7gf9RUbinoZdd3tA>
-    <xmx:u6sVa2g8qaPwBjeoDAAFnBhfeej6TmDmYHA96pquHv0Ty65u0uv_zjJR>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 83262F8009C; Sun,  6 Dec 2026 13:38:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso1516288e0c.0
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 10:41:10 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796582469; x=1797187269;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kpu3WKyNI6X7R//BZIv3zQUBT5OWdqSmfG/cSGB22hw=;
+        b=VMAwzkWH2voLKBYanf6+NoS0kF3QkqZh8xeLcC4ahuaTBJ+mgFErxFEBy9URhHAnPv
+         dgcRgm23UGZU8xsdy8R8egxNESVaSM6VWi6ftMtB4wa6udwejaTsrjDgz2JCwGZGIjiD
+         C6rV5NoYrzKAlCP0z+RvT8ujqBW95KzMOBhCJHEsAHOeBzQ4O4vxKppucJ31AeL+AQoy
+         VEBfJdxh1PcmI4FaUXsPDO7HeGOvnQnyKkPed/gDczJDzqg+emXTxqFgvHxA4/+57M0W
+         +0KMFYtb8Y6uMEAsQ64u9wHuUv+YXEMwBfnC5aNLjz1slXVugemhENf+Y5vdDiUyW3bJ
+         iVTA==
+X-Forwarded-Encrypted: i=1; AL+hErExTFhQfkSRRy9AWigYMGmi7Et7QNX9Vth5YdRP4TlAc+yrx7nd+HzfuV/bFMpR7SXaHjngN062QFhF@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uFpRZd2EUT+N1QQN+JeU35lTVWm3xPL6xzFaQMShHd1QuGABJRK
+	2prsZuIE3TNaaittvv/BVfod1FsIsQ3wEFagE+DbCIxxMdVZkXQ7npJeC2GX6hJ2
+X-Gm-Gg: AZFdTZfGWlp8DNVNfGSiRwlDBIF0Ny9bdQEVubMG7VwaxBRBS5jdVZC+rfULPs8/XOp
+	+NtiKcQ2Z5uvk8umpHMvx/xhc9kTV5I3j5fbi3bzfceWwkH4x0uTYdi1KP4r1MJGfYHnUiwgUlL
+	yl669DwIPH7eouB9NF47i5d/+Hwsl18cfo1yNuxxepPoUlwyAOygT9OdKhAlNor2L5Pm8QlzcHj
+	rOCBnLPeTI4yqvljvybsgyF+mIzqDI3XMsbi/iNfuGVOR0NoRUHk2W7KDQT4lm2RdKRVOrhnT4U
+	SP7yaAlK6JAuq/5fE5nHNVB5cglOpkRY9rsfEl311dUCBA+cH8BgdE2Qsv/LfaICVpuhreQGSbM
+	C+S7mLOyu9brWKk1h35FXo9MFzuszEGq7zZPZXlmig1K183XR3WVpZDRggvE3eu6PPiayx20sDF
+	sZzMhn0AvW36/KSw7WdwnISa7yIpiiw39P1LBBjCkk7LG15kKwuYNXOFS/2LWaXAIcwx+CLXRGC
+	d+IYJ+6pP4cFnTYIPv/kEebiwPPSHWRFo0HtljU+ELbJiNGsQfPXinaALEChZiVesLM2nufsDdY
+	kK+7K2wVZiYbII+RbloVUY9sfYZPOnNzWBMwMtYN58RfDlKgzwknpmgGMTRHlOqutyZIym7l7RI
+	P4IhXJ+5y2mo=
+X-Received: by 2002:a05:6122:4d81:b0:5f0:1b49:dfb2 with SMTP id 71dfb90a1353d-5f01cfa71d9mr7923035e0c.8.1796582469084;
+        Sun, 06 Dec 2026 10:41:09 -0800 (PST)
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com. [209.85.217.47])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d50987dsm5221503e0c.15.2026.12.06.10.41.08
+        for <linux-m68k@lists.linux-m68k.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 10:41:08 -0800 (PST)
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7a6e560f580so1812609137.1
+        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 10:41:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9CCs2YGoM8nzEt+1aSes4dXvc2DNXQlB3Ix0rX6T69PBnUKYlVSORlCOEnZUuO7YzIdyoKWmYtyTO@lists.linux-m68k.org
+X-Received: by 2002:a05:6102:4408:b0:7cc:2712:caf2 with SMTP id
+ ada2fe7eead31-7daec7ed319mr7127107137.23.1796582468773; Sun, 06 Dec 2026
+ 10:41:08 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -83,51 +81,45 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUsOvQvKMUM3
-Date: Sun, 06 Dec 2026 19:38:26 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Nicolas Schier" <n.schier@fritz.com>
-Cc: "Nathan Chancellor" <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- "Greg Ungerer" <gerg@uclinux.org>, "Sam Ravnborg" <sam@ravnborg.org>
-Message-Id: <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
-In-Reply-To: 
- <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
-References: 
- <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261113-fix_deadcode_elimination_for_tt_ram-v1-1-a6aa8e7cb90c@gmx.net>
+In-Reply-To: <20261113-fix_deadcode_elimination_for_tt_ram-v1-1-a6aa8e7cb90c@gmx.net>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 19:40:56 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdUhme0o7TAGxuyWq7=vQozAUNEsKP5gex0bJp5TtskZww@mail.gmail.com>
+X-Gm-Features: Aa3M54qFdrPV6ei_nnfOp8e8vtJHhNWvvX6kTSRpvOdGhE_eqespSzLIfC7jtP0
+Message-ID: <CAMuHMdUhme0o7TAGxuyWq7=vQozAUNEsKP5gex0bJp5TtskZww@mail.gmail.com>
+Subject: Re: [PATCH] m68k: Preserve fixups during dead code elimination
+To: czietz@gmx.net
+Cc: Sam Creasey <sammy@sammy.net>, linux-m68k@lists.linux-m68k.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 4, 2026, at 16:59, Nicolas Schier wrote:
-> Use target specific temporary files in possibly concurrently run
-> targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
-> breakage.
+On Sat, 14 Nov 2026 at 10:16, Christian Zietz via B4 Relay
+<devnull+czietz.gmx.net@kernel.org> wrote:
+> From: Christian Zietz <czietz@gmx.net>
 >
-> A later beautification may provide a central cmd_strip macro in
-> scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
-> here.
+> A kernel built with CONFIG_LD_DEAD_CODE_DATA_ELIMINATION=y panics when
+> loaded into TT-RAM (starting at address 0x01000000) on Atari. This is
+> due to the .m68k_fixup section being removed by the linker's dead code
+> elimination. Thus, the kernel is not fixed up for the TT-RAM address.
 >
-> Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
-> Reported-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-> Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
-> Signed-off-by: Nicolas Schier <n.schier@fritz.com>
+> KEEP() ensures the fixups are always kept in the kernel binary.
+>
+> Tested on an Atari TT and under Hatari emulation.
+>
+> Fixes: 4fbdd56edf1f ("m68k: Enable dead code elimination")
+> Signed-off-by: Christian Zietz <czietz@gmx.net>
 
 Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5, with the Fixes-tag corrected.
+i.e. will queue in the m68k tree for v7.5.
 
 Gr{oetje,eeting}s,
 
-                                                Geert
+                        Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
-68k.org
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker.=
- But
-when I'm talking to journalists I just say "programmer" or something lik=
-e that.
-                                                            -- Linus Tor=
-valds
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
