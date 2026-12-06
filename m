@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546443;
-	b=KMOn3FFRyCuwLBaSJgm7EPB19yIgcePQC29oypfRrDmquPsLvHjB2i1XFnxyEpDoe6OM
-	 ncr2sU+NbMmoxMzNaHIMhQrPfz5DKZhP/8CTfJf0/U/R8jwhULg0h3HYLdxszckADLH42
-	 bnLaWcB17/omduHhoEu49yTcAfPGm8vXZNqGzBpx7EFGsddlGjdc9wGtoPYc10P1/Lhgu
-	 Kv3J1ybnZ/OeC95zO9xCiWS82b+PXVETXMMwhs0Z3dWuty7NQJ9uCw7sEOqnlmhkQUOgW
-	 GSmtXgqAVlGx28YnRyHHyLuCxbfdlj4f0wEz3SCCP1jNDVGNYHSB5FCwv1rgPLwcsLw==
+	t=1796567580;
+	b=SbwetO/U78M/yu+s7HyToxDJGd5eFPkMaSqlh6iMnSrZmPfUrucIha+pFzZ4FQtL1oxT
+	 nf/ExnDQzVMf/kN5DSdxnjKvQbTGylpuznsYBdedQZDxNHNW96+bkSnpdgHPBHOrHUokq
+	 SMawfZaAZzRBQZSfmFWoMA3Og0vZggvpHG0ZSTxX8FZzOi4nnac5ilGoX6hx0S/nw2vuy
+	 2k8TRl39NO1p+riaSI1ylBQ7xFfNqEaPFICdrjriFUA1RtTF1DmmXvE8TzFbsJ0RfrtG+
+	 qMRoK0jHSYfXFYXQERCmyzA62oUbnnQHxXn3dNWGxevswyBAKOLmG20Qvwi0liBpOPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TluJSlOhDyCHLq/GncX3Az8fYo77U1kysblXQ9FRlbU=;
-	b=Qbp3bRTw/U2heVF4Y0Fbt2/MnvyBT1CEE9ZRYKo5k4k4/A/MnCTT82srcVEttwI1pje7
-	 /p8Jix/j5xQgRtOYOxqwquVz9KPtm2GYYMcbs04L2KI8L8nObeAJ+YYEsrsoMQucKiWXN
-	 dPjuH71I3UmyjxIDKFg34VWELSzq7yVgXptcqgS3vGOLK4uJwMnPIZg0AtBswoF9h0QPP
-	 bBaOlfbS44/IUzB8B0OUTltv4ug5dWG7QkqAHfWa95kfB32HJ3TWF85XYiN+evJo2JLmk
-	 b/+VU3T93l6XW9/sMhUatwojysjn9Tp8WWLvGUv7hNdUu9685DBh5R+5pVUp1ODgQOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567580;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=Xlh1vX1T2gaBDAbecEPW4xfA0YZrg4K7vE0Z46/gAq0=;
+	b=plfp+UtC6LGk6B1cw+D31mcwFPXGKoA6hBslv2TIgDzIeyhW2NDqIENQj8gMAVG049ti
+	 iGIMUnVrm552rneI+AvSMGq1m51Yjy1mfpr9JbacaXg5S4e7GspvAvfr51YUB3D5eNe4q
+	 sAejCs45om7oG4NcIkKVeaqjZlZLVFWzIQ7rkAZI3tjPHM7D9q2y+r5wQh+JKhsyA1clS
+	 xzfZXmOegZBqDVPxV+A2Q/AY0gtoY9Kxy+oM7hIYY/j1DBL2YyfLAiOEythlya3PAIZGU
+	 wq5qCYzG5rwjJIBjW0ObJ7DIP3ugb2D/fS6aqAsNgfKICCEu9LWJQptcadKUZk0uOXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MU3beruW;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vivier.eu;
+	spf=pass smtp.mailfrom=vivier.eu;
+	dkim=pass header.d=vivier.eu header.i=laurent@vivier.eu header.a=rsa-sha256 header.s=s1-ionos header.b=D6qR6z0q;
+	arc=none smtp.remote-ip=212.227.126.133
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AE8606A324
-	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 08:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AE8606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76D2606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sun,  6 Dec 2026 14:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D76D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivier.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivier.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MU3beruW
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso23118215e9.0
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 06 Dec 2026 00:40:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796546441; x=1797151241; darn=lists.linux-m68k.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TluJSlOhDyCHLq/GncX3Az8fYo77U1kysblXQ9FRlbU=;
-        b=MU3beruWueRHdBFI6PEHTyy+PK0rI1skIiQP8CVotXMgXRgifPVo1r6fQQvq6tgWlq
-         PZuAXVdOlTajuYGQfguMHVMltI0TuBn/Rp2Z4QmxKJUYxTSBXrQXO+onIK4stUMMSYZr
-         Tiq95CbH3r9kqH3RBVWrSB3L7Ewa2BBwKe8seiWcpPYdz7Q/IZNa0VNdgJEDwGLnRTR2
-         umaNlubP6k3QipN2P5Hrj55My2B2plYo8ujlo0SofnN1iN/Q0KwzgFrn7NerOolXT8xe
-         54AVqQjyKDSYwQdDv9oeNX2qsBEf1D+Nbt7fenvi57nl9uNM7AdwSlBcJfWVKrXPzpSv
-         g3JA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546441; x=1797151241;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TluJSlOhDyCHLq/GncX3Az8fYo77U1kysblXQ9FRlbU=;
-        b=NF+yGfvpgV+Ga2eQhXLzMAEkhyBz7SkKr+aHhGJLqMBKp18y8WBKxOadpj1V6bXhxy
-         Oyd98Br8yewCzfoK02/2aZocVGQufhtTqBoqyrg1SLfuRH8EXc5YFclXAwoFihMlpul1
-         hJJux7DeCzAupgd7TSum/sTevrvGhVACuXtT30BnwqOpj+XkC6WWNIxxGxliRtvx0ZvA
-         YBob8Hh1l4IococSyZLjXHewDZbuv52ha1vpqHHLTg9yPK9Cec0/M6Aur3UyKtQztJA8
-         /k7UcCNLbgB4IAeguhJaA2BLY4I1rf6TscffOfPYKuNdoIe4pm2bWZaQzAH5TgsoCqSq
-         h/sw==
-X-Forwarded-Encrypted: i=1; AL+hErEfR+BFyBO+aDEjWdC9dWUDHSml33gcAa2bRCpotx00Xy1CCj4l3iG54G7wST1+o8ipZGM3Bea9m2n+@lists.linux-m68k.org
-X-Gm-Message-State: APuU4Z/w/CyWM6kfpcj5wY6uqogkR4XMEURLc5vprcUZ4CYtRUzl79mo
-	+qHIu6bQ1pQOwCqaNODbIDM3gb/EMCsjrS2EBgMPtwG2DZ5B9NBuGrYkwWv7idQQGe8=
-X-Gm-Gg: AZFdTZezPEAN/xS4EtG0w7r9Xr9nmTiwfgNeOSiBES+YyljPLh11ct+NrwjLsY0KBzu
-	18cCBDDXojoIK7kRr3z+0+UHa9fxW7jp6qrOBSsv7ns6KlzLPb9qWSqGdS4vV/FwpGYjWDbh/8V
-	2OWolrFDYaUQ0IOAL9WeK5GyqmZKigi2jrsbh5yJAsSehkLatwz/kkclfPBTqXQKiyvFGZkwWQE
-	Nh4VXt46UvD167Z1T9Zqly/F3kNDNQwyae/ve/Xd+WbUy35qP9275dqzwykuB+Zv7CUCuHg4be0
-	Vke3C9iV01TfduNI2uTk/sKGwNqpc1en9RvsxUkO1SgKZYnG34XF8Bg8A/momZ05Ll42leKYQSI
-	BOe+p8wHUArU+Ov4JO6Hv44fbzMm7SgLeixYuTxPPxg/Yvc3zXFxZSbmkLJLPGkC3TN0Qgnqjut
-	siofrj31qcEjpz2GS/aNEx4QNfFlLihYjMLxD7I/4B7mBzdwhICoqFKhQZbaRCyX+bYM9WVqvCA
-	/wzDak4420Ec9oNqb3A1Dh9oLSK96m2RZ4OpRUY16crc2C7T97DcjK8rvG5p0gQ65yKfOT47thh
-	WqdaI490L09gZL3yD+yKzzC22P+lcsE5
-X-Received: by 2002:a05:600c:1391:b0:4a2:a9:ed87 with SMTP id 5b1f17b1804b1-4bbeb8b9ce7mr148592185e9.19.1796546441042;
-        Sun, 06 Dec 2026 00:40:41 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe06edeb7sm496949875e9.11.2026.12.06.00.40.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 00:40:40 -0800 (PST)
-Date: Sun, 6 Dec 2026 09:40:38 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nicolas Schier <n.schier@fritz.com>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org, 
-	nsc@kernel.org
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-Message-ID: <axUdTMwqtxHSXJzn@monoceros>
-References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
- <sashiko-outbox-251721@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=vivier.eu header.i=laurent@vivier.eu header.a=rsa-sha256 header.s=s1-ionos header.b=D6qR6z0q
+DKIM2-Signature:  i=1; m=1; t=1796567577;
+ mf=PGxhdXJlbnRAdml2aWVyLmV1Pg==;
+ rt=PGxpbnV4LW02OGtAbGlzdHMubGludXgtbTY4ay5vcmc+;
+ d=vivier.eu;
+ s=s1-ionos:rsa-sha256:hiUXFx7TbmQWDgCyLoewtyjjIcMN
+   fOGD0JqocfsSOgw3z45SZrEUKJsYRB9G9h8SqTNOTPzY02ncwkg41ukZv3p79x6srAaZxrQWtQ9
+   /sOurhysGzFyx76n2GatVeNmjgD3wm01CPFMX4BJG2VooF/Ypb2hsN8Bv2RNqqvzLY6qMitbmfS
+   ccxofDN0Vl4tQj/qAWOlu6Pp+XF8fJ3Uu/fCMt/TuNMDuWmi6uXJJ8tg28rNlO/E0rOaBxwfQIc
+   DQ//Xvrk96BzXiXipN61HTPf+jvOfVmcKm2XX08ujp2O9V12gZcCUiM7Rb1cX8YuIYMpc6otPKi
+   Bhab9rfz5V1q8Q==;
+Message-Instance:  m=1;
+ h=sha256:
+   KoyXANEWDGmuoLdFifsmcxfPR0PDmwAVd43c/G6ofdk=:
+   wisT6VG2vz60DAALF5IYSeOu5h+EC5XwLZzDSXXHd2U=,
+  sha512:
+   pIcwWT4GFXQt6Fk2ndVbIkaDpFcjLwFkgiLHNxcbUGkKZF6agtdfAmMIHWxWb/yK9RT/te/cqVQlTgyrb7zt+g==:
+   7a42KnAogAg3CEix91ek8rhqJ5EV2w90ofN6Tf67KYRHjZv6meXJkrmpK2XaIsv2vXDd2qbDCPcOlTCigQZiiw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivier.eu;
+	s=s1-ionos; t=1796567565; x=1797172365; i=laurent@vivier.eu;
+	bh=Xlh1vX1T2gaBDAbecEPW4xfA0YZrg4K7vE0Z46/gAq0=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=D6qR6z0qm4UGCiaXfviAzy6GLHPtK0/h0A8wz8ZS/ubW45Gwpb9YijAYxpXzD5w7
+	 E7vBOb9BQ1B8dwK5EwbWO03T0zR5bgw2EfvatB0YdhmIXU9vXKhCNlJ2/A8Z+etKI
+	 zOsK/9wycPBkl9gjFchVYLlGo8P/jUyW/oSINIOXNI30kYSdbIDJ4Ha7yC3DXmxqU
+	 +ucm4iT6MaqCEVw9eLMPKz4PIjonKqon+Tsn2kefBdrtihslh1Q4IxQV/nuuZi3c1
+	 HlpjBE+L6PVM9vCGMMNWqrBvZr6+zbxW2DODDsd0ea3sozICJXJalLHaeArRODtjU
+	 yVh837d/QUySVgdGmQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [213.165.67.103]) with ESMTPSA (Nemesis) id 1MRCFw-1xmEP31UBw-00WD4v; Sun, 06
+ Dec 2026 15:32:45 +0100
+Message-ID: <53ff8f43-9cb9-4107-a304-c3ad53a82658@vivier.eu>
+Date: Sun, 6 Dec 2026 15:32:40 +0100
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -99,74 +81,169 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vc763435hkjfrqw6"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-251721@kernel.org>
-
-
---vc763435hkjfrqw6
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] m68k: mm: Set min_low_pfn to the start of RAM
+To: Daniel Palmer <daniel@0x0f.com>, geert@linux-m68k.org,
+ linux-m68k@lists.linux-m68k.org
+Cc: linux-kernel@vger.kernel.org, visitorckw@gmail.com,
+ Daniel Palmer <daniel@thingy.jp>, Denis Ahrens <denis@h3q.com>,
+ "Steffen A. Mork" <linux-dev@morknet.de>
+References: <20261203235521.2914377-1-daniel@0x0f.com>
+Content-Language: fr
+From: Laurent Vivier <laurent@vivier.eu>
+Autocrypt: addr=laurent@vivier.eu; keydata=
+ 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
+In-Reply-To: <20261203235521.2914377-1-daniel@0x0f.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-MIME-Version: 1.0
+X-Provags-ID: V03:K1:QMZHdMc7VNbbMaYE/KffJa4XXuWT6BbrniOKxyKFG9BJkgMc6yZ
+ zypzBQNLYtsbkVml3bU3i0Mf+rV+scxvxRG7590iRlTEthLaE03k/qzNcbgtADTJexVB8BP
+ 5m5VnSmcdWTHZliR1ZpQXplGSotC0jFXwGRDKC8/KRjTaMYTi/nEU2hp1MSQc1j8QJVEWeG
+ mCsJ9NvmvZp77Gxy5oaEA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:ho/2vVRvqL0=;hVqz/EmnVFyNJ2odjCoyfj69Yhp
+ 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
 
-On Sat, Dec 05, 2026 at 04:00:30PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] kbuild: m68k: Fixes trailer cites merge commit instead of
->   introducing commit
-> --
+Le 04/12/2026 =C3=A0 00:55, Daniel Palmer a =C3=A9crit=C2=A0:
+> Currently min_low_pfn is the first page after the kernel image.
 >=20
-> commit 758b9e4b902b32f5076a4e81338eb88b1bff6e51
-> Author: Nicolas Schier <n.schier@fritz.com>
+> Freeing the init sections causes some memory at the tail of the kernel
+> image to be freed and become available to be allocated.
 >=20
-> > kbuild: m68k: Use target specific temporary files
-> >
-> > Use target specific temporary files in possibly concurrently run
-> > targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
-> > breakage.
-> >
-> > A later beautification may provide a central cmd_strip macro in
-> > scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
-> > here.
-> >
-> > Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
-> > Reported-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-> > Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
-> > Signed-off-by: Nicolas Schier <n.schier@fritz.com>
+> Since commit b12d66278dd6 ("dma-direct: check for overflows on 32 bit DM=
+A addresses")
+> dma_capable() checks the memory that is about to be used for DMA isn't
+> below min_low_pfn so if memory allocated from the freed init sections
+> is passed in it'll be rejected because it is below min_low_pfn resulting
+> in DMA not working for SCSI etc.
 >=20
-> [Severity: Low]
-> Should the Fixes tag cite 1da177e4c3f41 ("Linux-2.6.12-rc2") instead of
-> 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")?
+> The kernel image itself is protected by memblock_reserve() so we can
+> just set min_low_pfn to the lowest RAM pfn without having to worry
+> about the kernel get stomped on.
 >=20
-> Commit 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles") only
-> merged arch/m68k/Makefile_mm back into arch/m68k/Makefile after
-> 66d857b08b8c ("m68k: merge m68k and m68knommu arch directories").  The
-> shared vmlinux.tmp rules were already present in the initial git import.
+> This also means the workaround the virt machine had is no longer
+> needed so get rid of that too.
+>=20
+> Fixes: b12d66278dd6 ("dma-direct: check for overflows on 32 bit DMA addr=
+esses")
+> Tested-by: Daniel Palmer <daniel@thingy.jp> # Amiga 4000, MVME147
+> Tested-by: Denis Ahrens <denis@h3q.com> # MVME177
+> Tested-by: Steffen A. Mork <linux-dev@morknet.de> # Amiga 2000, Amiga 30=
+00 (FS-UAE)
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+> ---
+>   arch/m68k/mm/motorola.c   | 2 +-
+>   arch/m68k/virt/platform.c | 3 ---
+>   2 files changed, 1 insertion(+), 4 deletions(-)
 
-At first I thought that Sashiko is wrong here as the two different
-Makefile snippets merged in 281eff5322fd cannot be active at the same
-time, but indeed arch/m68k/Makefile_mm has the two conflicting targets
-and in 1da177e4c3f41 the same issue exists (in arch/m68k/Makefile).
+Reviewed-by: Laurent Vivier <laurent@vivier.eu>
 
-Best regards
-Uwe
+>=20
+> diff --git a/arch/m68k/mm/motorola.c b/arch/m68k/mm/motorola.c
+> index f3efa0d13963..ad7777541100 100644
+> --- a/arch/m68k/mm/motorola.c
+> +++ b/arch/m68k/mm/motorola.c
+> @@ -511,7 +511,7 @@ void __init paging_init(void)
+>  =20
+>   	high_memory =3D phys_to_virt(max_addr) + 1;
+>  =20
+> -	min_low_pfn =3D availmem >> PAGE_SHIFT;
+> +	min_low_pfn =3D min_addr >> PAGE_SHIFT;
+>   	max_pfn =3D max_low_pfn =3D (max_addr >> PAGE_SHIFT) + 1;
+>  =20
+>   	/* Reserve kernel text/data/bss and the memory allocated in head.S */
+> diff --git a/arch/m68k/virt/platform.c b/arch/m68k/virt/platform.c
+> index 764f556b4b32..1b3b99dd9557 100644
+> --- a/arch/m68k/virt/platform.c
+> +++ b/arch/m68k/virt/platform.c
+> @@ -41,9 +41,6 @@ static int __init virt_platform_init(void)
+>   	if (!MACH_IS_VIRT)
+>   		return -ENODEV;
+>  =20
+> -	/* We need this to have DMA'able memory provided to goldfish-tty */
+> -	min_low_pfn =3D 0;
+> -
+>   	pdev1 =3D platform_device_register_simple("goldfish_tty",
+>   						PLATFORM_DEVID_NONE,
+>   						goldfish_tty_res,
 
---vc763435hkjfrqw6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsVH4MACgkQj4D7WH0S
-/k4iOwf/UwhAtHZVRumFSVsFgjdGkhVk7bK1D//NJpzeBkB+dz/R9xXG0gjlJ3E3
-F1Of3bPfgRv5PUxVY4AVGOi0oJNQeFRVX+S+jQs6kaOnuWn9paXNy8+MQgdXJ8Fd
-2oAGMsmB9GMK2HOjQot7wiTjQLkr6Le5PoaOMpnF9bnomOv2m0YRnDoWHn68AtyE
-IvAX0CJY/jnqn6wm36J+0REpAC6/Qny0ruLnoAlxcg9c37p0OohsVWOT6UcVyl/6
-GMZvoOjcPA6M/dBwLwPaSHeeQwQ3CkiNCXLzx8OMsIHv+VBJMEVnUaBvC7oQokKY
-9UsBvacl4n3wBzWrPnrT3hDzRMSWTQ==
-=wIll
------END PGP SIGNATURE-----
-
---vc763435hkjfrqw6--
