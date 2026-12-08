@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718401;
-	b=HjkmhYrqVlkHh8yADdrJf8cZ0Kr5CEBAOcmw/HHVwNQP0r7+btG+kPnm5i03ZzBHKnt0
-	 VziR7n7ByarnddCvt+z7XJm68D7VDHcvAWQVvSRa8szcl9V56oX32+c+VcIamwnXG6nyW
-	 S0ApEH3rM8iuiEj+60PAhYcbh/FVnpBN7bXBWB3WzqBMHnQEHNp3RYuo4hs7tgEzVndB9
-	 A9SvdcQbfEs3Llct2SYLkvgvOWnscB2cwmiBUAbohJmgvxmxrMvYdySAfU8vj+OJum8sC
-	 3bNrIXm2re9vGS/bxsbC/XsAgREXUjoQZAZNYlSUtnhtM6sVjDCYl4K4XkTDiQW7OKg==
+	t=1796721187;
+	b=KazC1aQJDUciwLDvbteCBKEr7tYk1WEaldUmL+T53gcXjT6HVlYEInPGJn49YIVWhYQL
+	 8z8WCVRoCm4nOtU2MsGYCWeawVpCIeyjPUrj7asOsWNYSd+ozFv7Fw0mbDsAxT/h8trUb
+	 vHlOcs72clKJeJsvipHgITCpyNSHtuYyPjtiJKvVdIn7mTLjYGK7V6Rt7InGDKARRVA6m
+	 vkctMtY1RQxaPtg/GS5dsSNR+q+kMY2/xbl8AtYTqtp8EO3Fxxwc9wjjMjN3cFOh2elHs
+	 DdXMxYt1MfMPqFQMeHF0lt9ZZo3levPXZiTc9d/GURSzsUvNRVgSakGEIwuKtz610/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718401;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=VhhzkVNF/dD7f1kNghKI7bAjIk9hlcHHGbxAbTqJpDU=;
-	b=U1IpLeRulvemaYpw92zirdwdBsfjb/fFWF+0F4OvaajU8GnjHkmP3zta5RA3BoLgm9D7
-	 chnOumPxEji7mWhp6wXUP+DxO0slZ3NM+ngYi/8h6UvX7oF+mV1egZhTIprdqiEeAm0eo
-	 W1w2GnKQQv5ODepv/4dZjtcZT+QQZLCmclelsHlzLEgoeymTT8OH2TeJYgLYNgXOWPbpm
-	 jQU5YFGn+q2PPxNYJOeTR+o8mE/Ze0pC2tTP30lRwqmu0FS2R4AVIgqooIkId/Arr+jtp
-	 pvqng+tr4XlJC5Au6yN+2CxRW5bkveO+RvmcUaftrgnme7qRoYTwTdlZOnUBXKHpL2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721187;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aWVUOtqyJf1ZOSH6G/kXJxmWgHVYsLma/X6M0LkugZw=;
+	b=Hi+hI9Vn6KAi1GYIihbjPtig0UHfI33C99fdg1dd7Id+dKbf/2IDeHBQn9aCjTnjEoAS
+	 K27CNvczGIxrYmwNAiRACWWcV62f6GrCa+I7YRYbU49s9rVNNQ52XOG28iTmsqB1pwRio
+	 bdWyIUx1HRLq5JKqubER0Stz1ldjvfgIseHAKctBdDMMOd3K9FMA06qXSUV/2ZmWdF4AK
+	 8WCKMlbY6XeKz2cj/CVobI1mrQRvGVcmB5R6Y9q7hkubasz6VKTjec+ftzmMD9jb6FlAQ
+	 BGN0cQqYOWI7zCypgGAyAqMcTp9SA1S16DSPEixf5CpXUtiTR35I0TvvLbXbm9/Mz1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hO+T5EzW;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOP+ltWL;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AE7606A31D
-	for <linux-m68k@lists.linux-m68k.org>; Tue,  8 Dec 2026 08:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56AE7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF8C606A31D
+	for <linux-m68k@lists.linux-m68k.org>; Tue,  8 Dec 2026 09:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF8C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hO+T5EzW
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id AC85513011EC;
-	Tue,  8 Dec 2026 03:26:39 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 03:26:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796718399; x=
-	1796721999; bh=VhhzkVNF/dD7f1kNghKI7bAjIk9hlcHHGbxAbTqJpDU=; b=h
-	O+T5EzWubURYcRqbREa2brcsUCRLAoeobppRTd4B69sxf0dGRXfwoOEqCQ8JCwy+
-	kj5iAqiw0E0K50dSUcOHwplQMlX1oUz6Hr2gsi0/HvvBoQCsSpJFcBJXkaZmWfpE
-	8zRJnZ1wc5+iqy2BS0Tog0deGPmaPqYBalUOyXQjA3GLCGXprQ8aKyd4N2VaAXGN
-	wRF6Z+DtZui12r7Kj1q4HIt5LjS26HQTcjE/BdQyIu76zKhbR1no4tzN+qhGOGCL
-	xicsKb9CgLor/ZoPbuJpDou+YMW2sOndOcyelcEh01RM3tV3c8AA2cFscuCO1Mih
-	Na2A1FDG4HnOxi1Rc3TJQ==
-X-ME-Sender: <xms:O78Xa81y0TXbclQanSfapTCqQbk9rKmX5IPOXDz_CGmb7eWL5CZ17A>
-    <xme:O78Xax7j3I2JMok310GREJ0UvKTpvEZ3cD9A3t7aS6A_CaQhv_UQX-ddGDsrNAM6_
-    YJVQEk0-IX_OO_iVkjDKSBfNgc7okGGzPr7nrlezET0zE_mgpe392FR>
-X-ME-Proxy-Cause: dmFkZTF9gR8X5ECy5MrpODYdyuiexQHdXp834H2TqGSOuy20QbNi+EHP2Qr5Uh/RNXUPMQ
-    U7m6K3G7mAoHDn+N3XY3Z6TjC3wAy+SEdMy+kltNq44u4tWW3/X9M73wX4RKPLTsNMe12u
-    dV8eSU8PbriddRcop44rMIt2DCnvByGp57E6a3PmRtU0ZF1Jwl+KQ4dGGnP3j1cLSHnPcs
-    tWdpOxbtGM4PYeCHjUvwjDrb8GjHmnNbvgzK1Eb5YX4fcHuc74udIDe0reQyYxlRfsS8ML
-    1zo5dJm+lcUnRFKXx1P7LbdFM29bK+aOMmk4UiG6ZjfT+qlVINL5NF3uFzhrggyI0VWmQt
-    htJ0t44kiYwnqN6wfjUHjWfjbHedkkRa5tMA3fWHU1OrHT+8yks+mZpFJJcT0f91v0nSD/
-    KNAwnPYHTOhwDqBDpesci8yTtHJl33R/xff6RqP33ROzHpwHIUW57wR9dY4bbLu4d0Tsup
-    3hoLDT3dUs1AIRjpSxhQvpc67L9CIyMSd16jXub/YahcCQEY+Qm/DZO4/o7iGJ2uQlzSJN
-    77BdsNGxxspcHH8zp2FM1y+faTg2HyL8bwS6zA/RedtTlB62pbfT77wWOhhHIE2PpZiQoN
-    SCZkmn/juiodEnboxVUhLM84/TIr3eOoN0e4ySKe8kBN+x2sTgejuu4OkNQw
-X-ME-Proxy: <xmx:Pb8Xa_aK7uXwfCH-sJp2bfWGi-7VT1g553Ifv96Ebc_e1eVMzIwoNg>
-    <xmx:Pb8Xa9cpmzQO9b1yLvCbhl2uMMZdBzzVjR9NZlhF-PmMdYW3Td-OOQ>
-    <xmx:Pb8Xa4K4aGWCiQ6unLNoNcbHx2hn51aWg6ikA3xLRFH86YeSqkumfg>
-    <xmx:Pb8XayJ5HIx35wO6EPElbN3NH_uarpBTY0QQ6fcDCP57XeVWbAAUpg>
-    <xmx:Pr8Xa_R75BVukfeKAbvGc-qlv4JGau7ssiAygyGLieTbbz7ey8qzJsuF>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DF298F8009C; Tue,  8 Dec 2026 03:26:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOP+ltWL
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491846221ffso3754407f8f.3
+        for <linux-m68k@lists.linux-m68k.org>; Tue, 08 Dec 2026 01:13:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796721185; x=1797325985; darn=lists.linux-m68k.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aWVUOtqyJf1ZOSH6G/kXJxmWgHVYsLma/X6M0LkugZw=;
+        b=KOP+ltWLnZva9NBmEcXeiY3vCsCfIp5Ep1RwMIvucj9se2y5THIv7oEIU+XixsSq/P
+         kqPn8dj33c0MAkeaZJ0ltV/0n2c763VZ/ASA/rR/RNWvVRwMNI2AwCE42eDPUPIVHJrl
+         bfZQ/S5aOpMNFQSS71GuMqAviMZroQudK3MxJlJuUHhPug76ckjRAcn980s8pwOgStQj
+         VKfClikz+mC+o4jjvZqsZ2UWhzftjrW1Q0CLxX5NNNv6jq53N5TuDhSUU6ny/cBvvEYn
+         e7vcHlNyA5ami5dLC9/K9u+KGdlTpiSJ9/jvLX27i0tpObGJU3vAmhicdrJJi/7HpLmu
+         XBwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796721185; x=1797325985;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aWVUOtqyJf1ZOSH6G/kXJxmWgHVYsLma/X6M0LkugZw=;
+        b=v9xK69pIjTwP0DwXqteBuMt6BOh4fArKgpddsFCS/fIP1hkR0hsL9WZx4VAAl6SaQy
+         exOVq9l/4yhu5m5rgxyPN5nJYd8VA6gfcmhBYkcbwrzkeLHW7VJ1bulNe4HEuhTWrRBy
+         s99s4LLbu7MCgmxsm7EoCaYk+Mk6o2ZREdqNgaqq71oo2Ix/oM9X/Bz18m8g17Ri5q9E
+         Zqy/JsgC46d3fH8hTrBl1xOHnzAcdluczopsYswj6uXlljp4rLagTVVf5Y2Skf4ukYLx
+         JBnB7qKvJeMs26bbXUpxi1D59YSCB7YPCAEiJSAmsWm7N5qzh1M76NVVTEoAoPyQ5uGd
+         h97g==
+X-Forwarded-Encrypted: i=1; AL+hErFEJ1l6tI/wiNyMUNpoJIRlbBWP4R9Ag41cO0dwcL0/W877C0i7C1dsi/Qi28lQo8N6vDWe75UTCC06@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uGEK/sjOjg/5p6YzgMYxiSBTGs9sZL0keBhDqehpjiLnHGcgIUF
+	bFX+fanba/K/ta9F8rCyeRy/D7z2XXyVozGJ4gKzzLYIaQTfXy63xGac
+X-Gm-Gg: AZFdTZc6BeQgjGN/jzn3FS9Tnka/mYbSkFaVeUjqB/l9unlfjJCAfDOLXdPt1Th44jP
+	dTemWfTsrEUCoTjffY/L5woZQmXVBnfXv7es9fT4Ycn7NknnYHeXvCJZnG6U/gY0XDzrqRkQiR4
+	VWKiovA5JR/cUF8iAXk0nb60BFE/bTAouNs2fvC0AhBS6KAMhVFYxQ6vqj/gf23a1m/zKsqV/Pn
+	V/+8bqX+ezlhGDzmycKQ9m6mtBiJ5IUU/aZznLkasHHllkDBaeSShpzOEQl3x5LDDcD5Bxz1Xhl
+	4+i1zIvuE0zk+JzuL6HVcqa8UoHVY2ULnxMs6oXgiHzlIa4STPrQ7lOfIFzo6OpCc3yKO8PHY+/
+	mGvkLocGGBYi4N3iphdQc8aZW80y0nGye6HX00B3tPscFNZATxuVskhwLuZncNW9nONNtYj8ZW3
+	DQdGqwJU0IiK/v1PqvMsmXuK5dCsyXFG8nhgL0ssGqeBmxuHc0caogSRFkdxVmsPG96KwYbJpbb
+	Ee0BGucmLh/8jlqIDem08CnFrtZXiIRdwYEtigMOx2z3qB7vW1uMavqwpvvLONCX7cQBfsFxsRQ
+	qHJV0de3WCyvpqX0fvBbVZN8JLTIWx/XRSNa++npnvMa/E0ohxi2L2tLuUX8IZZu
+X-Received: by 2002:a05:6000:601:b0:48e:6812:5ef1 with SMTP id ffacd0b85a97d-4d1e9379dc3mr27361142f8f.25.1796721185166;
+        Tue, 08 Dec 2026 01:13:05 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm30513919f8f.11.2026.12.08.01.13.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:13:04 -0800 (PST)
+Date: Tue, 8 Dec 2026 09:13:03 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Geert Uytterhoeven" <geert@linux-m68k.org>
+Cc: "Graeme Harker" <graeme.harker@gmail.com>, "Finn Thain"
+ <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org, "Wolfram Sang"
+ <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and
+ ndelay()
+Message-ID: <20261208091303.7b0dd369@pumpkin>
+In-Reply-To: <b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
+References: <20261207183029.02ba4658@pumpkin>
+	<20261207193340.1754503-1-graeme.harker@gmail.com>
+	<b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -83,101 +103,26 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ai7BhWdQCPRB
-Date: Tue, 08 Dec 2026 09:26:15 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Graeme Harker" <graeme.harker@gmail.com>
-Cc: "David Laight" <david.laight.linux@gmail.com>,
- "Finn Thain" <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
-Message-Id: <b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
-In-Reply-To: <20261207193340.1754503-1-graeme.harker@gmail.com>
-References: <20261207183029.02ba4658@pumpkin>
- <20261207193340.1754503-1-graeme.harker@gmail.com>
-Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and ndelay()
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Hi Graeme,
+On Tue, 08 Dec 2026 09:26:15 +0100
+"Geert Uytterhoeven" <geert@linux-m68k.org> wrote:
 
-CC I2C
+> I2C:
+> 
+>     drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             5000
+>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
+>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
+>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY);
+>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY / 2);
+>     drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / 2);
+> 
+> 5000 is rather large here. As this is just used for recovery, I am
+> wondering if using mdelay() and increasing to 6 ms would make sense.
+> But most m68k machines do not have I2C.
 
-On Mon, Dec 7, 2026, at 20:33, Graeme Harker wrote:
-> One thing to be aware of: the current ndelay() rounds loops_per_jiffy
-> down to a multiple of 2048, so on slow machines it returns early. On
+Aren't you mixing us and ms here?
 
-Indeed, it should be rounded up.  But for a short ndelay(), just the
-addition of 2047 would already take longer than the wanted delay.
-
-> my 68030 (loops_per_jiffy 17792) it counts 1 loop per microsecond
-> rather than 1.78, so a long ndelay() runs 44% fewer loops than it
-> should; on Finn's LC040 it counts 10 rather than 10.78. I don't know of 
-> anything that calls a long
-> ndelay() on such machines, so I'll leave that for a separate patch if
-> it ever matters.
-
-I made ndelay() out-of-line and undefined, and built multi_defconfig.
-That gave me:
-
-    arch/m68k/atari/config.c:       ndelay(delay);
-
-which is actually
-
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 300);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-
-IDE:
-
-    drivers/ata/libata-sff.c:       ndelay(400);
-
-I2C:
-
-    drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             5000
-    drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
-    drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
-    drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY);
-    drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY / 2);
-    drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / 2);
-
-5000 is rather large here. As this is just used for recovery, I am
-wondering if using mdelay() and increasing to 6 ms would make sense.
-But most m68k machines do not have I2C.
-
-MDIO:
-
-    drivers/net/mdio/mdio-bitbang.c:/* Minimum MDC period is 400 ns, plus some margin for error.  MDIO_DELAY
-    drivers/net/mdio/mdio-bitbang.c- * is done twice per period.
-    drivers/net/mdio/mdio-bitbang.c- */
-    drivers/net/mdio/mdio-bitbang.c:#define MDIO_DELAY 250
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_READ_DELAY);
-
-If it runs 44% fewer loops, then the pulse (excluding overhead)  is
-only 347 ns, i.e. shorter than 400 ns.
-
-Test module:
-
-    lib/test_lockup.c:                      ndelay(nsecs);
-
-Thanks!
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+David
+ 
