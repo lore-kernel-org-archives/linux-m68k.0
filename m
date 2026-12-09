@@ -1,66 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843754;
-	b=WfhZEvumbzigaFVoi0gx0Z9Uhf9YMiY+9JnU0sG1/qyZweO4sYErMKgkPMOFT6G0ViaX
-	 WAgReRayKUSk3e1MtNlUTEywBe9uIv6E/5tXfCQ0QJr70BuTlcmoqf/zyMaezyRJmTs4l
-	 Tzpk7eU6MvVPVnisOt4pqhe16tojfcYZ/1eC19n+yrA3IpUqVcbHpBWNeP90T3GtTqvKO
-	 N6TIRGgRoVRUUge6F3vugLZAgK1amcJ26iWAeBRMC9STpZUOeEfbL1uEuQT3oC8NrzBCD
-	 FDo2yWvh3gW+OcEcObdaNltBuPsAf9XQySLmUFCG4fzeLwyaJym4lrDYHLJ1WrMTZKA==
+	t=1796852290;
+	b=QCFyj+1fqLoOFjec2niMRjHQf5yCKfUjGOEK7FZurwcf2X9ocFX7VVSFBJHAAA8JN98i
+	 GEBSyQTc+ThgoWWSH7BuEBENi8p1hTmLOpgcJBtnuqx/Bxsx1RqrMs1O8XlI1EdF662VK
+	 FbfAspNq+Il+E4BzjeQmPpBHF48nw9l8kFlmWFH5wQl1cpaWpIUdFOyHJRmIkFTKf/URU
+	 qs2+fWG3ibVXGlIaX/+KR/22NeekuRAuQGkk3JO6I3qKTH4w4DGFXXhDJknfY4kUAs/yj
+	 JVHYW57DpaWLCF/VPPSO/V2xwBdVcTYakro9M00twxGKs9X5Eq7Ye0AM8crrvwriS6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843754;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XOuh0DLc9SQVqYkhGiCnCB+w7X9CcEyNbWV8PZ48FTY=;
-	b=zywrlvQgvRprgbBLldEAGeBEcUT4yi3FwTpKQPTfutDSDIqK+gHUb4hVKQ4scRgNIs5H
-	 sVKtB2uQ8fUceXgE67NDA7ar1qAx9tNkjWonRfW9HUe3sAo1Fgf0k9SVsjTIDqqt2ikeD
-	 IdFNuDbe8nSmge4I5rX8q8pvoku2RALuo14UncbCVJeOlNrskf6HyAxetQOOU57jGnhXe
-	 4JMbfa9NS6KDIJAlqWxOEzEsy00VI7/Pn9i4udrsN1MVfPauKhWbhEyVUwuw0H8AJezY3
-	 Pob2DfBs5RskfF1O022iiWsPnV88ICsCPPCAzEcx/cixJwv8d4rIsQSpfCPWVoJA/oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852290;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=5R25Gh/nE8NeUH1SY+YFszoz3YpHNmuNJnE/f4tPncA=;
+	b=Z7g6QYn5AfZ7Rwyeh6nWeNhG7G+1HE/BZvJbpEuYnRbgoiNYzElj0ZtOsDxHSElHfRSN
+	 p9k5bhE0z9JKDVhhHw/T2qu/sWOh0hfdZ276cHJKKSyyTRkJlHomW3+RZ21w87/I4iiXi
+	 j3KnTMm6Fl49krGl+lD9jfCHanfR6e0ipztynW+MHB5AnXl7x0zx6cTNi8eiyw9i+RXvs
+	 XE3wvDImFcTIQ+KzRIwdhT1RFsmL4mt0Zy3rwLNiBFkl2iD8qvpOhgPIHfOP+z6keps3P
+	 wGEVuhOjPrKgDXrTCYJMDLe/nAvDWGZq9g2COmoZBaNUzFN18P7SZNcX74fCR1e+zwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7C63dkl;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ShNRCQYB;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1768F606A31A
-	for <linux-m68k@lists.linux-m68k.org>; Wed,  9 Dec 2026 19:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1768F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DAC606A31A
+	for <linux-m68k@lists.linux-m68k.org>; Wed,  9 Dec 2026 21:38:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DAC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7C63dkl
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8C8CB40847;
-	Wed,  9 Dec 2026 19:15:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78CD81F0092B;
-	Wed,  9 Dec 2026 19:15:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843753;
-	bh=XOuh0DLc9SQVqYkhGiCnCB+w7X9CcEyNbWV8PZ48FTY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V7C63dkliQGZp8mCzqbfTuO2QHp3epje60eivkZtlUl4CU8fOhynJop/STe7X7Mb2
-	 QqSm0rf7H5KicoS2NYIH7wiKocGqC7eDxVdBWyc7EZQKMcVYR1WBrdbd3rkAtqO3Ds
-	 MJzFiFF/V+aD+j6yKhZ4YiRwG15tHc+T8SPTQejon6GhixhAc5xMgqfaQ9+iv1Dd6L
-	 xxm5Y0adaMYe4DkXMxGN9FGoEmD485i3PMPe9AgkMhHV3Vd0r/VCAQ88uh59yhuD2E
-	 9XBGxXHjcpTGqGtbhqShSvUxTHPPyTw/P8zdIzBt06HV4TLDjO22UmswAVrPsRwDNj
-	 80AT3FmMg4lzQ==
-Date: Wed, 9 Dec 2026 20:15:48 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Kuan-Wei Chiu <visitorckw@gmail.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Philip Blundell <philb@gnu.org>, Joshua Thompson <funaho@jurai.org>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Michael Schmitz <schmitzmic@gmail.com>,
-	Miro Kropacek <miro.kropacek@gmail.com>,
-	linux-m68k@lists.linux-m68k.org
-Subject: Re: [PATCH 1/2] m68k: Return bool from *_parse_bootinfo()
-Message-ID: <axmo5Kav4HykDG9m@kernel.org>
-References: <20261207133100.360566-3-blum@kernel.org>
- <axmnnKi7p5eu897f@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ShNRCQYB
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id E2DB07A02DB;
+	Wed,  9 Dec 2026 16:38:08 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 16:38:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796852288; x=1796938688; bh=5R25Gh/nE8NeUH1SY+YFszoz3YpHNmuNJnE
+	/f4tPncA=; b=ShNRCQYBpZvayI3oDJCbIZJwS6kB1rSsf3ZHZsFWML51UXdfz6z
+	zHKpHY46uZ/Npt81LwHK+/aPbEUYML3tlbxn33Bo5ZdPbdamI0XTb7W3fYWOi9/L
+	uuluq17bHbrtchscxPSAVpFELaps0B8l8pMiuWWKa/43ZCX2KWjwA6CxW/nK0DtL
+	Vcq2Dy9GJh8Z4/1+8VKxQAx5g0ZwLH2+RHQQjmxzi+/4OySITsTWRTE1bFlkEKD3
+	EMwjlykNLTEyW8we0vGsIbsy5CMH9BKL7S/M0vFgVuz2q7kKnJPgWe7Ya54Iw97M
+	AZa37otMTKmUuVXOxgAXanp8BzV0mHGNm4A==
+X-ME-Sender: <xms:QMoZaxsA2RcEDWFYMTqpPjP6BI6-TYJjrq3A5V_ZfNarVYq4UJjplQ>
+    <xme:QMoZa_qU4dBxr7ZULt4Ag5wiDkBe6mVvgx5UVAsYqc_0KnavNGrIeQb5qIExamvV5
+    fR8M_tc-XOWifDWbc0QpNxOs41Ot7AE8U01wGVICenncY9Rtz3NPho>
+X-ME-Received: <xmr:QMoZa4KSx920nqanMLynFucelSijloUfU8b3Z_eur6PjhWIGAf98UhgTcnIIrRDdca_uxz1ugF9GZT6HS0eLQWaaFhN0fb1oc2w>
+X-ME-Proxy-Cause: dmFkZTGttTNLaU45dl1xPBejaFwdrbk8TILg+FegxVcluExty994rcTuz82+MvhrgnEQv7
+    ESOo2Isy+n021NfLJ5U5+CdMVUo0ihsH1A+6bss2tBvLTCL3iLa3WuYTpFTrZQBVnpjSEe
+    Q2SA4+wwMHI2BGmDRxu1EtKtObZQdyjyATH83+B7XmU4xj+WAhC6+7wal6voucMlNiNtQ0
+    ycGjC+wSql/tc96d6abzVtzKa3fl+MiPASdH6FeSdUoaAsOvO09nWc5iOHsG6mvYOIa2Ae
+    xvypCwZhH4Dn4VbMT3OpZ7j5uoQYjNUZNiLL1ngOZ33yqEv7oc1yZrdItDWt2sUXudjEB7
+    ODg/c0WLyfpZFDBZpn4H+n+19a1+zz1jgyMJuyCVqrN1kaBAwvwTCZvSRO9X2q0ITq1ROW
+    tlCnqHqW2ajzoVkMj77ieIhERzwOUUsePM21raaUBfPf4gSLJPY5BRWqyfQX17l+1XH5WL
+    hjNoIkSQyHIdDDx+dGtD9eZQppbSNUjlcTTyO9VRWiHTbthpP7EcjNj6kI9Z6kUU/t98wO
+    8GzUa0FI6OIz5Laulz4bdlNlGt7zsgoRkLhZpnoIZqoiSpHF8iIy6S1mEUtg5IpYWXzH4M
+    WzeBvQqzephIDmpabMgbUKgvOyh6ekfhOsNDBaNR0xwxc0dG7h8ZZ30TdTjA
+X-ME-Proxy: <xmx:QMoZa3tskCXHwcLFhv9TVTSpIicemN0-Ze_QkJ3Cyp5MkXuEwtiljQ>
+    <xmx:QMoZa9BF1E1_It1GOvOm0Hl_rlKUKzH3y62pmHCO5OuZzuakgTrh6Q>
+    <xmx:QMoZa34Zu9aVc_dKI7x9B4FscRJapMhjc0LAem6zRYTEEN5U63mfSw>
+    <xmx:QMoZa9CfdI2muT9l82PFhFz3Cg3XV9XUTAJAkaYiOlu8ZxjkWp_L5g>
+    <xmx:QMoZa3QfFT_3aTnfxGNi5Td9ysGvTX_IxILuT8_6tBd7dZnsqFQQ8VI6>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 16:38:06 -0500 (EST)
+Date: Thu, 10 Dec 2026 08:38:01 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+    Dominik Brodowski <linux@dominikbrodowski.net>, 
+    Arnd Bergmann <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+    linux-m68k@lists.linux-m68k.org, netdev@vger.kernel.org, 
+    Greg Ungerer <gerg@linux-m68k.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S. Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+    Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
+ for supported HW since 6.13
+In-Reply-To: <37d94ca5-a0f4-446d-aeaa-1b7e10cf3e61@gmail.com>
+Message-ID: <b5f73a86-e7c3-afd3-d832-e19cebef13ad@linux-m68k.org>
+References: <20261207212759.14162-1-enelsonmoore@gmail.com> <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org> <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com> <d86bf426-f0cb-026e-c028-da32a1170e77@linux-m68k.org>
+ <37d94ca5-a0f4-446d-aeaa-1b7e10cf3e61@gmail.com>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -71,30 +100,14 @@ List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axmnnKi7p5eu897f@google.com>
 
-On Thu, Dec 10, 2026 at 03:10:20AM +0800, Kuan-Wei Chiu wrote:
-> Hi Thorsten,
-> 
-> On Mon, Dec 07, 2026 at 02:30:47PM +0100, Thorsten Blum wrote:
-> > Change the return type of the machine-specific bootinfo parsers from int
-> > to bool and update the local "unknown" variables accordingly.
-> > 
-> > Also simplify the VME parsers and remove redundant extern keywords from
-> > the bootinfo parser declarations.
-> > 
-> > No functional change.
-> > 
-> > Signed-off-by: Thorsten Blum <blum@kernel.org>
-> 
-> Thanks for the cleanup.
-> 
-> One thing that feels a bit off to me is keeping the inverted meaning
-> after switching to bool.
 
-Sorry, I didn't really think about the inverted meaning, but you're
-absolutely right, of course. I'll send a v2.
+On Wed, 9 Dec 2026, Ethan Nelson-Moore wrote:
 
-Thanks,
-Thorsten
+> 
+> Removing support for these boards seems like it would only require 
+> coordination between the network and m68k maintainers, which would be 
+> easy to achieve.
+> 
+
+If making tree-wide policy was easy it would have happened decades ago.
