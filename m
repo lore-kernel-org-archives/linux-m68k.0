@@ -1,94 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804999;
-	b=K/svaJzqEY9TRHU6CPP+LYEkr4Gxi743yFe7+rKHIOBlML79VSQiZfFmJZK3bJ86zdBb
-	 4aqVwwmqFM4JGcfb45Q67PHBnnvjJgPd3RYynVI3d7dC/boB9HYr0VVG8R8qhpGvHakS2
-	 edTPbuvUsDn9T1+7mcZ5mLGaEyU73eiXJrQ+EZs+e+P4O1YckJMN3TY1aQET1CXrl/+yF
-	 rHHUWKL/eI3/aqa3Mjy0lA7iwSowdhtwiZraEa3YFazBr94DxFig45Carj2aGU3HHmD+6
-	 WRWvradIX7s27YRCvRaZtRdL35NRQaDGTbv+cd/emV0o+mQzdyJs6FcPVrjgZXYwrJw==
+	t=1796806872;
+	b=LGeby65Uv0isaKnzdchByzDmmvq9UNH23EAtSXfnhDxs4K7LUdekwOGNxBqMt3aO4rr0
+	 fz2W+My2KcsTk5J8h+7Hh/ZA/vMzW41Be62Odvzu3z2jNF2VsB1SiLyk5BTEHQU9PXnZC
+	 eIGo6qVbF38lLNkAFuPvFHiNWImqvdJQvhj4SCRnevCA7Bmkh0/OaFVhgr9Gr5ysu4XzK
+	 J9w115aEXbsFe6GpU80vPO7ujVvxNrh/Nv1JUKVZOH8uDVGVVNN8vNXVkima1AF/Obbxd
+	 YhrDHcxclTyNiOf4XFpdrW0bChf2wjwSzyCKTecu5Vj7v2z12fxRFhEyJE1EANbHzpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804999;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=avCnzw0ABOoeYqjcZZ7lidFN319yagR6GWz/QA9hO2w=;
-	b=xAMdVv46SjZHThPVPJKgmQDVHRDH3O+WbJiggyshI3fU7lrDQbbV6CFGfN9VEZWYs/Jx
-	 A0RJUvRzjBtt/7K6KL23/ccsSeytBCA8irEDV11WRMlGkhWlMtzmI2QIz+vS+0dsyekjq
-	 SWSKgKvGnRS7ls6L6Cgkiu53PU9OTErRAayuE4w+yKL8RKUGYqf88y36lm+RT4TAR7gS9
-	 IIpAU3IsVswhGr6cpSYdY8bldcSgPM5nHKAIiKAA2FhwKCv7PNTl2b/gLRpvqsoq6QcyL
-	 Fzqqt7/2zXCO+FA7UXbpcb8/GcuytZciqqoJuxnzSD00DUeNVw+7mPSIvhH2QIZFh+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2IfQIqlMwTIbpxVCuzD0LApZFvY9aYndI3aEPDMWLHw=;
+	b=BxlL4IqhMXy0xRunO1qMQi9vBYUNm/9hyhq4t+ZgX25ZGe8rlY5mjLHjd44vg1vrBpnl
+	 vEQ344caIrqAZzr8QpfBfZsatHT1Rbj3CT6B0WaiM2x2oNnTi70pfG8cp23ARylgzPh6X
+	 W+T9ku8B1x1EIUp/pavodUNX3EFeETwBZQv5vavSAS9IguEC4p8omwV6qHmMhENMzdd+A
+	 q+4560gZ5Qit5AubuSB4lT/0H9xyxLWVJP29mwVAnmPhfjZny2aTnin5E1ZiSb3ZGxllY
+	 8JwRK7zBI11oS+wEopGxMrsdyjdwbbiTrCO48AXy4zFGhkvJXN0REmpbjog2N3B6AgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K+jfwQVa;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWsfzrlF;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E23606A32D
-	for <linux-m68k@lists.linux-m68k.org>; Wed,  9 Dec 2026 08:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E23606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1DD606A32F
+	for <linux-m68k@lists.linux-m68k.org>; Wed,  9 Dec 2026 09:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1DD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K+jfwQVa
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 0EB4314000F1;
-	Wed,  9 Dec 2026 03:29:53 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 03:29:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796804993; x=1796891393; bh=avCnzw0ABOoeYqjcZZ7lidFN319yagR6GWz
-	/QA9hO2w=; b=K+jfwQVa1C+4jpW2fcNvH4SFulEPw/b2/DQ+O0sELLZ4Rtn93f3
-	5buhlQZbKGAlr1Yu4WbZ6GBrQB9WgHMQrgKnXDv/6MNQlLSo/7NoXOGajkZR/7KJ
-	tKKwaDBPdkv3UXk/gUrn7vAPvqFlZlpBNG2vOaBnUBWvEimF70x0BwbzlrXCOw7e
-	t0Jc5f297MzRIbhuPmshFWfVvSp9y0KAnJjR/tUBDTNNWv8Ssjrd3ztnAaHmU6f0
-	Ylk96rAmooT7lP0tpCyioAbx04TbtGbx6sUANPh3+oXNbqu3z3FjPTpPKZp7Slpf
-	p/n5sDleTOqnY+WM/KJ7PmeBZgFdKZ4v05Q==
-X-ME-Sender: <xms:fxEZa-dwB19rqp25AvulxcJInV6yTXw_v_8NSw1GXk8z5R624SNniw>
-    <xme:fxEZa9bjDr07VS3tgqdg9-I7IxoFZpdFM-UPm8v7Vhdz1mGNu5Zxv9MWfgFThGoXD
-    HTXULkvk6BQ4SMk-jf242REazzxA97FQv9RL75U-EiAs86UeJkl7uEr>
-X-ME-Received: <xmr:fxEZay7Ou5zO3u1bW-T1JQZZqpAX7pk_HO9O5B73L-gFjHTnQKDktiPkKEErY9RdATyQUabBXMBLoO0ruNNg8FoxvDG7AoNXq7M>
-X-ME-Proxy-Cause: dmFkZTGM+H78ElSyP6WKO0fugv/AbxmuVtfSfT/K2jR/bm6JrmHU/DgHFKDvOKKPDf1Nj6
-    OV7qg2wi+OkwHqngOZ2RDXWCJYaMOa39IvKNgyAISN4Qwh6yOSHjIBeRwbsA9AN08LMDSN
-    pWZp5CRUkH0SFXZYK489KE0J+BPGqo6aqA9L056VUwpLPgsxktw14caR4NBmYudZd3HTT3
-    YDwXGtJwzne61L766IXCeYO/GxgCleWvCRbhZ3cFk3hIYpkvY0MdM3092AQ4Qpw94UUuFY
-    +35DYDBTXmgHxkU6HDCtxKCol/vKBwutUyMPKpSlyFzng7vohpZB04wOPuqpxQhxu6mFLr
-    JZ0KawUfa+z3yGuswixBhtCrfKJnzYdwmfYu+AkLm+Jp0LDH9lacdJYXN7RAujqatuJeN1
-    qNuyguu5I4udkhPxb7pUEIKtRTUV9GOUipqiZFKSEKm9rd1UKu/Z3BXXm5bT74c4WPQT1U
-    3q4MD8s9Ly8L93NVkt7rgDjhjtrCYXVCTqFGSP8luTvXz6zo0WGXw40n/5v96YPdTPkLKy
-    9oIcVNB+jMK5e0DQyjGq3ZEPaVLqrCeU9Bouqm/0cjH6pIJ7aBFg5p3eZYzmQqZ2yJkfcY
-    zgITNwIGLYWADL/ztV38vVlHvvqncpJUW+liXP/AhlcP4ADx7YNzTE3B0Dtg
-X-ME-Proxy: <xmx:fxEZa7dcuguFMW7RgcGcN-KPssvF4NjQtdbML1Mlg-PDtAvrIKA2Ng>
-    <xmx:fxEZa1x31XqF5DOAcfbgEYzL5_kgJ0bRVvb6Q5X9XpEV_ir7K8JWmg>
-    <xmx:fxEZaxr60Ceocdqs35J_nw9iJYViwtC5Ebs0w8omq3ai8MPGabTTtg>
-    <xmx:fxEZazxqYRPP-MEmQyzvEwmOrJBSoYxuHJagU6He1-vfZ7VUXSUnVg>
-    <xmx:gREZa1CEN1GBI98O-Hw3rp_iJ3B9qx2CFf5SrXb7D9FmxyKbP5RsrZPV>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 03:29:48 -0500 (EST)
-Date: Wed, 9 Dec 2026 19:29:43 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-    Dominik Brodowski <linux@dominikbrodowski.net>, 
-    Arnd Bergmann <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-    linux-m68k@lists.linux-m68k.org, netdev@vger.kernel.org, 
-    Greg Ungerer <gerg@linux-m68k.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S. Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-    Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
- for supported HW since 6.13
-In-Reply-To: <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
-Message-ID: <d86bf426-f0cb-026e-c028-da32a1170e77@linux-m68k.org>
-References: <20261207212759.14162-1-enelsonmoore@gmail.com> <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org> <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWsfzrlF
+Received: by mail-pj2-f0.google.com with SMTP id d9443c01a7336-2f14313e64eso3149015ad.0
+        for <linux-m68k@lists.linux-m68k.org>; Wed, 09 Dec 2026 01:01:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796806872; x=1797411672; darn=lists.linux-m68k.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2IfQIqlMwTIbpxVCuzD0LApZFvY9aYndI3aEPDMWLHw=;
+        b=sWsfzrlF00esFtJDcElbdWa867HbKYojMqyjZhz96PJttZE/z2fUe2tMA9tJx1L5IR
+         i1Z1grZFx518OK/LYrzo+UC8jg0VgwUMmsI6XKSNLrwi5ky6isMPMfkeFZKnEhFX2CBd
+         aul0EWQpV0usSSffWTMY6KCrEO5I3smRGA3BxA6SE1/kDeFXTFtJpaZcwwerviW2lskM
+         +owDEdeRrvzVEPfP9USiZuWyt+N6w8qY5+xv4n+9n4JP1+evpTHvJxuY2aNp73Uh2BSo
+         n084Aa+6rixY8bO4qIG/Cjv2ZUmxHuXVDKp333jt5IuzOlqF3I4U8wC+E+gVDo3ijv+d
+         NICw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796806872; x=1797411672;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2IfQIqlMwTIbpxVCuzD0LApZFvY9aYndI3aEPDMWLHw=;
+        b=ssMQ+puvnQuuo3zneXD0JlPD6wSMvlXeMS/FyxxEodn8gceqcHrjmKMkEyTdN7Aezq
+         0tjI8Q4VjmVBCU8Khv+jmEurBKJUC8PEe6BUMzuFViH2jfX14caHXIljaRCk+r/OBmxC
+         FKZayNKyGWNNtos8+St/Zjh+Yn44kNw06jZELjYNpYpySraurKPD2/Pgm6E+0jGnDP/1
+         IGdPLYE+fi0qlkSG7+mjieir7AFBiaom6ez2mJAk2LnmrF3Gm4Ib9qiglp4wG8mahuuI
+         umARmV2EACXvIosfJS54phE2+e8HowLQ3Rg0nddB6EDMDjSHCpZnh5er7LMEH7fVYxt0
+         7eLA==
+X-Forwarded-Encrypted: i=1; AL+hErGv5TzgfUigO9noxdSnktg1zd9Qc7fzGmmanJ5/J8Q3cxjBvjdqp6zwPCd4uZt72p1FWXWDgCtjlILJ@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uHMNFwlrV8g/gXE/8gnHaA5kVFBXPSjTAhn+1l6kcnz8v9XKisk
+	JIQygcN/uSFxpyq6BqAUmmi9XMfVdHmYlusH5jVGpTdyd81m21hEk/86
+X-Gm-Gg: AZFdTZdNttPa5du1q1zqBn0sNk7qUhyNYb/5jC+BDOVUhagju6tz100dDsBcVNDtEDk
+	p7Gcq0Wex/uAm+tSFSaEGXQ8I21KEBrCod8qtSlVhXidjBMlrq9dC3rq0gyD/uFMt4u0eomn8kO
+	r9E8OZSpNl0QqL0kCh2LSGMWFCXw854X8TG4NfVHTDC7GrhLQYjo7S5qUR71/mgwp2FvitYEyNG
+	7nS+QtR4X3rPGWJ9/qBWdUWAt4iXWCA32XZRCr3jSDuNeYh1oLsVdFKaJHgNHgDc/kQhIX/M7+V
+	QmqZV76ZcHmblAUT734nbA6jg0D/8lnvd8QrxYez8jEs/5GtoI66Xw0JXPxBvz/fd5B+Sn6xMu8
+	sRWmYdDYKA4LCBDh9oqvByBXMgQaEufKYsWiKqb1iv0t46en8A+sYqvTIqJPytbuXMVaNzc1TLv
+	XzMN/iutGN5spX1A1+gcMIlVEKNqcjn+Pyk+7ApzLRsi9O7A3U1ayfrrPiruiQCTVDGIg6iMFTS
+	P6ZheWffs+l0gkOp/BhcOxJlpi70g5jzq9PROWegDElyEvkuNljho+Fs3RqE9Uc1vEMrZhZeO4X
+	E3Uife9uSosHVBM94ng7+AZuMG9pZe/5v6Ak3Uk5Eb4BNUsSYfprVEsXe9lVTeJJXt15D02O6PD
+	q+F5FtaFcpPLGpIvEuVR6AFhLubC4zDH4RslRlDIr13rf14ZBgfraoxRfSUXfbK6Kg6rkpbKIpj
+	lyUjQirXbugA==
+X-Received: by 2002:a17:902:f641:b0:2f1:5c05:f967 with SMTP id d9443c01a7336-2f42c56a354mr20371995ad.54.1796806871705;
+        Wed, 09 Dec 2026 01:01:11 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3dcc3fsm12081005ad.43.2026.12.09.01.01.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:01:09 -0800 (PST)
+Message-ID: <37d94ca5-a0f4-446d-aeaa-1b7e10cf3e61@gmail.com>
+Date: Wed, 9 Dec 2026 01:01:07 -0800
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -98,100 +94,54 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
+ for supported HW since 6.13
+To: Finn Thain <fthain@linux-m68k.org>
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+ Dominik Brodowski <linux@dominikbrodowski.net>, Arnd Bergmann
+ <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ linux-m68k@lists.linux-m68k.org, netdev@vger.kernel.org,
+ Greg Ungerer <gerg@linux-m68k.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>
+References: <20261207212759.14162-1-enelsonmoore@gmail.com>
+ <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org>
+ <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
+ <d86bf426-f0cb-026e-c028-da32a1170e77@linux-m68k.org>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <d86bf426-f0cb-026e-c028-da32a1170e77@linux-m68k.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi, Finn,
 
-On Tue, 8 Dec 2026, Ethan Nelson-Moore wrote:
-
-> On 12/7/26 15:37, Finn Thain wrote:
-> > 
-> > On Mon, 7 Dec 2026, Ethan Nelson-Moore wrote:
-> > 
-> >> The fact that no one has fixed this indicates that this hardware is 
-> >> not being used anymore.
-> > 
-> > Apparently you can't build it, but that means little -- absent A LOT 
-> > of flawed assumptions:
-> > 
-> > 1) All users build mainline within 2 years.
+On 12/9/26 00:29, Finn Thain wrote:
+> If it was up to me, I'd put every orphaned driver on the same removal
+> schedule tree-wide. By "orphaned" I mean, no responsive maintainer with
+> ready access to relevant hardware.
 > 
-> There only has to be one person doing so for this to be noticed.
+> Moreover, if the products using the code in question are not minimally
+> functional (e.g. a cell phone with no driver for its camera), then all of
+> the code and drivers tree-wide which exist to serve only those degraded
+> products would also be eligible for removal.
 > 
-> Don't you think that the fact that no user of any of the nine board/CPU 
-> combinations this driver supports has reported this in the past two 
-> years suggests no one is using it?
-> 
+> Per-sub-system or per-arch policy-making isn't going to work because a
+> working product requires co-operation across the tree. Whereas, unilateral
+> deletion of one driver under subsystem policy can render the whole product
+> useless.
 
-I think this perceived suggestion doesn't amount to much at all.
+That's a great idea.
 
-> > 2) There is no stable branch that pre-dates the breakage.
-> 
-> To me, the existence of a working stable branch provides an argument 
-> *for* removing the driver: because kernel 6.12, where it was perhaps 
-> still working, is supported through CIP until 2035, anyone who happens 
-> to still be using it can just stick with 6.12.
-> 
+I think "not minimally functional" would apply to at least some of these 
+boards. The NetTEL is a network gateway/VPN appliance [1], which would 
+be useless without Ethernet. I'll check the others later.
 
-Allow me to explain what I wrote. You won't get bug reports within 2 years 
-from users on a stable branch. So your "indication" signal is bogus and 
-the justification for removal is bogus, and none of that nonsense belongs 
-in a commit log entry.
+Removing support for these boards seems like it would only require 
+coordination between the network and m68k maintainers, which would be 
+easy to achieve.
 
-> > 3) Users are unable to fix broken mainline code out-of-tree.
-> 
-> I find it hard to believe that someone would do this without reporting 
-> the bug, especially since the fix is quite straightforward.
-> 
+Ethan
 
-Sure, I remember when that was true -- 20 years ago. But the bar for patch 
-submissions has gradually been raised quite high. Hence, everyone 
-increasingly carries patches out-of-tree. In that sense, Linux is a victim 
-of its own success.
-
-> > 4) Mainline users replace hardware when the mainline driver breaks.
-> 
-> In the case of hardware this old (note that newer ColdFire CPUs have 
-> built-in Ethernet controllers), this assumption seems fairly reasonable.
-> 
-> > 5) Mainline users will not resume using the hardware once the bug is 
-> >    fixed.
-> 
-> When embedded hardware of this age stops working with newer kernels, it 
-> is often just replaced or left alone on an older kernel.
-> 
-
-If you are an end-user of this code, then sure, I accept your opinion as 
-informed and useful. Otherwise it looks like empty guesswork.
-
-> I understand that arch/m68k is to some extent a retrocomputing 
-> playground (an idea I empathize with). However, I think shedding some 
-> dead weight can help it survive in an increasingly fast-paced kernel 
-> development process. I'm not proposing that support for machines with 
-> historical and sentimental value, like the Atari or Amiga, be removed. 
-> The less unused code sticks around, the less code there is to adapt to 
-> kernel changes (e.g. a potential future requirement that all drivers 
-> support Device Tree).
-> 
-
-For me, this isn't just about m68k, it's about writing sane commit logs 
-entries, and finding a sane process for maintainers.
-
-> Would you be open to removing it, but restoring (and fixing) it if 
-> someone complains? This process worked for two PCI Ethernet drivers that 
-> had been thought to be unused but turned out to have users (and to be 
-> working), fealnx and sundance.
-> 
-
-If it was up to me, I'd put every orphaned driver on the same removal 
-schedule tree-wide. By "orphaned" I mean, no responsive maintainer with 
-ready access to relevant hardware.
-
-Moreover, if the products using the code in question are not minimally 
-functional (e.g. a cell phone with no driver for its camera), then all of 
-the code and drivers tree-wide which exist to serve only those degraded 
-products would also be eligible for removal.
-
-Per-sub-system or per-arch policy-making isn't going to work because a 
-working product requires co-operation across the tree. Whereas, unilateral 
-deletion of one driver under subsystem policy can render the whole product 
-useless.
+[1] https://www.linuxjournal.com/article/3742
