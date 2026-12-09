@@ -1,95 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.133.4.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853608;
-	b=wc+sj9pwESg1XUmkP8uzwn4bUMDGQUX63au2AKbNYz+qcw2mnbFNH43cF35mQfm5pfRC
-	 eVFlQ79v52mXPIJ668z6tbexj/lBkrFT7BZy7+tFCWFuuJJANr1GKZh2RZjKrsLT4MILC
-	 I6CVKCpyG0iksnALMakmAnYr/Nlb+B6b3b7Vs1GkaeCqTLcqRq29QA9iLcrfE0klNRy2Y
-	 eNqcpVnEXNoOLc9sKw/0hedjSyKJeUz5gI4n/05vMde1OYuqZRWWlQNbSmOchiIBXzBjv
-	 Y/oB0jxuDAKxkFqenn6076b/pg9REB2nD9/tmw5ymPUGyUf4VEugguSAzYx3gE0nNpA==
+	t=1796856687;
+	b=fkcHpX1cdnwRBhfBzf6E10Dv4Ytf/+HCLPBwua+DUNURbSRu4C1o5nuvmSVQvSfZPHDG
+	 cDEHBhWK81kHnC1l41iJQw85SOUHHYu1jTeJza1iCSK+dvcuhYSON6+SLP4FlgPGU3XJe
+	 BEq+xl7B+C4m5L4+jQyh+6d8PH+HMqwTXx/tzyp38lOQxSwczQC0ZyMOAbzkB2v5XpNVa
+	 4ZI1W+QaS0nG8szg0oQ2RBmRU2dR1V+spJiQ1r3wmaeb+oUqV7gYrK6E15yY2kvgJDcu+
+	 ihPpTSws4c9rUeAyXefPCQ8RpTSnCXUx+0tW6EIvaq4VSvifT969p0GTi3O3pC9pUfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853608;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=FBt95sCP4V6HYOyavGAK83TfPyRWjCAR2L53bAM3d/8=;
-	b=CHQ+i+QjdoT8xBDr5LU1qilFwRMoAY3M8xKih2pwiaq/KwKoVlA5DGs6xCImswanRygj
-	 QkBU853MB7wca1r31tgY/KxpZV2yuvXKzUizWkczKQL5Bxk3UbiOLb+cqM08OIYaNdQEw
-	 pVYL9D4ipY1eCx88xqhC64tZw6jTYbb5v8Mfw7bC2OmZR7zH0uvNGQmRJmM4fqSL+d/99
-	 y8NoAELs3zEfkUwfFqplvF/dypPbD/ohxjsrEh+9bDjWyeEX1bCv7WN5GBJrSmni59zCk
-	 /wq8jTLp5n27KtrL1a1+hQbWa8mcx4GlE6LyvPBtYBYUazzPJTR2xL9Ty5Hy0Vrg8xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856687;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-Original-Sender:X-Originating-IP:X-ZEDAT-Hint;
+	bh=z9uWWpfT5Vqh8Lx4vXCO8lcldjb1KxBpt/4wLbK862E=;
+	b=a2TjMjAC46uyiZ74gB4ZYkrP+I/7zdsUIDO6djJu6wVPbQEmSinXQ2l0woxbOz6Yaloi
+	 I3SdMVT6ms7FeWC0NNUh6bmdKLGHIOuAjjF21an2AmKn6dtheAhJZ/WJTQZY/1vwlYRJa
+	 1bcP0Nl4eq+f0lOzzlSAiaNQEghXiZLfZ+1pzko0pCcGjSpi1hXBdQEMC90mr+9IQqCLJ
+	 0R2yt04ubaV2sBUALWWXyrhoPVY09IbByNyk6BwEICtCHbWqpxtnI+ueRVkqICpD4qemu
+	 D1NJMK47By3C7+Nh7sj1IiC6YSX6WX37fM5V9ROxufHDLTfzz3BoOHctzSC19/LAN7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e4vYQycw;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	dmarc=pass header.from=physik.fu-berlin.de;
+	spf=pass smtp.mailfrom=zedat.fu-berlin.de;
+	dkim=pass header.d=fu-berlin.de header.i=@fu-berlin.de header.a=rsa-sha256 header.s=fub01 header.b=BGF7wtyz;
+	arc=none smtp.remote-ip=130.133.4.66
+Received: from outpost1.zedat.fu-berlin.de (outpost1.zedat.fu-berlin.de [130.133.4.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12923606A31D
-	for <linux-m68k@lists.linux-m68k.org>; Wed,  9 Dec 2026 22:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12923606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7623D606A31A
+	for <linux-m68k@lists.linux-m68k.org>; Wed,  9 Dec 2026 22:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7623D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=physik.fu-berlin.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zedat.fu-berlin.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e4vYQycw
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id EEF411D00282;
-	Wed,  9 Dec 2026 17:00:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 17:00:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796853606; x=1796940006; bh=FBt95sCP4V6HYOyavGAK83TfPyRWjCAR2L5
-	3bAM3d/8=; b=e4vYQycwK739AaM4Pzyk0pRF8gNi+t0NgonivMwYzjtCjBlCkuu
-	Hl6Mb7QGdt+cpM8Rm+1ZwnrbhTbZHbu3NUFcc2q5uo2Qpn6c7/vL7AqPa+lsZABg
-	15aUIcnqnnDTXVGeXhfoeKeTOl4sMk0Ge8XIXwUyS7xW7eaFhuvYa6Lp8j+/1iWr
-	Y8rLt+ewAAC0kweoS2IuNAM4Y/61ePq2wDUGkm3q8oyZmYOY3PfF4VJtsXy0g+i7
-	rXBY4MF/OHwgPVnWqqfHUiLOuz3Gx9PwCjZb4DUSrIS0v5NiKaMLrg4eiGy7rqts
-	1C1L/dZJ0eP5E9BDXIRNF6VdhSM/SYthemA==
-X-ME-Sender: <xms:Zs8Za7oFeg3q4Fb120xCeQMc3c7VAT7GX_azkFa5G30SSsMSNbnkMg>
-    <xme:Zs8Za63TESKiyi3Daicexn7jeRtyGCUVzFWlMr7c0YkYmXPJfv0_h-44tSEsN9DhY
-    ZulqUb9OVF7GcXUt-mx1IS5NyCVcRlN8nf7t0EHe_B6hOgPLLTFx5Q>
-X-ME-Received: <xmr:Zs8Za7kWq87AAcTO-ijxp7Oi_4jsHAfSHd6gql4tbUbgPzJMYK0xwH_2yrFc9NsZd9Cw_ZLrwQZfdHB-aWCXf26B9H28y2xlucw>
-X-ME-Proxy-Cause: dmFkZTGMJm6J15NY6kMXbQNDRE8Eyvi9iGmRN9ES/lIdg14qgMq6H80ax+nK5omOYWM9Lb
-    fZsCSbHOX+5lCgXUjm8GOkp5BlAG1O2tCJA44bHTwlDiAzU+HbjvW9jb3PuDRzKrv802ke
-    5Z9QYNncJNmpFaF9Lg7AN4e5MJ090dyB4LfayHAl4UThYvsDvkifc03HrrYWdlCtOVH2Ob
-    61UKO3y2Hg0odedJ1ZHEAmu+gQKE0laq8X089m/pQr2d9aNSJjvIksqrsRBL6z1NRfoVpl
-    10X8dEuQVgZpcFmstnlGn96dO2PfcOgPb+MCAogNKKUB4nt42WY44Q5ZMYlvQufcjF5tej
-    nbnR1P9ClOnOXMM9CiBTL1LX8xYsbCJ6MX7BS8HALtUdEgc88VmMWPll7BxOdbpQQfFK66
-    LbEo61MkKOTegmJyO8y3pWArknDo3MExmr+FuefnK1LtPY8YM2Xn26ByXwjx1GJ79vsPAe
-    T2Er0/oGcpACUbCfdCJuB6rqVB1UV4APQTMS9d8dnuz7dq/rsETm+8i6qPQz3x9eQNaiRF
-    OcM+T8G2OU7W7LauRQy+5KL2E4S4yawg65TPpd/MbDy6aRcFj696WxDrDWfs9gyUJqLJYs
-    n4qH6bKmLe+/AixHYR0MWVlQoUKIIgxn1liVmm3SXqNMMuVYg/sEHqbV8fzg
-X-ME-Proxy: <xmx:Zs8Za-Yh7bNCCPMxMfkKn3XFdDoLKqXYTmYSBBgMn82gGHpEoE-XUg>
-    <xmx:Zs8Za1-m7z66978J67SpGqMhGhwSKgKIRNtooJU-d6FY3XGBOtMt4g>
-    <xmx:Zs8Za2Gw9x15_gVF9m8EhtEq7mYwfWQRiIWLN1I3zQRvuMl39NPkTQ>
-    <xmx:Zs8Za3fQFEWZauCs2VTfocLpsqEKIOmyWiXHVGop7M09p0LryGkf4Q>
-    <xmx:Zs8ZayGskf2ipb-tFJ3tO9iiJIR6WFUI87OCjtaR_oQ9UBuwnfmsU87g>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 17:00:02 -0500 (EST)
-Date: Thu, 10 Dec 2026 08:59:56 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Arnd Bergmann <arnd@arndb.de>
-cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-    Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-    Dominik Brodowski <linux@dominikbrodowski.net>, 
-    Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-    Netdev <netdev@vger.kernel.org>, Greg Ungerer <gerg@linux-m68k.org>, 
-    Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S . Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-    Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
- for supported HW since 6.13
-In-Reply-To: <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
-Message-ID: <a47faa8b-425a-5f1b-8c40-b7772fca24a0@linux-m68k.org>
-References: <20261207212759.14162-1-enelsonmoore@gmail.com> <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org> <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com> <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=fu-berlin.de header.i=@fu-berlin.de header.a=rsa-sha256 header.s=fub01 header.b=BGF7wtyz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=fu-berlin.de; s=fub01; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:Date:Cc:To:From:Subject:Message-ID:From:Reply-To:Subject:Date:
+	Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=z9uWWpfT5Vqh8Lx4vXCO8lcldjb1KxBpt/4wLbK862E=; t=1796856686; x=1797461486; 
+	b=BGF7wtyzN/BfLl/p3cubJ1Pq/yYNpkiV/Fdb+AxJbOZ+NViIa+0FAG0Vd8Lv9FfkjMM9tJ/6cYY
+	eqz0P+hTfehMHrr6i9bYiRLevl9dPfisqkiax4GsQA62Hur8F8D0gTZCisSra2142sjUGPIiOiGKI
+	gLDCeGDndS3H9YBbr4wT5Gwls/gyZkRLbLIURxuitF4mO7ez/EoBhQ/wtDAnvGakqTyD1ozBdXZBX
+	7HnDxkogH31I7Mf3Y4DjPeSKxwvzmMIi1YndNH2DYQ0LMoh4VgEi/gtvEBxpyjGLOEwj/zqOQ4qF/
+	K+lKYZgZaCmxo58RK/xweAWYHa246ASqKGJA==;
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+          by outpost.zedat.fu-berlin.de (Exim 4.100)
+          with esmtps (TLS1.3)
+          tls TLS_AES_256_GCM_SHA384
+          (envelope-from <glaubitz@zedat.fu-berlin.de>)
+          id 1xbQVQ-00000001wgV-0NZq; Wed, 09 Dec 2026 23:51:24 +0100
+Received: from p57bd95b5.dip0.t-ipconnect.de ([87.189.149.181] helo=[192.168.178.61])
+          by inpost2.zedat.fu-berlin.de (Exim 4.100)
+          with esmtpsa (TLS1.3)
+          tls TLS_AES_256_GCM_SHA384
+          (envelope-from <glaubitz@physik.fu-berlin.de>)
+          id 1xbQVP-000000021ju-3cH5; Wed, 09 Dec 2026 23:51:24 +0100
+Message-ID: <92098a7b854e63a7ed4c2ffa5480d4441563ea03.camel@physik.fu-berlin.de>
+Subject: Python 3.15 FTBFS on m68k (alignment again)
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+To: debian-68k <debian-68k@lists.debian.org>
+Cc: linux-m68k <linux-m68k@lists.linux-m68k.org>, 
+	gentoo-m68k@lists.gentoo.org
+Date: Wed, 09 Dec 2026 23:51:23 +0100
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -99,35 +75,35 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-ZEDAT-Hint: PO
 
+Hi,
 
-On Wed, 9 Dec 2026, Arnd Bergmann wrote:
+with version 3.15, Python is back on the list of packages that
+don't like the 16-bit alignment of Linux/m68k [1]:
 
-> 
-> What I'd love to see here would be to move to a more formal way of 
-> describing the supported boards, even board files would be an 
-> improvement over the combination of board specific #ifdef blocks and 
-> defconfig files that define what platform devices are present. That way, 
-> there would at least be a chance to determine whether a driver is used 
-> or not.
-> 
+In file included from ../Include/Python.h:21,
+                 from ../Python/critical_section.c:1:
+../Python/critical_section.c:8:1: error: static assertion failed: "critical=
+ section must be aligned to at least 4 bytes"
+    8 | static_assert(_Alignof(PyCriticalSection) >=3D 4,
+      | ^~~~~~~~~~~~~
 
-AFAICS the only thing special about boards and drivers is that behavioural 
-emulation doesn't cut it because of timing sensitivity. So testing needs 
-physical hardware (or gate level simulation for those who can afford 
-that).
+This is with the new free-threaded build.
 
-You need to look past drivers and boards if you want good policy. IMO, for 
-code to remain in-tree, it should have value to someone. That means 
-someone must be willing to exercise that functionality.
+Maybe a new motivation to finally make the kernel alignment-agnostic
+so that we can switch the alignment of the userland stack to 32-bit
+without breaking the kernel ABI? I'm thinking of the patches that
+Arnd posted a while back.
 
-MAINTAINERS doesn't offer coverage except by pathname. But what's needed 
-is full coverage, in the sense that each token has a purpose, and that 
-purpose has a configuration that requires it, and that configuration has a 
-workload and an end-user, and that end-user provides periodic regression 
-test results.
+Adrian
 
-So I would add a USERS file that maps tokens and symbols to end-users and 
-testers, and if that isn't sufficient, keep defining new symbols until it 
-is.
+> [1] https://buildd.debian.org/status/fetch.php?pkg=3Dpython3.15&arch=3Dm6=
+8k&ver=3D3.15.3-3&stamp=3D1796831571&raw=3D0
+
+--=20
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer
+`. `'   Physicist
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
