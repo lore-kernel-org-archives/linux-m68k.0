@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146914;
-	b=N6Nt+YT0WC87FUD60JLVAFdFoq0M+TALsv16lx2toYYFdvweGCYQnaov7kAQl2KtmaYy
-	 7DGRx1nZRcGLdbnH0qBR0s2+Ymfu7xymi61PdTIYlGjRed+6haHCT6kpWG9JFxmigr3Uq
-	 blQzYjzNS7qe4u83Xg4nMuUKRcwRpQjlomVJamT8If04t6BfSR4MuuSD306yIHgQo5R5F
-	 D9Ubq3XrqfB9xgmjsyKdJgIe5Uxuv7/gKTgBeW1allnOihK2Pyol3AgrmmGR3lBFw9+L4
-	 p8xF6GQnTO9Tk+u7aUQt1JX9ByeBPGD7reu9TDv3BvcQyxL3Ekrq1YnF/wUSN+DUu/Q==
+	t=1797241765;
+	b=j1p1yGRseZYyCr1oMEYA5q4/a4UJtL9zcaisz0Pw+mK4+gZKG59ZY3oT71haOAydEagZ
+	 s2X+EeQkQycRD96bzCtOXVt4Zoj18yXAHi7fWHKswq83TtDZFN+1mErHZ/11eo9ll7M5q
+	 CaB0SO9aeKcQwLoiD6snU3Ugafb5S6e0oeZmYseRgqtrRpEEe4eidt065sFq8t8siBfwI
+	 PCl9hzNF/ynSYAJKEDO8gdlS4ISYF31rcMAIXeGxGXmtf5oUpztUovu24ifBwbLw5Cx9Y
+	 9xx89y7KIHliK0E09Cecxz0FJm4JM4ZfnqhR0pORgPdi5tO5adXarLAU5JOUMbJoqJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146914;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5/ut7xaOdDPpfL7l/gjdXrl5N3CAyUJeB+n6QU+Dcjw=;
-	b=qyYPzOrAax6sTB8OgtJ8o7QUF55W7YQqKs6ySFX7NyVhlsZm2MZLeRF34SF87mLPSuVc
-	 b+fqLsgViH+wEoioTvoFCANzPcct6maCj3aTeCs6d/ZhxikrTA71bBSJTg4XQ+NTIAdcL
-	 jPJpBTOnhuEmFj+bNkoyqgeXvks6Y3Pn20YwwDOZZwIleaRp7IE5JBcC5VkfF0Pb5U/NQ
-	 p5sa9R8Z6GwYzg3JlY8JAB/HvUZivPm8AJHpDEjR7V7Ow8qOqa4m7gDo4yihQFd5fgmR4
-	 C8NfXToVx1kp0FvoCCCdssGGGIh4JsbV2ffO/VNm6Qfk6iR4N73NYLTENXn21gnUv+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241765;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=HEZhw8sma1zV9v6M+/8wZPbl77Zx9m9hAE4wg01Bl1E=;
+	b=peIElB5VVdzhonu050j/r95+uRMUnkduxY/3cFB1Nzs8WQ2P9sZkiJ8x0Vuj0fDCfcmt
+	 v1p34s5A0HrJZJv2s97g/kyChOUDwqqlXeQd19xi7G1SwunkrzYazq0tOoqe1zhsqAnkj
+	 sCPEEkczVkEAKDWBFMaMJjo3obM7DZ2V5OaM1POc8L7hJ5mCrGdHTaOTEGFW36Rx1Up7G
+	 DSe8CX9P41AByvi9Ulz3McvmImeW0D5/RDDnpNT1BdFBOmTHIhOZHKzjIgyZF97WExgcq
+	 8RR+OGWy8xjvfg4ZiGg30uAAPpVlEMhESQpcfB846FX4gS7k3Bt3AI9qtSdHtiQz4ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xs1cLnCu;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DwpTfi94;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C88A606A33C
-	for <linux-m68k@lists.linux-m68k.org>; Sun, 13 Dec 2026 07:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C88A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64E7606A327
+	for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 09:49:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E64E7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xs1cLnCu
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f04bea9a93so21445155ad.3
-        for <linux-m68k@lists.linux-m68k.org>; Sat, 12 Dec 2026 23:28:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797146913; x=1797751713; darn=lists.linux-m68k.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5/ut7xaOdDPpfL7l/gjdXrl5N3CAyUJeB+n6QU+Dcjw=;
-        b=xs1cLnCuDRB1JZBgWZtSAdwcWmrk7Rjnxjh4CyBZQPiTQsEUWuuD8oo6CNUvAM4fal
-         IA6P1X10OjgMy61ZilSmEdz3AnAVYCF1dD5moSmu0bb36Y9fppMjg9ZUQgBu42kdCwy6
-         ya5cMx9KVLdAMXKTIq4cW2WjUpPcwzZf8jrW4/Bv4BsTEyIZDZn3FV9iSBNX7oDQwgXt
-         m2JhEZg/vIfBWhbp0ECmAttLdZczrqnyeIfjtuI6IGusHBFUitAv/1V0535x+BCvRrAN
-         PRqgWU/cFDL7ADHGI8b9mwX4lqQFVzb4DrneHn7qr20FGZnx4jOgfDXML21OeSkme959
-         n0Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797146913; x=1797751713;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5/ut7xaOdDPpfL7l/gjdXrl5N3CAyUJeB+n6QU+Dcjw=;
-        b=gdP0zroHAzr/k0VSeQKM3M+jbhmJF5SjxeOL1ngTbxT3xi9fmSd/NumEq9hIdAzaIz
-         ptLv2R/BtbHQcLT9poIw42iEbhNKYPutmXdLCjWM6fZ6jEFCyse1CrT6knP+Nq/4wFYy
-         EO3CaQPDVLLPSc7KLS5Q8yST1Cnk752bqZwGFqDD9tk6L7tuf92IXvBjsapyYbsKgN1t
-         gj0AbuMCQTTH3DyuDTTjWF1ehwKAnE2/lM197Imz1U21wULHunF8apcrsDxFgiwpkt9G
-         i3mYVRiQWyLcwPalTC3Ec31FUS+xkTF9myUpMi0muEGOPt4BPaeLaAM8KFO9TXYBva2w
-         kg+A==
-X-Gm-Message-State: AB4q+uHpYwKv6xkzeD3lbMDvvE7jpEPyp9Hs4rwA3yqhfU7kqw3fX0aP
-	YnOZcnj3qGu9CMw7twF7yID9tsY3wk20JV7t4KOFZ1b0qafqoe3/HSBK
-X-Gm-Gg: AZFdTZemwVKgHhRG0FO/fXIVwvTRch6ZhYpYgvR5OQnCfQPUTefYESheEZULZJ1eqM8
-	2D+x5TpEoejBQ8XyOHNsSS5nfzju4Nfk8+eDFMxJi6CEdjoeK1TfOhXCb2qxNr7GBLtyheUrvKg
-	tJj9nOpQ89HvhZmg/H932EfEyeYBgAb/OaN1ZJIHlWp15kyJuNbE3PqFF6P10JNBxJZz2IlqrtG
-	T0Sk9WMdRle3B/jzyX5h2WjX1Qmm7SQSg5lgAXMHjFBqLVYuEeGO1FuysSBE76aBtQDY5myo4qf
-	sC1moi4oDJ7fbhMYS4G+syYeCjBgl/ko3Zr91rPkLIJ0WI6/4sZaot1h7eqS6su4+IvwY7YxsV5
-	4JrdbXQaIJ3r1cq3BSYdpnU7TtAO1+DUsuTWgspTDf4rpzSWjpGOTs7U5Gc/98LXrzqO7m93xLj
-	HqccBk0inxlKxjg0kzn2WOkaNCXOUO48h1wcjkJGj1Ot4VRtW3FgA6xdxwblWc2qW8nHJW4YpJy
-	prGzBJyJ3O3585/TMqF3AoApYRxnU1GOnt5rKV64OHDklpJfz2EZ0i40YYEp4OsQsiXBClf/R9W
-	vUpbepXg49rZvwE3svNjCIHoRFhFfPPVsEUGNCK8r0p3vePq2i2NYWs=
-X-Received: by 2002:a17:903:2b0f:b0:2ed:3ca1:848d with SMTP id d9443c01a7336-2f4a9516860mr20546245ad.25.1797146913278;
-        Sat, 12 Dec 2026 23:28:33 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b70e23sm13864485ad.42.2026.12.12.23.28.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 23:28:31 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-m68k@lists.linux-m68k.org,
-	Finn Thain <fthain@linux-m68k.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	Greg Ungerer <gerg@linux-m68k.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
-Date: Sun, 13 Dec 2026 15:28:19 +0800
-Message-Id: <20261213072819.2694518-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DwpTfi94
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 76259138023E;
+	Mon, 14 Dec 2026 04:49:23 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 04:49:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797241763; x=
+	1797245363; bh=HEZhw8sma1zV9v6M+/8wZPbl77Zx9m9hAE4wg01Bl1E=; b=D
+	wpTfi94X/9LIO/zy1X3wbzFbVorv+xNlxe1ifKh1WkMZXxojxW+5YvzYu6DNXuAL
+	EOyL/FGDqzHHVeP+Cw7p5yIUH4f98sJ9NSG8A4cMfJ46WnKBvOV6GinJOtsz4Jdb
+	/pNOa86SB22KdkH2t0inHNowfICLjHoJnaKKnju9A3bokQo+pUgC8Sm/1GA4qgU0
+	TQ6bs4eQHUuTg8m2FUbOWASnsMFei8yCm5wSEW1QpcE7WbMcwq0JYKo+gSWLC1UZ
+	qc2p0/ingwd9uGWKV0du9hc7njPjuIDWKjTdu/v3Me2TxoZCZfU/ZlDI3PbVBh7D
+	H8GV0PSgmWaM1t0X7sZtQ==
+X-ME-Sender: <xms:n7sfa3c4Zeh2OwnumJCuGLbYMa7UmYn6WYDGEOR2S2TKFfb8HTDEsA>
+    <xme:n7sfa4DIFv-ozGqQN2zLmArSts-9OY-XWhJaUNrd50ulam3RHDleIqGRS4E1hdJkC
+    3-0hrqQoSgfuePH8I8Kb0bqdwzldAk_7Q9vWJf_wCfahhcfwk05-VuKOg>
+X-ME-Proxy-Cause: dmFkZTEpEPXAtSjeTrXg5fFTTHpS3dqybqz4LCOPX9hZyrL9vUTqAo4WSQGTbS80PHZ2i2
+    78PcVWK4pt/Bv5V0t/tZ8Bq9ZpfsPMbUSFNTl2ZtuXUOV1FcRJMOW/9LmCdOkm97aFLHRo
+    8HnwR/oq+GEc/v9VPdmNP0VnWOa0ue0S6QYOyOdArz/885VXxg7VcZAIbn0RAgIn/q4s6+
+    xOvHLzM8Nbc9sGXXQ1/F9hJQaNtys9uzqjhy3EGesDnNB6LH7EHWNo7gnek3eEDm6w/uv2
+    ei7XM4yO9CvVe28oJG10p48t69G6AmnUt0lDqam6aQsR2TWhbUf+7rafLg1RokDsC+dnOF
+    DnSr6RM1qV1YOH7tfm/F4ooR8SZ32RRWvK26NNDa2XdhNWv6onBEC1oRXCNmbjBp310s/D
+    GWikYbYNxviMM68xYm7/W9VuSQykeGEuxr3E9ISR+/FQyj2P7lKE4xQftC2nW/ZOCCdeku
+    NHDDDUfa45XmdkNAR0RqhFtTCTH9TnCFKVIhivvdh6ZgQgIjMIcXnglfPpZfhMWsT1RZWY
+    2hznAcBjrtGHKbBv+hVRVSfIKJlR3KQSd3APnecVU4RiOzIlOJJhgPj5tyeeY8YpPstP0D
+    VTugojRtzNCPDzrbJxaGDoNtiIfgVIsUs8oLXaJhrGblsIjXZi/+ayiAfulQ
+X-ME-Proxy: <xmx:obsfa4_MhW-hQdjXLur38FnqaPHh6g4xZ98XEB6HKrWp3bishkajBA>
+    <xmx:obsfa7qxxNbZG5O2KOi_NWb09D6AH3tRL7HVxLySRgCdILtu5GkFuA>
+    <xmx:obsfa9A-7VqyhRy4LScFYo5kHKbdz1lP7XplKbg8t9wRKraCug0T4w>
+    <xmx:obsfa9yiACSxRuFzbYzodWpzAAZxuJfg0AcLMbZM07JHsL972xPKuw>
+    <xmx:orsfa4-pV6Lp0cNMfOj-3JJpdVWUjqta_bz9XpoUgl_9B-JoB2GltTH1>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id DDBDCF8009E; Mon, 14 Dec 2026 04:49:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -98,54 +83,57 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: As-CI54s9nPR
+Date: Mon, 14 Dec 2026 10:48:59 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Daniel Palmer" <daniel@0x0f.com>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
+ "Kuan-Wei Chiu" <visitorckw@gmail.com>,
+ "Michael Schmitz" <schmitzmic@gmail.com>, "Yiqi Sun" <sunyiqixm@gmail.com>
+Message-Id: <f657eef5-5f4f-4563-892e-c966181ca7b4@app.fastmail.com>
+In-Reply-To: <20261212021124.3869518-1-daniel@0x0f.com>
+References: <20261212021124.3869518-1-daniel@0x0f.com>
+Subject: Re: [PATCH] m68k: Fetch all six syscall arguments in syscall_get_arguments()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On 68020 and later CPUs, __fls() wraps the bfffo asm of fls(), which
-GCC cannot evaluate at compile time.
+Hi Daniel,
 
-Use the asm-generic builtin __fls() instead. For a run-time argument
-GCC emits the same bfffo sequence as before, and a constant argument
-is now computed at compile time. The kernel gets up to 3.9K smaller.
-ffs(), fls() and __ffs() stay as they are: for them the builtins
-generate longer or slower code.
+Thanks for your patch!
 
-Suggested-by: Arnd Bergmann <arnd@arndb.de>
-Link: https://lore.kernel.org/all/affe7da1-41aa-4710-bee0-5e3c2b8a8dfc@app.fastmail.com/
-Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
----
-One small cost, from a missed optimization in GCC [1]: _find_last_bit()
-in lib/find_bit.c executes at most one instruction more per call.
+s/Fetch/Handle/
+s/get/[gs]et/
 
-I have no 68020+ hardware. The ffs and bitops KUnit tests pass under
-QEMU with GCC 8 to 16. Finn, could you run them and find_bit_benchmark
-before and after on one of your Macs?
+On Sat, Dec 12, 2026, at 03:11, Daniel Palmer wrote:
+> syscall_get_arguments() is meant to return the six arguments of the
+> system call, the first in args[0].  The m68k version puts the syscall
+> number (orig_d0) in args[0] and the first five arguments in args[1..5],
+> so a seccomp filter sees every argument one slot late and never sees the
+> sixth: a filter checking seccomp_data.args[0] gets the syscall number.
+>
+> This turned up while testing the m68k BPF JIT: a seccomp filter
+> matching kill()'s pid in seccomp_data.args[0] never matched, and the
+> pid was in args[1].  A filter that requires all six arguments to hold
+> known values fails without this change.
+>
+> Fix up the order in which the arguments are copied to/from registers.
+>
+> Fixes: 6baaade15594 ("m68k: Add kernel seccomp support")
+> Reported-by: Yiqi Sun <sunyiqixm@gmail.com>
+> Link: https://lore.kernel.org/20260529094023.1428008-1-sunyiqixm@gmail.com
+> Suggested-by: Kuan-Wei Chiu <visitorckw@gmail.com>
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 
-Against v7.4-rc1. This patch also applies on top of the ColdFire
-counterpart in Greg's for-next branch.
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will queue in the m68k tree for v7.5 with the above fixed.
 
-[1] https://gcc.gnu.org/PR129143
+Gr{oetje,eeting}s,
 
- arch/m68k/include/asm/bitops.h | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+                                                Geert
 
-diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
-index e9639e48c6c3c..861d6878eb929 100644
---- a/arch/m68k/include/asm/bitops.h
-+++ b/arch/m68k/include/asm/bitops.h
-@@ -549,10 +549,7 @@ static inline __attribute_const__ int fls(unsigned int x)
- 	return 32 - cnt;
- }
- 
--static inline __attribute_const__ unsigned long __fls(unsigned long x)
--{
--	return fls(x) - 1;
--}
-+#include <asm-generic/bitops/builtin-__fls.h>
- 
- #endif
- 
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
--- 
-2.34.1
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
