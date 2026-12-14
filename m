@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242067;
-	b=ExTYB8NLKv/KHnjqp/78R2WNdQn7FVUEbfehgF8C4JiSswPxWQJbXsG4zQnzU7S0gJoT
-	 mB/6ItbDcYJlyIQymx8JhmdqPukE8vwmXVW5LnP+Z/XcmSWguBhC4zG0Y7vpPXwFZkbZo
-	 WcqD6w2MPUYpI/g30HOHAbV8EpYs7x0xn7LZgnR8ML8YhuED7nY6vHdGf9551AeJayZVg
-	 xSUKg+Qakn7EBuSJVvpCCAaVRYbbyBv3ZVKujid0w23s3XgVJ3mW2nMHGVUULe7puKRV3
-	 AS+INz42cQTYnFu899YofIQEsx0TeEhGdMe70w2bvdbp4zyX8DSZBAz+9QqxszVrkZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242067;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GD7PZWqvnwyTwHD3N73oHRzSpAXhsxfjvYmZu7lytJA=;
-	b=kqmWfJMZtJYLOvR8jK0kFVktJV2VQbXl7rPj9OkECfpwFGoe71c9JVmySlxjI0JNCFK6
-	 31Wq4oa0396DXc1iYo40yBw6o1hzs3bxCgJsC/f4G8lo/S+6r1U309NWvOT3CMeUaUHVb
-	 AZayaAbyxfYDgcgb+h3gfMf/7nTv5tH23bshLLLS5tbekXSTMMAc5fHaHAN3A7FK1aOy8
-	 LGW76bTm0Nt7EpcBIXoX3W8994K2tzTqUvNJjekQX3AoF7/W53HVxFSL7SzCLQtN5kQ//
-	 hEl4VGWbILOwkn2Q0oSzmte65gKnQlmdi3duM3K8NCWj492PFaHQ3JZjy7r0JuH6otQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cy4lCcpk;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797244834;
+	b=OL1x6z8TzTgXlWSPF/Ffgr36pr1YDs/z3gvUpn8G+TfDgp8bUv6KTtM5n0p1wbrarTmA
+	 G4G4zzzXid4HoMeQ6KvVpGSOlrCYMtjTIZk2bwiF8kzEQSuUJqoKzNlhoRNyfwSg0QR7J
+	 W8sJFTSADpqt1Jeoq33BQYwKtcsxe8N6/OiiCnIXAJkdvRtFxn0Qo61sieWoom6y+EoSC
+	 utvdxk21F3zfnImDLHk+xc5OpxyzqrPQjr0R3ONwzrHL5zjuuzfpINHIWBjE4lPjLom+T
+	 KvEuOk2Steuif3C0Cf0j8uLRLQbd4/UKz3fYcXf222KyTgF0pCzx0yjAz0JmPJexupA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+	b=C1VIhPA3N7gEl4KF3dP6q+rYHEbmYaI3VK+bVSg+xMqn1FcUp7BlsTFqVstey4YNuy64
+	 FEXbse61orc6WPf1CYejwz0O+aDZlQJ536QlxTLTUoaFz3rhR5yxe8PdG7uVd/ecPIcgC
+	 yBNyZ5aFbu8lnP0R340EmqX4FSrNZC76xFwwmfsx0EJrSoZCGO5P0sp5ZEMV6+WxM4HnH
+	 3qgWEBUbgDgSsNS5bGXP4ebOyIYUeVjIkXo1yOZMtLQS9hRJNZ6ZJwoGm5U0ffMcDTdLZ
+	 MYo7cCbPNnWcyIETBheU4yIVUg+vfaqKvJlFqj3USE8fV0KF5nDfViABAaaa2xVYAlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=u4xj5vmy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71B4606A329
-	for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 09:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71B4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E6B606A327
+	for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 10:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E6B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cy4lCcpk
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5262813801B0;
-	Mon, 14 Dec 2026 04:54:25 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 04:54:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797242064; x=
-	1797245664; bh=GD7PZWqvnwyTwHD3N73oHRzSpAXhsxfjvYmZu7lytJA=; b=C
-	y4lCcpksaW6XcMlZr9pviO8aWzWioNRphNZ5f29wpOIlN7BAFS2V/CAhYF7nUVyy
-	QIoS9CcRtXLeW58O47N/B08Dr/sJLoAEMXSKW8waWC33zres/SoPURzo2mYf9ck1
-	/BqdQ/aQM8xy+FJUswtj5Jk1ZbgzdUxvJSaBiclBGSP1QyrNHBvgNzCjJHlo1Wu7
-	2ILoMys91xJlSAt2dZ2WFajoFG2VPg6UmnwgEbFSVZpjwmdCNdMuhyIUn+HcHgo2
-	El5YuA02mG5EwqJlo4ma0sty2FCeq2hhJNggVdLbZdU701EnIfuOc6nZYn80H9HD
-	G0viddW2mjvHvRU3WhQhQ==
-X-ME-Sender: <xms:0Lwfa3PSDLgrxoJfdVluBTv3P9LMTRWkM0BgHsvXFiPZwj8ddPDCIg>
-    <xme:0Lwfa8zAG3pCH1wPep7-mJGSXgUsTStjgjSOwJwfrolh8eYSYZ4UbET4MohpJjbzK
-    MKoQwsvYSgCUDNOapAQ2yNwAqtdSPzLld6Euxv9_j1LNB2zMOTe5OSe>
-X-ME-Proxy-Cause: dmFkZTGyOtpAwft0d8WAZLb5USvg9MulT5vAoiT5qRgXj7N7BE/Q3+H6FzPZ9Wc2KD1Rk3
-    aK0ezbRyNbh9xnh/zZWgeL1QGF1Ek2kBsWS/EwZ3EdmPl7Qn1Zoi8rjjI2w3pAfvngE8hJ
-    MM9ncPCirmwXuuzrvorbiQvEpxvtwd7R/BpXvmJPK3IorV6xI2JEuq+Ek4GDZzprgvC1CM
-    /ObrjMwv+PHSqgZX1bdQZC4T8MyfGV8CmVou4xApfZvDeqBQhfYjG5menikH8kEs1BlOic
-    lgMTLu8/uxJC29UYF5D8lzHIQ09o3wRZHdGxVXiB1Q716NEU/VD7+a5chqPhLKKsts80EN
-    JffuAWZmM+d30UVnM6uoCLcUDGhLxeH7uW4WNdgxmqazP0ZeLVCJyIuvhWROTqe2uCFHjR
-    3ujic675PdGaKpIafO0pjFqFb8CiR3zhBNgy3fZPYqNlAm02N6iHsrM+hfh4eBqfjxAXns
-    2nOL/Fnydq+vnZ3sFAHcbLPCd9j7ZouibhJ9UzzFysKxQuD3kX/3VRk7i5x2JFVAbaPC3e
-    FPDvcU38hbSIowQKquF5gg1hjqAVHyTwBr5RtR/sg9zhGzOjiE8aP/sUrmCTe5uUZvdlI/
-    swAF0boNtsD+WUrg406nODCHlaAR5ZR32GSeAPAFpIJQQyUTtbjwAYiv8XOA
-X-ME-Proxy: <xmx:0Lwfa5YVbtW99YCAzao7yXFkYX06oeh5va1kwl2AWGPz1xUiOEyFmQ>
-    <xmx:0Lwfa5VOiMWjfQkXF9NOlLvQtztWyRoobIQAnZ25UOjEAtS8TqXdYw>
-    <xmx:0Lwfa3ibOI-QSf1Pazsjv4z5ZK2BlVZo-gO9VC34NCLmle6NO6Du1g>
-    <xmx:0Lwfa3tD2TC9v9KaWkQ2JF-AK78lRPntb9aF6Icv-0zkK4UfrbV0lQ>
-    <xmx:0Lwfa4nho7-qUmLmwezH62S5ZBrit1ZMBGCYcorYQD9Jg_EgYxgbq2Md>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 15C5FF8009C; Mon, 14 Dec 2026 04:54:24 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=u4xj5vmy
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1aefd1bf74aso2104081c88.1
+        for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 02:40:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797244833; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D3djbqnDRV1vAh15Rmgh4S0pI6vwHyeoceSpg/5/RNzT9ZqwlrBBEa/6FemHaMyVJ/
+         6Qmt33ZPk1omEiEGcHM7fSVBwFIs9TcbEY9Zcmm50GjYESv7dSU5NG877bX02AszTTay
+         u3skOVuo7lbeE7WoZL4+PjiBAzpjhBgjILOq+/Utu0ojmmfMT5Qh4jYXtup2yCede2Mh
+         tSVte7wAg0pKBwalA+Swe8ztLz/1FF/CI4swEI+NEXlcUCwXEbQ/Wie9FW52Yc4gPF/N
+         xfzy98HlVsHQ2iCeoq1ZJMlX6L9myoDBiFnck8KOR5CpvN6E8Y2set9B4gk0tsVK8F2K
+         0xUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+        fh=n9t4p2aJqWFFg1t9Q9Fnd6wNniB+vZbn6BMcaT/GTfg=;
+        b=M4IANbcXLKMc7bPU7wiQiY7LtN2wUSsp9oLLzL1LVpW65EsJvcFd8386/l6bYqN9xm
+         1igaYQ1PiHVLsJCqi/HaPuT9o4Ky3ZYy4P98lUn/m/sF7TTRAPp2n++5WLN4emz33Yf8
+         1plP4pGNAnKiBhsJlRnuyWCyQXc4hxUy2UqMg0aeOQB7ErZO/3+sEe2RFZ9ui4raZ9Ri
+         dYD6yHSCDrpXvLhr0ZnVDlhMvNhvahXSYnMGvTzC+v6CNYsUUCCK6vOw9TkW0kQNqCXo
+         QMmbKChmsDrMkcyyvn46XOG/LDK9wJm51fowqcNIax9d3fnCorhcFH7wMsOqfMkIjg6k
+         TDyw==;
+        darn=lists.linux-m68k.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1797244833; x=1797849633; darn=lists.linux-m68k.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+        b=u4xj5vmyHZfJMeDSZxcUjZrD+00q0tXgmGHg67bhuQ0AP94tDF66BoWGTj9ktxJNQA
+         F5Ajr93Rwe+EDjz6ByQlxKJGsE/fmmKruCf3O+eh4visPVKTo8Rm6wvY8UwcNHaxtrKT
+         NWC2sgNe6VeGs9fG/2aGpltUAUDQmPo7jAK70=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244833; x=1797849633;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+        b=swmXzwAEXbxTf9gHlApERFprKVrnZt6ZyHwO2dprVIGdLyAzW5aYiL2+C2UmyOwTv1
+         FOMhgNbYi/GD0fill7nEKgp4O8UWMwZE67OZ0vUG3drqOeo0NXOB5fCs/YOOP8LggrDk
+         Vwg6ob7MK6aGk5rn+3F0may+mHgflxKx2x1EDsgq07J2SQmac9LywNGzlwbXyc2QGKFT
+         oIRibc3hYg3lfgCuwRwXe5YbI1/Yw3xRNTXIe5PHP0Ra2D8N6DbAl624vnUe/wWbF0v6
+         +TA53G2dNEFtNpJNo3m6mztl3Y4SdLAtTYnDoQ+pctQlAG4+gLjiUSwUMOj2TyhkJHPV
+         9E7w==
+X-Forwarded-Encrypted: i=1; AL+hErGGKCYUkT22StlhduCs6/TJgQMMvbYzc96+UIhtdnkScpE5huvcuDKDlhd585yVDofINZWcbDpBak5z@lists.linux-m68k.org
+X-Gm-Message-State: APuU4Z+vrdieLZueU0FDAKG6Evk4gen6ylvE/DjKmi6jrVa7pwRdxczd
+	22oo1Q1iH6/oz7oLeiHqCK74ed76IgzcOi5oeB/9Ljk96jWx2f8hXKMrBJOtyE4lHcg6LQQg437
+	ZqI3iCdgKel0qPmVcoZrYkUme5fGIZQhTrWicA3zwHQ==
+X-Gm-Gg: AZFdTZeN4YV3EFmmj9FwWeIpunPLEr1/ddavsiLEQ913YysWmgfjcIw2ZP9LUOFQFgA
+	FEqF6vOk3NBZGLallTc52qaqooayrMXfpHQKdgoZ+CgY9WiV+wBFOUA3gGv1m10aBUF3fkqLany
+	97BtrKZZRw7Wxyoh47rwKq8HdgsAUR1OcDW3RIOZCTcgLEZp26CJ/rfuyNs/zn87K+o/m1GRBe6
+	I0+h1KkcOvd4jzq95TWbwFQABEYvXNfi7hkuX4HmWLgDuTz8Q5wAulhRkyVRqeJzqNjkbY6ojPg
+	6vJb9ij+LUlQrQr4EkLxUQEb8cWZ8/zEcjhab/rev7YT0rEuNkjR8oVeP8QciN0AxvURM9YtXCg
+	ktFnhItNx6mcxDVORCJu7uclLPcSW0AClFmXIm0WvjyDmtS1KxVTkUCU2b5cT
+X-Received: by 2002:a05:7022:6a3:b0:1b6:1dbb:59cc with SMTP id
+ a92af1059eb24-1b621461e09mr9187265c88.20.1797244832647; Mon, 14 Dec 2026
+ 02:40:32 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -83,48 +100,45 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Aq8KwOa1gP6w
-Date: Mon, 14 Dec 2026 10:54:03 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Daniel Palmer" <daniel@0x0f.com>
-Cc: "Greg Ungerer" <gerg@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, "Paolo Pisati" <p.pisati@gmail.com>
-Message-Id: <66ddfb2e-6c3e-473a-b608-6952bcfc6a2a@app.fastmail.com>
-In-Reply-To: <20261210102644.3643649-5-daniel@0x0f.com>
-References: <20261210102644.3643649-1-daniel@0x0f.com>
- <20261210102644.3643649-5-daniel@0x0f.com>
-Subject: Re: [PATCH v2 4/4] m68k: show the 68060's PCR in /proc/cpuinfo
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261213072819.2694518-1-shingekinocore@gmail.com>
+In-Reply-To: <20261213072819.2694518-1-shingekinocore@gmail.com>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Mon, 14 Dec 2026 19:40:20 +0900
+X-Gm-Features: Aa3M54qhNKDWux4Ohp6Xvhf-WQtj23XeaZXJkfmZhSE0FuRc_ag_WNXR71JHiFc
+Message-ID: <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com>
+Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
+To: Tzu-Ching Yang <shingekinocore@gmail.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+	Finn Thain <fthain@linux-m68k.org>, Yury Norov <yury.norov@gmail.com>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, 
+	Greg Ungerer <gerg@linux-m68k.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 10, 2026, at 11:26, Daniel Palmer wrote:
-> Add the revision information etc from the PCR to /proc/cpuinfo.
-> This is useful to confirm the 68060 you have is actually the
-> revision written on the chip.
->
-> My Amiga A4000 with a full 68060, revision 6 looks like this:
->
->   CPU:		68060
->   MMU:		68060
->   FPU:		68060
->   Clocking:	49.3MHz
->   BogoMips:	98.71
->   Calibration:	493568 loops
->   PCR:		0x04300601 (ID 0x0430, revision 6, superscalar)
->
-> Tested-by: Paolo Pisati <p.pisati@gmail.com>
-> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+Hi Tzu-Ching,
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5.
+On Sun, 13 Dec 2026 at 16:28, Tzu-Ching Yang <shingekinocore@gmail.com> wrote:
 
-Gr{oetje,eeting}s,
+> I have no 68020+ hardware. The ffs and bitops KUnit tests pass under
+> QEMU with GCC 8 to 16. Finn, could you run them and find_bit_benchmark
+> before and after on one of your Macs?
 
-                                                Geert
+I boot tested this on 68030/68040/68060 and it seems to work.
+It is a tiny bit slower (measured on 68060):
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Before:
+  [   66.040000] find_last_bit:               129455001 ns, 163993 iterations
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+After:
+  [   65.960000] find_last_bit:               131886874 ns, 163324 iterations
+
+(I did this a few times, all of the runs were close to these numbers)
+
+For "does it still boot":
+
+Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
+(040), Amiga 4000 (060)
+
+
+Cheers,
+
+Daniel
