@@ -1,71 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273165;
-	b=Sv3QZGDfBuTPWzuHGqY1HRUGp7mRzX70F4xb4ih9ytPi8ikRyq76ih7nhvJhEo0Qi9lH
-	 K+DYbHcKUsUMSD1wnNr5JBE/HpEpYDEIj2cpjmoalA/WGRJQtebPC32z21RIjP8FhFin9
-	 +gqO7JZCIRBnYj/zesLTVwLrbxT6rHKkB4Bn12tHBF4Zvbha8rM6Wo6Pf2wCo0tb+Jnlt
-	 idxMfpV98/SBeV4omd6T2phL9Z3vuhRl8v0jqy3Xidk/SYKTMoSG7jdt4HPJTXthPd/In
-	 /bPSDdjMhM/oeeftSMgT17O51q96neCzXw5gfuSsv4WCBB6mPnk+O06Z+Dr6JJ/m1tA==
+	t=1797288865;
+	b=Hx6GesgZ6wK4tQIET9iTYoFoiiAIgickP2kf7aIT8252Kt/2onVQsugsk+NnSXy9FKkF
+	 ACOm9D4CmbVBswy4Ez1X2/biYRA3NIueR7QeXoSGLH071V0Mk8ucT0Y/7L7gn8UfKQB+w
+	 ycQvlX5HL9vxKzj+55KD3icfOiDlO0ilosRqazjudEDOn1fJhHnqXMt3f8LHAbpft8Gza
+	 /EYicQW2q375riSwxGATLbRu53E2Fzg7EMibUTz+x5/GzNIngZeE2LIexG7inAB59PRZ7
+	 36r2oSZWPcx9n23gdWfOYvM+jUmdbQurdbR6kkp8qZoyP1DI/+JhMUn+WACrRp+oOWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288865;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=kj7Ms/YGI8eWr7McNX0z1ubxFqUZ1LreR1rb6hp+sSw=;
-	b=M3UhKy+Jait0qhA7OA05AicgJJQ/AKVm1qyOzDsqgWvWq73/fmv7M2W0Lwmn8HYZ3DLH
-	 vB2GTip5W7Rs2fksU5EzWKjICRh03gWDUQixbapp7psh6evYM2khMA3o9la/Y+d+QN5YV
-	 oWORnPs1KpTB1u8AXYLbi8GEzFlwCU66KFla32rGQGOee7xIW2PbUCJ0RJ5X4CxDsh2oC
-	 xxHWLwU+t8oCVl+lqk/p93q1WmFLkhJUgorHkaXNG9E0X5TA0vNiWpOqW29H2MCNIPzIM
-	 P8qStFRBwADC6EySPlbm2Ul33HJYTeJn4h3LfQnr6socqYK+hKOVC89oQZFmGZ5ykPQ==
+	bh=+j5hAXMmO5dMI9IBX6mdt6/0ZqT2RNbvBExIwHHqInI=;
+	b=fifJJNK9KDMS2eSJUD942wMVmEWF+jHHr0Rrm9Xzi7TXtXlfehfuwOGmPuJLAimK5tfB
+	 mCuWJCWUeYpPmHuMfvbArFlF6feWgzui9QbzAXAVpKFHoK3v6l2Em7Twb7AjMoPXOUG4m
+	 WlF6jmJrERsAQ7iu3jnKzRidYyzbF8tzk48sMVQ7BVXcSvFU37E1v44ZH355u4F6b6cA/
+	 t5AgDNNocD2ilSl44BvXErAuUPJpEcsEY+iYdOmqh5Zevcl+0K5tdTfZWYDbdTBAmY6/v
+	 /I2CJYOLZo/tv/gNdTDa4bXiXo46P5kAzjbcm5wetFAV9UctDCeNDE0rlGAVFUQnyQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fkgd/3gw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr1ZJK+Q;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2687C606A327
-	for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 18:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2687C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9EC606A326
+	for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 22:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D9EC606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkgd/3gw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr1ZJK+Q
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A4F4B6128E;
-	Mon, 14 Dec 2026 18:32:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A601F01564;
-	Mon, 14 Dec 2026 18:32:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D3C396185B;
+	Mon, 14 Dec 2026 22:54:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B541F00936;
+	Mon, 14 Dec 2026 22:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273163;
-	bh=kj7Ms/YGI8eWr7McNX0z1ubxFqUZ1LreR1rb6hp+sSw=;
+	s=k20260515; t=1797288863;
+	bh=+j5hAXMmO5dMI9IBX6mdt6/0ZqT2RNbvBExIwHHqInI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fkgd/3gwKR3of1g+PfTgHNrShR4XKCH5piqVo4F4I0RfvBEuZLSlv9IsWrnii1C0v
-	 Jfw+++VsLtDlH3KH/8U/bkH2tYHF3fRLYeKQf+HyCq/Y7w9nM6wcpM+InML/Ggr900
-	 iOgwW2GCVKrUOGewYyzLPJV5LJDbvYinLGcdI/BOMSeW5qx7WIFVDcF+dk8ijWYpEh
-	 w7qw8pB8+ld9k/tus6IIKXR1xi21rUCZHMrfl4iUccP9J8nEOrMMzqbFDrBldJV85N
-	 Ud2HlC0p/mQFqpgXNxtMyI1Cs7baKKlU/jyHQ+6hb8LfXQ4RL4c8/KNfLd3GofylyA
-	 vYXo+capD3eLQ==
-Date: Mon, 14 Dec 2026 19:32:38 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Magnus Lindholm <linmag7@gmail.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
-	Linux-Arch <linux-arch@vger.kernel.org>,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
-Message-ID: <ayA2Rp77myFV2e-b@kernel.org>
-References: <20261205122309.104396-7-blum@kernel.org>
- <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
- <axaaB18hgF0mUc7t@kernel.org>
- <CA+=Fv5RwWN0QtAxY0sZZqC2ostN1rdozHxjQrH9ngjKdGDoZVQ@mail.gmail.com>
- <e0db8b8d-5407-4c5d-8364-9860ed7f4612@app.fastmail.com>
- <axfcBLWiTMcctQod@kernel.org>
+	b=Jr1ZJK+Q3VFyQEM2ixnEqdtr9o9CtgLbaYNpy9AB+Ft5YKti5TcOiGnMeflMinbO1
+	 pTj8wvtGsHdZE8lDx0w1BIuTLH0k1g8yt0jOzWcnR1KqKBBXDyMy2hEPmalYj3Auj9
+	 +BSpihZph1rW3GocxiwoJrl4G4w+K1MH0DmXGTIJL31wpESe6+z5DLdh05eEFPyXD9
+	 ZwgsMVGgJ1ffUsyasqXXP3GfuFBxRkiTkgcLw6FtNobsWTJB5hycztocoGO1Hc6ZrC
+	 uWV9nQvacnEsXE5BcZrWYT4vpgxb3UFp1G3el8tywM98c8U7IoTFPIgvAQdOYGjm/u
+	 CI3Yge2NJXdAw==
+Date: Mon, 14 Dec 2026 15:54:13 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>,
+	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>,
+	"John B. Wyatt IV" <jwyatt@redhat.com>,
+	John Kacur <jkacur@redhat.com>
+Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
+Message-ID: <20261214225413.GA1245957@ax162>
+References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+ <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
+ <ayAOvkPr6bOMI4iA@gremlin>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -77,37 +98,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axfcBLWiTMcctQod@kernel.org>
+In-Reply-To: <ayAOvkPr6bOMI4iA@gremlin>
 
-Hi Arnd,
+On Mon, Dec 14, 2026 at 03:46:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Yeah sorry, there's a mismatch I think maybe in how mm typically does series
+> (respins resend everything) vs. perhaps what other subsystems do where a respin
+> might subtract already applied patches, + I'm rather used to the former.
 
-On Tue, Dec 08, 2026 at 11:29:30AM +0100, Thorsten Blum wrote:
-> On Tue, Dec 08, 2026 at 10:31:15AM +0100, Arnd Bergmann wrote:
+Yeah, in general, rebase series on kbuild-next-unstable or
+kbuild-for-next, which will flow into -next, as that is where I expect
+other people will generally be applying series. I think it is much
+easier for us to take incremental patches and squash them ourselves in
+git as we see fit than sub out a whole set of commits in our history
+wholesale, especially since there are times where we do want to see the
+incremental fixes with full justification if they were subtle problems.
+
+> In general I wanted to keep all of the 'not yet upstream' stuff in one series so
+> somebody without it could apply all of it in one go.
 > 
-> > Could we keep the constants out of asm-generic/serial.h though?
-> 
-> The constants can be used in many other places, I just left them out for
-> now to keep the series manageable:
-> 
->   arch/arm/mach-footbridge/isa.c
->   arch/mips/loongson2ef/common/uart_base.c
->   arch/mips/mti-malta/malta-init.c
->   arch/mips/mti-malta/malta-platform.c
->   arch/mips/sni/a20r.c
->   arch/mips/sni/pcimt.c
->   arch/mips/sni/pcit.c
->   arch/sh/include/asm/smc37c93x.h
->   drivers/bus/hisi_lpc.c
->   drivers/media/rc/serial_ir.c
->   drivers/tty/serial/8250/8250_aspeed_vuart.c
->   drivers/tty/serial/8250/8250_pnp.c
->   drivers/tty/serial/8250/serial_cs.c
+> If it makes people's lives easier, future revisions can just do the incremental
+> bits + I can say that in the cover letter? Nathan - what do you think?
 
-Are you okay with having the constants in asm-generic/serial.h given
-that there a quite a few places that could benefit from the shared
-constants?
+I think that would make our lives easier as maintainers and it is easy
+enough to tell people to pull one of the aforementioned branches before
+applying (if they don't just want to use -next directly) with a note in
+the cover letter.
 
-If yes, I'd drop the Alpha changes as suggested by Magnus and send a v2.
-
-Thanks,
-Thorsten
+-- 
+Cheers,
+Nathan
