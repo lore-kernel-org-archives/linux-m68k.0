@@ -1,92 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288865;
-	b=Hx6GesgZ6wK4tQIET9iTYoFoiiAIgickP2kf7aIT8252Kt/2onVQsugsk+NnSXy9FKkF
-	 ACOm9D4CmbVBswy4Ez1X2/biYRA3NIueR7QeXoSGLH071V0Mk8ucT0Y/7L7gn8UfKQB+w
-	 ycQvlX5HL9vxKzj+55KD3icfOiDlO0ilosRqazjudEDOn1fJhHnqXMt3f8LHAbpft8Gza
-	 /EYicQW2q375riSwxGATLbRu53E2Fzg7EMibUTz+x5/GzNIngZeE2LIexG7inAB59PRZ7
-	 36r2oSZWPcx9n23gdWfOYvM+jUmdbQurdbR6kkp8qZoyP1DI/+JhMUn+WACrRp+oOWA==
+	t=1797319981;
+	b=HbA+yn8h9Yuy7l7atwe0HQ/4bjdIfxOrVvc/TJffpNwOQbhcWG2ztLIYK0nlfHA6cIdj
+	 DSOVmCvX8k65CBsopB1B60F9q3d+Q8yzK8vcmx02NDBMKqkMaqRXYQhfhxbQGqcEOYf8T
+	 gCfzygaNq7diYqor1U8Ay8adKUxFhGbzf6+bTuhXsGfCNY1bOmMBEd7fJEUgs+ITm3sQY
+	 P30elKqQqyDsCvlYZgYE+AFyABSVY0OYSvgs+h7OOmswo2WlD1vqHqExSLl1UufYCwEp6
+	 8el6pgfjVZ3OJ5g247lbtqSpQog4OWqa6RCNxlzQB4BZU9BYGhbt36VTNcJrF4tf+WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288865;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+j5hAXMmO5dMI9IBX6mdt6/0ZqT2RNbvBExIwHHqInI=;
-	b=fifJJNK9KDMS2eSJUD942wMVmEWF+jHHr0Rrm9Xzi7TXtXlfehfuwOGmPuJLAimK5tfB
-	 mCuWJCWUeYpPmHuMfvbArFlF6feWgzui9QbzAXAVpKFHoK3v6l2Em7Twb7AjMoPXOUG4m
-	 WlF6jmJrERsAQ7iu3jnKzRidYyzbF8tzk48sMVQ7BVXcSvFU37E1v44ZH355u4F6b6cA/
-	 t5AgDNNocD2ilSl44BvXErAuUPJpEcsEY+iYdOmqh5Zevcl+0K5tdTfZWYDbdTBAmY6/v
-	 /I2CJYOLZo/tv/gNdTDa4bXiXo46P5kAzjbcm5wetFAV9UctDCeNDE0rlGAVFUQnyQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319981;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
+	bh=d+HbYZ/rvxQXJFhtp8Zqnv6MZx+jbSezhsNCQ6Pv8Sk=;
+	b=kLlmx6ZJF+qz4dfzhYfo95RwEmuPuJ90/RAtyNNH3+UTwi6AgxXRrOHJQbWol0J7cE6h
+	 +LPn3uEqW35kWx9nPj5aaszbVG4XRkixgf8esFMjpcSETbdQIW/Hec9M4taGEByej/+Rn
+	 Ibjyrkvs3B5mslPmrMoPKV0sfyzz3p7Qj65UkfLMuDZ+obG6RX5pX2+Utudftiqkc/z8s
+	 7QSVoC5ujVqiA30MkM1TTeDWcDUCrlQBduE9MjScts5HzkAqCoOBvLRQOw4QmYKAHMLYk
+	 Q4hj+EBdPznvEQBEFYub1fcjoUXg1PWh+FetgraqHFgC09fNUtWnQmeq1rxks4kkxhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr1ZJK+Q;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NU28LFCN;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9EC606A326
-	for <linux-m68k@lists.linux-m68k.org>; Mon, 14 Dec 2026 22:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D9EC606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A2D606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 07:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A2D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr1ZJK+Q
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D3C396185B;
-	Mon, 14 Dec 2026 22:54:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B541F00936;
-	Mon, 14 Dec 2026 22:54:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288863;
-	bh=+j5hAXMmO5dMI9IBX6mdt6/0ZqT2RNbvBExIwHHqInI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jr1ZJK+Q3VFyQEM2ixnEqdtr9o9CtgLbaYNpy9AB+Ft5YKti5TcOiGnMeflMinbO1
-	 pTj8wvtGsHdZE8lDx0w1BIuTLH0k1g8yt0jOzWcnR1KqKBBXDyMy2hEPmalYj3Auj9
-	 +BSpihZph1rW3GocxiwoJrl4G4w+K1MH0DmXGTIJL31wpESe6+z5DLdh05eEFPyXD9
-	 ZwgsMVGgJ1ffUsyasqXXP3GfuFBxRkiTkgcLw6FtNobsWTJB5hycztocoGO1Hc6ZrC
-	 uWV9nQvacnEsXE5BcZrWYT4vpgxb3UFp1G3el8tywM98c8U7IoTFPIgvAQdOYGjm/u
-	 CI3Yge2NJXdAw==
-Date: Mon, 14 Dec 2026 15:54:13 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>,
-	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>,
-	"John B. Wyatt IV" <jwyatt@redhat.com>,
-	John Kacur <jkacur@redhat.com>
-Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
-Message-ID: <20261214225413.GA1245957@ax162>
-References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
- <ayAOvkPr6bOMI4iA@gremlin>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NU28LFCN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797319979;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=d+HbYZ/rvxQXJFhtp8Zqnv6MZx+jbSezhsNCQ6Pv8Sk=;
+	b=NU28LFCNGkN6tKHQ0PoBOLp3LPZ7fj/eDHTbXxKyU2deEUa+5TZCIgJ3tFv6ckFF25QH5D
+	o8vxpnmCbUD5UZ/7PjWlF4uantKMGlYV4q3yq411+m1qs6iBaTU+TCEKRpF6hkFFh36vVU
+	vbfSU1EVFzVbA7VQYc3Ac9LERkiQ7gw=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-627-sOq5wo4PMfKD5lMZXPgNcQ-1; Tue,
+ 15 Dec 2026 07:32:55 +0000
+X-MC-Unique: sOq5wo4PMfKD5lMZXPgNcQ-1
+X-Mimecast-MFC-AGG-ID: sOq5wo4PMfKD5lMZXPgNcQ_1797319974
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7D135195608C;
+	Tue, 15 Dec 2026 07:32:53 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 68DC718004F5;
+	Tue, 15 Dec 2026 07:32:51 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org,
+	Daniel Palmer <daniel@0x0f.com>,
+	linux-kernel@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>
+Subject: [PATCH] m68k: Replace __ASSEMBLY__ with __ASSEMBLER__ in the m68060.h header file
+Date: Tue, 15 Dec 2026 08:32:49 +0100
+Message-ID: <20261215073249.53046-1-thuth@redhat.com>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -96,34 +77,52 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayAOvkPr6bOMI4iA@gremlin>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Mimecast-MFC-PROC-ID: OpBFihX6vGRdVAn9_6HCFwyiNHbWYkoTYUdHo9mXKfU_1797319974
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Mon, Dec 14, 2026 at 03:46:47PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Yeah sorry, there's a mismatch I think maybe in how mm typically does series
-> (respins resend everything) vs. perhaps what other subsystems do where a respin
-> might subtract already applied patches, + I'm rather used to the former.
+While the GCC and Clang compilers already define __ASSEMBLER__
+automatically when compiling assembly code, __ASSEMBLY__ is a
+macro that only gets defined by the Makefiles in the kernel.
+This can be very confusing when switching between userspace
+and kernelspace coding, or when dealing with uapi headers that
+rather should use __ASSEMBLER__ instead. So there are currently
+some efforts going on to standardize on the __ASSEMBLER__ macro
+that is provided by the compilers, thus let's use this macro
+in the m68060.h header, too.
 
-Yeah, in general, rebase series on kbuild-next-unstable or
-kbuild-for-next, which will flow into -next, as that is where I expect
-other people will generally be applying series. I think it is much
-easier for us to take incremental patches and squash them ourselves in
-git as we see fit than sub out a whole set of commits in our history
-wholesale, especially since there are times where we do want to see the
-incremental fixes with full justification if they were subtle problems.
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ This fixes the "m68k: Add helpers to read and write the 68060's PCR"
+ patch that is currently in linux-next. Feel free to squash it there
+ instead of picking up this patch separately if that's more convenient.
 
-> In general I wanted to keep all of the 'not yet upstream' stuff in one series so
-> somebody without it could apply all of it in one go.
-> 
-> If it makes people's lives easier, future revisions can just do the incremental
-> bits + I can say that in the cover letter? Nathan - what do you think?
+ arch/m68k/include/asm/m68060.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I think that would make our lives easier as maintainers and it is easy
-enough to tell people to pull one of the aforementioned branches before
-applying (if they don't just want to use -next directly) with a note in
-the cover letter.
-
+diff --git a/arch/m68k/include/asm/m68060.h b/arch/m68k/include/asm/m68060.h
+index 2e87c33c54712..b96a4cd06445a 100644
+--- a/arch/m68k/include/asm/m68060.h
++++ b/arch/m68k/include/asm/m68060.h
+@@ -14,7 +14,7 @@
+ #define M68060_PCR_DFP		BIT(1)		/* disable the FPU */
+ #define M68060_PCR_ESS		BIT(0)		/* enable superscalar dispatch */
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/types.h>
+ 
+@@ -31,6 +31,6 @@ static inline void m68060_set_pcr(u32 pcr)
+ 	asm volatile (".chip 68060; movec %0,%%pcr; .chip 68k" : : "d" (pcr));
+ }
+ 
+-#endif /* __ASSEMBLY__ */
++#endif /* __ASSEMBLER__ */
+ 
+ #endif /* _ASM_M68K_M68060_H */
 -- 
-Cheers,
-Nathan
+2.56.1
+
