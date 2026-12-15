@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345918;
-	b=poac0pbZK8NYGEM2RJ6XLMNyf6/zrLUgH4HCMjkRyRK6bzZlyvl37HEcDdAlILVi3aIQ
-	 mmmWhVUjiyRvbF55dlQqGQs8Lek/6jnMjSdE5fGHrfTyN/EnxB0yxMptf65nlok7dj7ap
-	 mjqFX1eSlkAb2dNzOSKT0aJNBADf+nsnAodI7kvQVw2mBkGla4bb0RfwDtlLA6u0Ly9R2
-	 h+yunl9gvX6X4V0T4ne0fH+zmdo7MCz2J0tsFVoyCjAmcxSycYhGdN5jVz6xXNS5wcbly
-	 SUuuPE8REDlvnrI5Udle+y0t16AL90b88E5yrCdPwKK735dhmziq18z4zzhwOiMhakg==
+	t=1797345922;
+	b=mksjNfz3ea1nNxp8IYib8yUGRcC8AdPLX1CX2X3CGW7tP+lA5SvOVyaTrBCnSMCUxdWJ
+	 Q7X/WUvTY1z3LvBy9ToGS35FIV5KJIMqryGEv4eppSwGGhnJsi2B67rvFQACVFe6Bx0kh
+	 cr3M+tpV/32FMY6GalPghLFY/Ery18vNuj7tRFjXCCDo0YVpvklL3wtVgWBf7amp1/F7d
+	 ZWZ2VZLYIYCxrwowKZEkV3/RAYRasI1ONivxNNDpq00ho0dVA2/g4nyZK7xqBgOlBGpns
+	 +qBI8lAkX4pipJP6I2l4cYqRaa5QZoNinoA83u1pCSX1a1EnPhOiOfbqKSfPfDtr36Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345922;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
 	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:Date;
-	bh=+u2WeSChmEnUezmCa7LFujO1IOZIPero7Mhxs0g3fBo=;
-	b=KIK2ctzOcYHUBvKj1xpWGmq66VnfLiVDfnlX7ticDW/FPdRDOV35/3pgvmJFk9c1GQ6m
-	 4mVff1Y/kT6jVqCpR/Vqqjd/Sfnkzl5jhZNQa/flEmftlgINwoIBQJwsZv/gYX51QSkCh
-	 TvrzYXa9TiL3lqoeJrZkHVtYqfjYoahIamxpG/RO2sodErF1S8i1dVo5AtAhEz5o7mAs2
-	 ekgUxx1Kg9yrL75UG4x8o8XiL617W09EnRyZIz+rCY4v13OpxHKi0c15+T+47fNlW1x07
-	 dYKvHfmbPV+h1e7jpxG4vAR8/N19L4CCvKS2ZbO0NAPc95YSOXlwiH+lXIVUR0QnArA==
+	bh=fyjYdqOiWCadCz54VvFK69yvE0StRbOho3MRJy4kTys=;
+	b=DzBnoaWPYiDM4gnfpMpkMZpILO4sOojP3C21qIRUi33NliDGQJp1BFn3gp+4OKmkVtwT
+	 O7M3TSigwq5eZL+glYIX+gekV8PAk3Y3ee1veR58yXIQTPbgCfkKGlYkPkai86SFF+GuM
+	 otNsYoRgFVeDMrwXQ3orngo7TS8OPpjqgKRFSA93bNzSi2xc8d0X/cYP5OVWjkOdHhONT
+	 9Ht/5uBsX1boitaqVub3BdJoNvLhvD29tqiNeLmLZgBBdX+UCGMrZI/ke2bCJvNQ7jXK3
+	 dqseyWqqzZqncNcHkaIwM5hfAyBiXwKGHhpB2Li8jO7mSkEQnetYsfPlPigFglgU7Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/v81bwe";
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SARgmWHN;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2F5606A329
-	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2F5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A991606A31D
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A991606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/v81bwe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SARgmWHN
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2A1D241739;
+	by tor.source.kernel.org (Postfix) with ESMTP id 4645A624E7;
+	Tue, 15 Dec 2026 14:45:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4181F01564;
 	Tue, 15 Dec 2026 14:45:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 920971F01564;
-	Tue, 15 Dec 2026 14:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345918;
-	bh=+u2WeSChmEnUezmCa7LFujO1IOZIPero7Mhxs0g3fBo=;
+	s=k20260515; t=1797345920;
+	bh=fyjYdqOiWCadCz54VvFK69yvE0StRbOho3MRJy4kTys=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N/v81bwespbGf/GgSmFrEyJMti2STp1rd1NoovO/iNdLRUg2yxgmCauJzNELTd+w1
-	 Ow8AXqJfKQM/FAvhcAVIz4T0fmy67d9wW2HFlmjlCDeZU60Nv7RkznJEBuyb0tBcaP
-	 Z5ll8+hz1cH8yyUpn87mGBqDbuWWirEJRIrHth31zJWqNI3jXK2+NAGbf26whi+Rni
-	 jdVHQkjzj6aTUmlfO6t8y+5wCrWPD228n0pUjNguepGEpqsCUK9UkOkSSQuprE0jpg
-	 xsB4keRRdWg0afFpUNCxK/jFD2T8eweVd1cr2wCXjsDgUz5eP+in5S7/AuJSTBojTO
-	 q0OoGD/af0YEg==
-Message-ID: <sashiko-outbox-270865@kernel.org>
+	b=SARgmWHNWDLQfogFpHMKEl6XTDWMH7nID13R+aajPi4u1rKXgKb09W3xbWtDB/4QA
+	 VHizppSa0KVZ7MSgVRCkY8epauyYl7OcvYB78yY+seAEsEMWcVHSivRhurS2E5ySrr
+	 eiO2DtMmFEpqGBtBak15BtdnZpQqU5pZz+EydYp2hBnlWR0MZJrbJlBy7vnTRf5wdc
+	 9fiACh2h8yzhJkh483IKqVgCB+IGg3A9cPvyPMhnL4RKvRudO8UzvPey6c0apvLSo7
+	 UHRx3ps8A/lrgekJFC/QB8LC6PColsHaRatx0c4ORY/UAzY/d0iZrS/iEk/6YUppje
+	 9XUSdXokrMNxw==
+Message-ID: <sashiko-outbox-270866@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 4/7] modpost: emit module descriptors as assembly
+Subject: Re: [PATCH v8 5/7] kbuild: batch module finalisation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
@@ -70,9 +70,9 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
  B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
 Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261214-build-speedup-v8-4-166975741d62@kernel.org>
+In-Reply-To: <20261214-build-speedup-v8-5-166975741d62@kernel.org>
 References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <20261214-build-speedup-v8-4-166975741d62@kernel.org>
+ <20261214-build-speedup-v8-5-166975741d62@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-m68k@vger.kernel.org
@@ -84,89 +84,74 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:45:16 +0000
+Date: Tue, 15 Dec 2026 14:45:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] modpost: overlong module name triggers fatal() abort in
-  add_asm_this_module()
+- [Low] kbuild: unconditional seq fork and sub-make for small or serial
+  module builds
 --
 
-commit d0a3733df5e6fc5d2be2814521461279bfd052a5
+commit d3f632fccd3e2114376472a1fc1277dc4233ece6
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-modpost: emit module descriptors as assembly
+kbuild: batch module finalisation
 
-This commit changes modpost to emit module descriptors as assembly
-(*.mod.S) instead of C (*.mod.c), deriving struct module and struct
-modversion_info layout from a new module-offsets.h header.
+This commit splits module finalisation in scripts/Makefile.modfinal into
+chunks of 128 modules, dispatching each chunk via a recursive make
+invocation while building .module-common.o only in the top-level instance.
 
-> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-> index d2a8388a6c1b5..d01db8928517b 100644
-> --- a/scripts/mod/modpost.c
-> +++ b/scripts/mod/modpost.c
-
-[ ... ]
-
-> @@ -2210,30 +2061,445 @@ static void write_vmlinux_export_c_file(struct m=
-odule *mod)
-
-[ ... ]
-
-> +/* Zero fill up to the offset. */
-> +static void asm_skip_to(struct buffer *buf, unsigned int *pos,
-> +			unsigned int offset)
-> +{
-> +	if (offset < *pos)
-> +		fatal("__this_module field at offset %u overlaps the previous one\n",
-> +		      offset);
-> +	if (offset > *pos)
-> +		buf_printf(buf, "\t.skip %u\n", offset - *pos);
+> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+> index 75e9effdf02ce..a02c317e06453 100644
+> --- a/scripts/Makefile.modfinal
+> +++ b/scripts/Makefile.modfinal
+> @@ -13,9 +13,30 @@ include $(srctree)/scripts/Makefile.lib
+>  # find all modules listed in modules.order
+>  modules :=3D $(call read-file, modules.order)
+> =20
+> +modfinal-chunk-size :=3D 128
 > +
-> +	*pos =3D offset;
-> +}
-
-[ ... ]
-
-> +/* Emit one field of __this_module, returning its size. */
-> +static unsigned int add_asm_this_module_field(struct buffer *buf,
-> +					      const struct this_module_field *field)
-> +{
-> +	if (field->is_name) {
-> +		buf_printf(buf, "\t.ascii \"%s\"\n", field->value);
-> +		return strlen(field->value);
-> +	}
+> +ifdef modfinal-first
 > +
-> +	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s\n", field->value);
-> +	return MOD_SIZEOF_LONG;
-> +}
-
-[ ... ]
-
-> +	for (i =3D 0; i < nr_fields; i++) {
-> +		asm_skip_to(buf, &pos, fields[i].offset);
-> +		pos +=3D add_asm_this_module_field(buf, &fields[i]);
-> +	}
+> +# this instance handles the chunk of modules.order starting at $(modfina=
+l-first)
+> +modules :=3D $(wordlist $(modfinal-first), $(words $(modules)), $(module=
+s))
+> +modules :=3D $(wordlist 1, $(modfinal-chunk-size), $(modules))
 > +
-> +	asm_skip_to(buf, &pos, MOD_SIZEOF_struct_module);
+>  __modfinal: $(modules:%.o=3D%.ko)
+>  	@:
+> =20
+> +else
+> +
+> +modfinal-chunks :=3D $(addprefix chunk-, $(shell seq 1 $(modfinal-chunk-=
+size) $(words $(modules))))
+> +
+> +PHONY +=3D $(modfinal-chunks)
+> +$(modfinal-chunks): chunk-%: .module-common.o
+> +	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modfinal modfinal-first=3D$*
+> +
+> +__modfinal: $(modfinal-chunks)
+> +	@:
+> +
+> +endif
 
 [Severity: Low]
-Can an overlong module name trigger a fatal() abort in asm_skip_to()
-here?
+Does this unconditionally fork seq and spawn a recursive sub-make even when
+modules.order fits in a single chunk?
 
-check_modname_len() records a non-fatal mod_error() when a module
-basename reaches MODULE_NAME_LEN so modpost can finish checking the
-remaining modules.  main() still calls write_mod_S_file() on it, where
-add_asm_this_module_field() advances pos by the full unbounded strlen().
+For single-target .ko builds (and small configs or M=3D builds with at most
+128 modules), the top-level instance still runs $(shell seq ...) and spawns
+a child make that re-parses auto.conf, Kbuild.include, Makefile.lib, and
+modules.order with no parallelism benefit.
 
-When the name overruns the next field offset (which under
-CONFIG_RANDSTRUCT can sit immediately after name) or
-MOD_SIZEOF_struct_module, asm_skip_to() hits offset < *pos and aborts
-with a misleading layout-overlap error, dropping later diagnostics.
+Non-parallel builds (make -j1) of large configs also run every chunk's
+sub-make serially, repeating that startup and parse work for each chunk.
 
-Bounding the emitted name or skipping add_asm_this_module() when the
-name is too long would keep the non-fatal behavior.
+Checking in pure Make whether modules exceeds modfinal-chunk-size (for
+example with $(word ...)) and handling small lists directly in the
+top-level instance would avoid the extra seq fork and sub-make.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
-dup-v8-0-166975741d62@kernel.org?part=3D4
+dup-v8-0-166975741d62@kernel.org?part=3D5
