@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797345922;
-	b=mksjNfz3ea1nNxp8IYib8yUGRcC8AdPLX1CX2X3CGW7tP+lA5SvOVyaTrBCnSMCUxdWJ
-	 Q7X/WUvTY1z3LvBy9ToGS35FIV5KJIMqryGEv4eppSwGGhnJsi2B67rvFQACVFe6Bx0kh
-	 cr3M+tpV/32FMY6GalPghLFY/Ery18vNuj7tRFjXCCDo0YVpvklL3wtVgWBf7amp1/F7d
-	 ZWZ2VZLYIYCxrwowKZEkV3/RAYRasI1ONivxNNDpq00ho0dVA2/g4nyZK7xqBgOlBGpns
-	 +qBI8lAkX4pipJP6I2l4cYqRaa5QZoNinoA83u1pCSX1a1EnPhOiOfbqKSfPfDtr36Q==
+	b=osTiPWa0FSk7pDaExPrwM0Vs7JmGSAXPEFAR/x+q5nzOK0ZN10qud6m3f/p46SNhKzzq
+	 G8Wtnc7LNaZqz7+wxX8xPmfOgKCv9lvt6AHXn9p6dM/FkszegbLY9OCD90sc6Y7ZyGbKt
+	 0UgBafuCxUGrwNMQI2GFdh3lVufKKWTssoJXLLsyTgPYGU9pRlCgll1ONQ5IzoJeoWp0X
+	 JUHseyjNaR8B4ryoUGpxtWlyBcpOMN7hcEBucn/wBACFY5BiFiLwpXlSExn7wrk3L19ty
+	 2xSVZmVicys9GvM9N3kzQR4QiU3px0DpwLQLT5xuxfb0+7ukZPbkCnePn0lkbvwcGLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797345922;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
 	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:Date;
-	bh=fyjYdqOiWCadCz54VvFK69yvE0StRbOho3MRJy4kTys=;
-	b=DzBnoaWPYiDM4gnfpMpkMZpILO4sOojP3C21qIRUi33NliDGQJp1BFn3gp+4OKmkVtwT
-	 O7M3TSigwq5eZL+glYIX+gekV8PAk3Y3ee1veR58yXIQTPbgCfkKGlYkPkai86SFF+GuM
-	 otNsYoRgFVeDMrwXQ3orngo7TS8OPpjqgKRFSA93bNzSi2xc8d0X/cYP5OVWjkOdHhONT
-	 9Ht/5uBsX1boitaqVub3BdJoNvLhvD29tqiNeLmLZgBBdX+UCGMrZI/ke2bCJvNQ7jXK3
-	 dqseyWqqzZqncNcHkaIwM5hfAyBiXwKGHhpB2Li8jO7mSkEQnetYsfPlPigFglgU7Fg==
+	bh=7Tb+J2JyrzYiPq6q/xKRY8DUzw5AyZArBiXzccEzU7s=;
+	b=mNPOKTpbByWOSWB4ksU2RLpvXeECdJv1XrxFd17/6ZG/2QCep6Lpeozq4jNFLQpqMpH2
+	 KSFL5/1oqEVG75K6hGFIMfOaY9ablo5WqnkvPPOi76sinsbd+6xFp/K88kLIDUcsSIIgK
+	 ba/E3Jolrp9g+VMfRR+sX9WjOVEYvBGksl6wzNFy1fE1cDr/2PV/QiGqqRCvksFfbTbIa
+	 Fu8k9nr91xNM5IVSGjWe6GMPUA8eNjPaJ5byUXTLUCYJX+Q2DWZO8JkPxRJjWdX7OV34q
+	 +RvVX+EotDyxo7RnqLlFUU7nsZhp1l5q9uagkO1OEp6Aklm9Kgb34uTVn9Nr0wvKHPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SARgmWHN;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vq476Vxd;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A991606A31D
-	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A991606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32396606A326
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32396606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SARgmWHN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vq476Vxd
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4645A624E7;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0048D419D5;
+	Tue, 15 Dec 2026 14:45:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BFDD1F01564;
 	Tue, 15 Dec 2026 14:45:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4181F01564;
-	Tue, 15 Dec 2026 14:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345920;
-	bh=fyjYdqOiWCadCz54VvFK69yvE0StRbOho3MRJy4kTys=;
+	s=k20260515; t=1797345921;
+	bh=7Tb+J2JyrzYiPq6q/xKRY8DUzw5AyZArBiXzccEzU7s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SARgmWHNWDLQfogFpHMKEl6XTDWMH7nID13R+aajPi4u1rKXgKb09W3xbWtDB/4QA
-	 VHizppSa0KVZ7MSgVRCkY8epauyYl7OcvYB78yY+seAEsEMWcVHSivRhurS2E5ySrr
-	 eiO2DtMmFEpqGBtBak15BtdnZpQqU5pZz+EydYp2hBnlWR0MZJrbJlBy7vnTRf5wdc
-	 9fiACh2h8yzhJkh483IKqVgCB+IGg3A9cPvyPMhnL4RKvRudO8UzvPey6c0apvLSo7
-	 UHRx3ps8A/lrgekJFC/QB8LC6PColsHaRatx0c4ORY/UAzY/d0iZrS/iEk/6YUppje
-	 9XUSdXokrMNxw==
-Message-ID: <sashiko-outbox-270866@kernel.org>
+	b=Vq476VxdrC1Y+cBwFXfUAzSUGqSOe9RYFMAi+Zeq9gm+mo33NbHgnLSuEfODPjM5g
+	 cvL/1TaovK04dslpp/+QhXbG8jN36gHDNRRK1ojDnSa+zvUCuNgylv6WfGDnFPgQYl
+	 8FJrlKkMrnXWc9oHzL5r2XxOF8I5HfV4RLJZmKH51ddnJZMCbgjG8v7D//m48fnPaf
+	 UN3vQdO7Weh7ywznZ7Q22QWK0kkejVglD6JxA9arPMO3xVyUGLADpz3Eu9cPeT53QR
+	 cU7dcLlmS1z8YH4g8tFjwkNRa93IKVv3Z//BGgQt9u1XmJjuduiekregQbPPhjDjM0
+	 JR+16j/vSJ4KQ==
+Message-ID: <sashiko-outbox-270868@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/7] kbuild: batch module finalisation
+Subject: Re: [PATCH v8 7/7] kbuild: build rust crates in parallel with the
+ rest of the build
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
@@ -70,9 +71,9 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
  B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
 Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261214-build-speedup-v8-5-166975741d62@kernel.org>
+In-Reply-To: <20261214-build-speedup-v8-7-166975741d62@kernel.org>
 References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <20261214-build-speedup-v8-5-166975741d62@kernel.org>
+ <20261214-build-speedup-v8-7-166975741d62@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-m68k@vger.kernel.org
@@ -84,74 +85,105 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:45:18 +0000
+Date: Tue, 15 Dec 2026 14:45:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kbuild: unconditional seq fork and sub-make for small or serial
-  module builds
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] kbuild: KBUILD_RUST_DIRS dependency serializes on rust
+  built-in targets
+- [Low] kbuild: rust-dir-ok first-component match breaks multi-component
+  subdirs
+- [Low] kbuild: KBUILD_RUST_DIRS check missing from .rsi, .s, and .ll
+  Rust rules
 --
 
-commit d3f632fccd3e2114376472a1fc1277dc4233ece6
+commit 39f680694b229cddda4527362df34f775a71fb52
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-kbuild: batch module finalisation
+kbuild: build rust crates in parallel with the rest of the build
 
-This commit splits module finalisation in scripts/Makefile.modfinal into
-chunks of 128 modules, dispatching each chunk via a recursive make
-invocation while building .module-common.o only in the top-level instance.
+This commit removes the rust/ build from the prepare target so rust crates
+can be built in parallel with C code, adds an order-only dependency from
+KBUILD_RUST_DIRS to rust in Kbuild, and checks in scripts/Makefile.build
+that in-tree Rust sources reside in listed directories.
 
-> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-> index 75e9effdf02ce..a02c317e06453 100644
-> --- a/scripts/Makefile.modfinal
-> +++ b/scripts/Makefile.modfinal
-> @@ -13,9 +13,30 @@ include $(srctree)/scripts/Makefile.lib
->  # find all modules listed in modules.order
->  modules :=3D $(call read-file, modules.order)
-> =20
-> +modfinal-chunk-size :=3D 128
+> diff --git a/Kbuild b/Kbuild
+> index a6a0192dea08a..9670556059dd1 100644
+> --- a/Kbuild
+> +++ b/Kbuild
+> @@ -115,3 +115,8 @@ obj-$(CONFIG_NET)	+=3D net/
+>  obj-y			+=3D virt/
+>  obj-y			+=3D $(ARCH_DRIVERS)
+>  obj-$(CONFIG_DRM_HEADER_TEST)	+=3D include/
 > +
-> +ifdef modfinal-first
-> +
-> +# this instance handles the chunk of modules.order starting at $(modfina=
-l-first)
-> +modules :=3D $(wordlist $(modfinal-first), $(words $(modules)), $(module=
-s))
-> +modules :=3D $(wordlist 1, $(modfinal-chunk-size), $(modules))
-> +
->  __modfinal: $(modules:%.o=3D%.ko)
->  	@:
-> =20
-> +else
-> +
-> +modfinal-chunks :=3D $(addprefix chunk-, $(shell seq 1 $(modfinal-chunk-=
-size) $(words $(modules))))
-> +
-> +PHONY +=3D $(modfinal-chunks)
-> +$(modfinal-chunks): chunk-%: .module-common.o
-> +	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modfinal modfinal-first=3D$*
-> +
-> +__modfinal: $(modfinal-chunks)
-> +	@:
-> +
+> +# Rust code elsewhere in the tree depends upon rust/.
+> +ifdef CONFIG_RUST
+> +$(KBUILD_RUST_DIRS): | rust
 > +endif
 
+[Severity: Medium]
+Does ordering KBUILD_RUST_DIRS behind the rust subdir-ym target now seriali=
+ze
+drivers/, lib/, mm/, and samples/ on rust/built-in.a and its obj-y targets?
+
+Previously, prepare ran $(MAKE) $(build)=3Drust without need-builtin=3D1, b=
+uilding
+only always-y targets first.  Descending via Kbuild passes need-builtin=3D1=
+, so
+rust/exports.o, rust/doctests_kernel_generated.o, and rust/built-in.a must
+finish before entering KBUILD_RUST_DIRS, even though nothing else needs the=
+m.
+
+With CONFIG_RUST_KERNEL_DOCTESTS=3Dy, an incremental rebuild after editing
+rust/kernel/ now stalls waiting for rust/doctests_kernel_generated.o before
+traversing drivers/, and single-target builds under KBUILD_RUST_DIRS now
+build those obj-y targets unnecessarily.
+
+[ ... ]
+
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index 696b86d764a25..626dee6862071 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -381,8 +381,11 @@ quiet_cmd_rustc_o_rs =3D $(RUSTC_OR_CLIPPY_QUIET) $(=
+quiet_modtag) $@
+>  		$(cmd_ld_single)) \
+>  	$(cmd_objtool)
+> =20
+> +rust-dir-ok =3D $(or $(KBUILD_EXTMOD),$(filter rust $(KBUILD_RUST_DIRS),=
+$(firstword $(subst /, ,$@))))
+
 [Severity: Low]
-Does this unconditionally fork seq and spawn a recursive sub-make even when
-modules.order fits in a single chunk?
+Will extracting only the first path component break if Rust code is added
+under a multi-component Kbuild subdirectory such as arch/$(SRCARCH)?
 
-For single-target .ko builds (and small configs or M=3D builds with at most
-128 modules), the top-level instance still runs $(shell seq ...) and spawns
-a child make that re-parses auto.conf, Kbuild.include, Makefile.lib, and
-modules.order with no parallelism benefit.
+Kbuild's subdir-ym entries use multi-component names like arch/$(SRCARCH),
+so listing arch/$(SRCARCH) in KBUILD_RUST_DIRS for the order-only dependency
+fails rust-dir-ok (firstword yields arch), while listing arch passes the
+check without ordering arch/$(SRCARCH) after rust.
 
-Non-parallel builds (make -j1) of large configs also run every chunk's
-sub-make serially, repeating that startup and parse work for each chunk.
+Matching full directory prefixes with
+$(filter $(addsuffix /%,rust $(KBUILD_RUST_DIRS)),$@) would align
+rust-dir-ok with Kbuild's subdir-ym target names.
 
-Checking in pure Make whether modules exceeds modfinal-chunk-size (for
-example with $(word ...)) and handling small lists directly in the
-top-level instance would avoid the extra seq fork and sub-make.
+> +
+> +# Ensure that any rust code located elsewhere from rust/ is listed in KB=
+UILD_RUST_DIRS.
+>  define rule_rustc_o_rs
+> -	$(call cmd_and_fixdep,rustc_o_rs)
+> +	$(if $(rust-dir-ok),,$(error $@: Rust code in a directory not listed in=
+ KBUILD_RUST_DIRS, see the top Makefile))$(call cmd_and_fixdep,rustc_o_rs)
+>  	$(call cmd,gen_objtooldep)
+>  endef
+
+[Severity: Low]
+Should the rust-dir-ok check also cover the .rsi, .s, and .ll Rust rules?
+
+Those single-target rules also invoke rust_common_cmd and depend on the
+crates in rust/, so placing the check only in rule_rustc_o_rs lets them
+bypass KBUILD_RUST_DIRS validation.  Moving the check into rust_common_cmd
+would enforce it across all four rules.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
-dup-v8-0-166975741d62@kernel.org?part=3D5
+dup-v8-0-166975741d62@kernel.org?part=3D7
