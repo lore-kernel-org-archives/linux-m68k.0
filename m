@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345917;
-	b=1QIoRCRvPLu1BWJRK3+QeaZM15Ym2+c+rmWh/P2jEXS3DiDDvL6zdCZGQg7A7WdlTJ7P
-	 nXV0j7m7w/Pxp9fKVqKxlQFQsMO92xPBGY5uRH50TVcaCCphRJPQVm6NhK2KnNasOP3ux
-	 J+/NLYS3LxrKYijUUyNkIQdxrs16dirfeQ/lckuk60fj1P26p4WUPM+mcuj7nlMA0n84g
-	 MDlHwNsMojJGEQeDPkdIDokgV9OGpc+dwnL1nW7umkeFWB8BRdkhWShxgltRvI/HS/Hg/
-	 t4Peq0PlkttdouVq2Fe1to4CNhukir2o0rhEui8e394a0wfrVi2/rQBTIyLV/tzYcBA==
+	t=1797345918;
+	b=poac0pbZK8NYGEM2RJ6XLMNyf6/zrLUgH4HCMjkRyRK6bzZlyvl37HEcDdAlILVi3aIQ
+	 mmmWhVUjiyRvbF55dlQqGQs8Lek/6jnMjSdE5fGHrfTyN/EnxB0yxMptf65nlok7dj7ap
+	 mjqFX1eSlkAb2dNzOSKT0aJNBADf+nsnAodI7kvQVw2mBkGla4bb0RfwDtlLA6u0Ly9R2
+	 h+yunl9gvX6X4V0T4ne0fH+zmdo7MCz2J0tsFVoyCjAmcxSycYhGdN5jVz6xXNS5wcbly
+	 SUuuPE8REDlvnrI5Udle+y0t16AL90b88E5yrCdPwKK735dhmziq18z4zzhwOiMhakg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345918;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
 	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:Date;
-	bh=a/2sXBz7hF8+ddam5MQZxkvicNSKbfzENx/jKeB9cyc=;
-	b=0/QxMe6/YCA1mHA2Bsnav8Lt/pUTkaZOHbEo1RgpdjyNUlt2f62/f39UTfD8KqNtvIW+
-	 qVxDvarh7ZU3zBzTOciuAT8eqnytQTV4a2cK2nh1ygtgnap4wI9HQbxXn+HELznxY6//Q
-	 l3Z/KiQ7zgJVJAMemxXhFragv62qJKkqoOEf2ttnvddrOSKLaOeB2C+xK/eKsf+OEe2ae
-	 TVOwg9KT52Og03Ml4I0KwVTtuxN2Pe0fobiUSYAqu+2mYhAO5rMOaYrOC46DU1V7NnYdw
-	 9532VRi959QE5paFMHC3RV0+L3vF1YHSJilcgQii5PGrVq3Mjhp97vtzPl3Nd5x/Kvw==
+	bh=+u2WeSChmEnUezmCa7LFujO1IOZIPero7Mhxs0g3fBo=;
+	b=KIK2ctzOcYHUBvKj1xpWGmq66VnfLiVDfnlX7ticDW/FPdRDOV35/3pgvmJFk9c1GQ6m
+	 4mVff1Y/kT6jVqCpR/Vqqjd/Sfnkzl5jhZNQa/flEmftlgINwoIBQJwsZv/gYX51QSkCh
+	 TvrzYXa9TiL3lqoeJrZkHVtYqfjYoahIamxpG/RO2sodErF1S8i1dVo5AtAhEz5o7mAs2
+	 ekgUxx1Kg9yrL75UG4x8o8XiL617W09EnRyZIz+rCY4v13OpxHKi0c15+T+47fNlW1x07
+	 dYKvHfmbPV+h1e7jpxG4vAR8/N19L4CCvKS2ZbO0NAPc95YSOXlwiH+lXIVUR0QnArA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnPLi+hj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/v81bwe";
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA408606A321
-	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA408606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2F5606A329
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2F5606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnPLi+hj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/v81bwe
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3DF4240F30;
+	by sea.source.kernel.org (Postfix) with ESMTP id 2A1D241739;
+	Tue, 15 Dec 2026 14:45:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 920971F01564;
 	Tue, 15 Dec 2026 14:45:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5AE11F01564;
-	Tue, 15 Dec 2026 14:45:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345916;
-	bh=a/2sXBz7hF8+ddam5MQZxkvicNSKbfzENx/jKeB9cyc=;
+	s=k20260515; t=1797345918;
+	bh=+u2WeSChmEnUezmCa7LFujO1IOZIPero7Mhxs0g3fBo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MnPLi+hjCSryBmFM6Kn4umjVF+s8XiodzC4JnNdJaQn9FatnE8GbfhM0fworXHN2K
-	 HJEf+dpmNmwK4ZwD1IK244nKr4aiSIAk8lX0hhG7vD1I2t7nkHltAER91Jn8wr5M/8
-	 H4wzTtbn0EvM1AmrKBbhOPIrvroQUkc0nEfOn6joDCvKuVez4IQvsa6o1DcDnu+Z0I
-	 6xVm+FSjbNGjHOJO2iP/84LJCnUgI1qqQyi7pXKgLJWJJh4NDUlA6CWLjf7kkewZRX
-	 baGLpu9Td+3ofx9eSzWhRAfPjqwgTM3pVIupPoeC001fpCfGohFnrsLIdru1o36ifb
-	 bixegNJSVo0jQ==
-Message-ID: <sashiko-outbox-270863@kernel.org>
+	b=N/v81bwespbGf/GgSmFrEyJMti2STp1rd1NoovO/iNdLRUg2yxgmCauJzNELTd+w1
+	 Ow8AXqJfKQM/FAvhcAVIz4T0fmy67d9wW2HFlmjlCDeZU60Nv7RkznJEBuyb0tBcaP
+	 Z5ll8+hz1cH8yyUpn87mGBqDbuWWirEJRIrHth31zJWqNI3jXK2+NAGbf26whi+Rni
+	 jdVHQkjzj6aTUmlfO6t8y+5wCrWPD228n0pUjNguepGEpqsCUK9UkOkSSQuprE0jpg
+	 xsB4keRRdWg0afFpUNCxK/jFD2T8eweVd1cr2wCXjsDgUz5eP+in5S7/AuJSTBojTO
+	 q0OoGD/af0YEg==
+Message-ID: <sashiko-outbox-270865@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/7] kbuild: implement and use depcheck to check
- dependency timestamps
+Subject: Re: [PATCH v8 4/7] modpost: emit module descriptors as assembly
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
@@ -71,9 +70,9 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
  B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
 Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+In-Reply-To: <20261214-build-speedup-v8-4-166975741d62@kernel.org>
 References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+ <20261214-build-speedup-v8-4-166975741d62@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-m68k@vger.kernel.org
@@ -85,201 +84,89 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:45:14 +0000
+Date: Tue, 15 Dec 2026 14:45:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] kbuild: depcheck-skip ignores make -W / --what-if flags
-- [Low] kbuild: depcheck accepts empty or partial .cmd files mid-write
-- [Low] kbuild: dt_binding_schemas races with scripts_basic rebuilding
-  depcheck
-- [Low] kbuild: depcheck runs and writes .depcheck.mk even when nothing
-  is stripped
-- [Low] kbuild: depcheck leaks temporary .depcheck.mk file on OOM exit
-- [Low] kbuild: depcheck main() prints stale errno via perror() after
-  ferror(out)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] modpost: overlong module name triggers fatal() abort in
+  add_asm_this_module()
 --
 
-commit 1e7b7fda9e613d11e7a791b9741863690e7446bc
+commit d0a3733df5e6fc5d2be2814521461279bfd052a5
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-kbuild: implement and use depcheck to check dependency timestamps
+modpost: emit module descriptors as assembly
 
-This commit adds scripts/basic/depcheck to check .cmd dependency timestamps
-in C and write a .depcheck.mk fragment with dependency lists omitted for
-up-to-date targets.  scripts/Makefile.build includes that fragment instead
-of the full .cmd files when depcheck succeeds.
+This commit changes modpost to emit module descriptors as assembly
+(*.mod.S) instead of C (*.mod.c), deriving struct module and struct
+modversion_info layout from a new module-offsets.h header.
 
-> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-> index bbe9555c47a8b..696b86d764a25 100644
-> --- a/scripts/Makefile.build
-> +++ b/scripts/Makefile.build
-> @@ -613,7 +613,27 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-built=
-in)) \
-> =20
->  existing-targets :=3D $(wildcard $(sort $(targets)))
-> =20
-> --include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
-> +cmd-files :=3D $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(=
-notdir $(f)).cmd))
-> +
-> +# depcheck checks timestamps first and outputs only saved command lines =
-of
-> +# up-to-date targets, falling back to .cmd files if it fails. A directory
-> +# whose targets all lie elsewhere may not exist in the output tree.
-> +depcheck :=3D $(wildcard $(objtree)/scripts/basic/depcheck)
-
-[Severity: Low]
-Can dt_binding_schemas race with scripts_basic rebuilding depcheck?
-
-During parallel make -j dtbs_check or make -j dt_binding_check,
-dt_binding_schemas runs scripts/Makefile.build (with empty MAKECMDGOALS) in
-parallel with scripts_dtc -> scripts_basic, without declaring scripts_basic
-as a prerequisite:
-
-Job 1 (scripts_dtc)                 Job 2 (dt_binding_schemas)
-scripts_basic
-  rebuild scripts/basic/depcheck
-                                    scripts/Makefile.build
-                                      $(wildcard .../depcheck) -> exists
-                                      $(shell .../depcheck ...) <-- ETXTBSY
-
-On an incremental build where depcheck is being relinked, this can fail
-with ETXTBSY or ENOENT during exec or link.  Adding scripts_basic as a
-prerequisite of dt_binding_schemas in Makefile would serialize them.
-
-> +
-> +# A single target such as foo.s may depend on a header depcheck cannot s=
-ee
-> +# being remade, a dry run (-n, -q) must not write files and -L compares =
-the
-> +# timestamps of symlinks themselves, so leave all of those to make.
-> +make-flags :=3D $(firstword -$(MAKEFLAGS))
-> +depcheck-skip :=3D $(MAKECMDGOALS) $(foreach f, n q L, $(findstring $f,$=
-(make-flags)))
-> +ifeq ($(strip $(depcheck-skip)),)
-
-[Severity: Medium]
-Does depcheck-skip miss GNU Make's -W (--what-if, --new-file, --assume-new)
-option?
-
-Because -W takes a filename argument, Make places it after the first word
-of MAKEFLAGS rather than folding it into the leading short-option cluster.
-During make -W include/linux/mm.h, depcheck-skip is empty, so depcheck runs
-and checks on-disk timestamps via stat(), sees the unchanged mtime, and
-strips the dependency list in write_without_deps().  Make then never sees
-the -W header as a prerequisite and silently skips rebuilding dependent
-targets.
-
-> +ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
-> +ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files)),ok)
-> +cmd-files :=3D $(obj)/.depcheck.mk
-> +endif
-> +endif
-
-[Severity: Low]
-Should depcheck be avoided when no dependency blocks can be stripped?
-
-cmd-files includes if_changed-only targets such as built-in.a and
-modules.order that never contain deps_ blocks, so container and
-empty-object directories still spawn depcheck and rewrite .depcheck.mk on
-every no-op build.  When a common header changes and every target in a
-directory is stale (CMD_WHOLE), depcheck also copies all .cmd files
-verbatim into .depcheck.mk for no reduction in Make parsing.  Filtering
-if_changed-only .cmd files here and skipping output creation in depcheck
-when no file is CMD_NO_DEPS would avoid the extra spawns and disk writes.
+> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+> index d2a8388a6c1b5..d01db8928517b 100644
+> --- a/scripts/mod/modpost.c
+> +++ b/scripts/mod/modpost.c
 
 [ ... ]
 
-> diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
-> new file mode 100644
-> index 0000000000000..0e66c4a870fd7
-> --- /dev/null
-> +++ b/scripts/basic/depcheck.c
-> @@ -0,0 +1,542 @@
+> @@ -2210,30 +2061,445 @@ static void write_vmlinux_export_c_file(struct m=
+odule *mod)
 
 [ ... ]
 
-> +static enum cmd_fate check_cmd(const char *cmd_path, const char *buf,
-> +			       size_t len, size_t *deps_off, size_t *tail_off)
+> +/* Zero fill up to the offset. */
+> +static void asm_skip_to(struct buffer *buf, unsigned int *pos,
+> +			unsigned int offset)
 > +{
-> +	char target[PATH_MAX];
-> +	struct stat st;
-> +	const char *list, *list_end;
+> +	if (offset < *pos)
+> +		fatal("__this_module field at offset %u overlaps the previous one\n",
+> +		      offset);
+> +	if (offset > *pos)
+> +		buf_printf(buf, "\t.skip %u\n", offset - *pos);
 > +
-> +	/* A partial last line means the file is still being written. */
-> +	if (len && buf[len - 1] !=3D '\n')
-> +		return CMD_MALFORMED;
-> +	if (!find_deps(buf, len, deps_off))
-> +		return CMD_WHOLE;
+> +	*pos =3D offset;
+> +}
 
 [ ... ]
 
-> +	buf =3D xmalloc(st.st_size + 1);
-> +	while (nr_read < (size_t)st.st_size) {
-> +		const size_t chunk =3D fread(buf + nr_read, 1, st.st_size - nr_read, f=
-ile);
+> +/* Emit one field of __this_module, returning its size. */
+> +static unsigned int add_asm_this_module_field(struct buffer *buf,
+> +					      const struct this_module_field *field)
+> +{
+> +	if (field->is_name) {
+> +		buf_printf(buf, "\t.ascii \"%s\"\n", field->value);
+> +		return strlen(field->value);
+> +	}
 > +
-> +		if (!chunk)
-> +			break;
-> +		nr_read +=3D chunk;
-> +	}
-
-[Severity: Low]
-Can check_cmd() and read_file() accept a .cmd file that is still being
-written?
-
-Kbuild rewrites .cmd files in place via shell redirection, truncating the
-file to 0 bytes before fixdep flushes its output.  When len is 0,
-check_cmd() skips the trailing-newline check, find_deps() returns false,
-and check_cmd() returns CMD_WHOLE instead of CMD_MALFORMED, emitting an
-empty entry into .depcheck.mk and printing "ok" rather than falling back to
-Make.  The same happens if savedcmd_ has been flushed with a newline before
-deps_ is written.
-
-read_file() also stops at the initial fstat() size without rejecting short
-reads (nr_read < (size_t)st.st_size) after truncation or checking whether
-the file grew past st.st_size, silently dropping trailing lines.  This can
-be hit in a parallel make -j with CONFIG_HEADERS_INSTALL=3Dy, where prepare
-runs scripts (reading scripts/.unifdef.cmd) concurrently with headers ->
-scripts_unifdef (rewriting it).
+> +	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s\n", field->value);
+> +	return MOD_SIZEOF_LONG;
+> +}
 
 [ ... ]
 
-> +	fd =3D mkstemp(tmp_path);
-> +	if (fd < 0) {
-> +		perror(argv[1]);
-> +		return 1;
+> +	for (i =3D 0; i < nr_fields; i++) {
+> +		asm_skip_to(buf, &pos, fields[i].offset);
+> +		pos +=3D add_asm_this_module_field(buf, &fields[i]);
 > +	}
+> +
+> +	asm_skip_to(buf, &pos, MOD_SIZEOF_struct_module);
 
 [Severity: Low]
-Can tmp_path be leaked on disk if a later allocation fails?
+Can an overlong module name trigger a fatal() abort in asm_skip_to()
+here?
 
-After mkstemp() creates .depcheck.mk.XXXXXX, add_target(), lookup_dep(),
-and read_file() call xmalloc() and xcalloc(), which call exit(1) on OOM
-without returning to main() to unlink tmp_path.  Registering an atexit()
-cleanup handler for tmp_path would keep temporary-file cleanup consistent.
+check_modname_len() records a non-fatal mod_error() when a module
+basename reaches MODULE_NAME_LEN so modpost can finish checking the
+remaining modules.  main() still calls write_mod_S_file() on it, where
+add_asm_this_module_field() advances pos by the full unbounded strlen().
 
-[ ... ]
+When the name overruns the next field offset (which under
+CONFIG_RANDSTRUCT can sit immediately after name) or
+MOD_SIZEOF_struct_module, asm_skip_to() hits offset < *pos and aborts
+with a misleading layout-overlap error, dropping later diagnostics.
 
-> +	/* Write errors are latched in the stream, so one check at the end cove=
-rs them all. */
-> +	if (ferror(out) || fclose(out) || rename(tmp_path, argv[1])) {
-> +		perror(argv[1]);
-> +		unlink(tmp_path);
-> +		return 1;
-> +	}
-
-[Severity: Low]
-Can perror(argv[1]) print a stale errno when ferror(out) is true?
-
-process() does not check for write errors, so after an earlier fwrite()
-fails (for example with ENOSPC), the loop keeps running and lookup_dep()
-calls stat() on unset optional wildcard config files, overwriting errno
-with ENOENT.  Because ferror(out) does not set errno and short-circuits
-before fclose(out), perror(argv[1]) then reports "No such file or
-directory" instead of the write error.
+Bounding the emitted name or skipping add_asm_this_module() when the
+name is too long would keep the non-fatal behavior.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
-dup-v8-0-166975741d62@kernel.org?part=3D2
+dup-v8-0-166975741d62@kernel.org?part=3D4
