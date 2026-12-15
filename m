@@ -1,57 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326407;
-	b=TWAc7HS0f8LaziSTfjKEQ36TZrRoBr75rKxIYivcJtHNjQYi44+aARjmn4mDUuG/4G89
-	 rrPx01oxzl6KRXj8YZ4DZEFutTnLPhBheF9dub/46f6hm88vna5gw18DIEk+uIwxTMite
-	 GYw4VZDlvN8x8IO9cMPFtP6HDjFIoKY/2xmSmBwKnS/GJrQx8VV2xlkOddiQqb+1NNKsW
-	 k6OA/YVJ9Qc694j6NsGga5pzRtecF4pN62jfA6OjM78t8ZDxxUSxLK/2SWKlifNWY57Ga
-	 elB++ryOXj8pHA2x3+O+wpGd3tMbb/EbzOQBdqPXPHkFp2/kMAKJV+sM5yD1le+WLOA==
+	t=1797330463;
+	b=MzJgOPJFd7Bd6gMV+elX30F4E5sLn+HWkjqhbcmKDUyQ+B7R+jrFxqP1x8lECGdj7qt0
+	 YejNE4cayZC+3GOO8hUM5+D2/q+4mWB6BRBY0F7pEOg1Iawmw2PPROfGlLgLe7uLYB6/o
+	 bIT66w/njy3NRn0qvOQsmvVsgfETKNWvcyuggLc1yl0/VusXzqcsZs5Jro/x7jWvCrHLb
+	 zdpx5N4SoBpN14V8mW7QgcbWRgaYR1c7TbdIC4fTKYJjZL6jwrK/GE1ERBR1g79R6fatp
+	 CKcWsBtGLovTLvGFzq1fo89vDjDWXtm3lpwtSGS03ih4NAuUpvVkOFH5gmwgPIj91rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326407;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
-	 References:In-Reply-To:To:Cc;
-	bh=d0ki+J+B4drCxrieXC+VxdCWCFOTlfzXxsrGlIHw50Y=;
-	b=0CqqWnPR3qXZVfaR+AG3ouKobSQjpTG+6ua/o73n/OobmMiaxFKh6WfmrhOPsHYzpl8B
-	 ORDPxc3PeSw8tHdz8PNwCqkoE8rAMWeg3INYubqp8+OrgYzV3Sc/rF9nuvriCQnBiWW7x
-	 xRLoT9KHDljm51Z5HiqguG2v07rFoe451Y4mFBctSpjhc1b6KfkR+1rpRypmMj2OmCenX
-	 1NWZSxGsBNSlnzxe4AGlHew2w1bmEiQzdoqJGbI+yeXFHv5HU1JFaDsadv55W9eVyyG+z
-	 lkoqeLKnKkHsuPF2NR75yZqAqbdRjyOxgngsHVxKk8kUgt5JllpXS75GWbhSkdC+ixQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330463;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=huMKzXyNiq4OC6Zl+klNCoTinxbUS7QKulriF2TS+bo=;
+	b=NDE0UAKOuOtHjwXAsJdXRIuXbCRO4d1b2w3ZW4fmtu9gDp8r5XjMIASJ0mR0dBzTJHJO
+	 WQHRR2zQhj+3G516/lnursjNDu02UTqpnFBPWyuF4kBlxHk48pGgkdsevH+JowPwFJVs9
+	 ZfrVtdtlHpku0Ac9nCUDFFrXGEOOQZp0hPEzKRtca7xiy0nqKvRfyRYTvaRc3Iw/F9t5h
+	 jawuZDvyfP+ViDkosZYfyN3O562YOEzrjTE5Hqg//PJIOzC8FbgWlRij9hcSyLyv/1HQB
+	 X41vb16wpKIjN90NCGacWXMXMEUUFlmqDjI3Zb6Pu5tJVzA2Imu9uo6BsxuKQ+IdxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.org;
 	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7FwU8uJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GHuv+/ik";
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D855606A32F
-	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 09:20:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D855606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254A6606A334
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 10:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 254A6606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7FwU8uJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHuv+/ik
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 08B8C62048;
-	Tue, 15 Dec 2026 09:20:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB2171F0156A;
-	Tue, 15 Dec 2026 09:20:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B70D761168;
+	Tue, 15 Dec 2026 10:27:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635001F00936;
+	Tue, 15 Dec 2026 10:27:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326405;
-	bh=d0ki+J+B4drCxrieXC+VxdCWCFOTlfzXxsrGlIHw50Y=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=j7FwU8uJXM8Lefp+TKDKLdNen57yNeWW2N03rvN7m9qm+Ta0Jmw2fuYc6ClhEB9/b
-	 qGf27Xg2wDwuvnysRBqs+406ZFtZQYSl/606IS71k0bsRyUMVlfM4eOGIaID0RAtB5
-	 8905bMQ8x5lm7cXp6O177Qi/cR5+LhcmdQY1/FzpRvV2ijrFxp2B1HUbivIfnIbx57
-	 e6Hs7Z36R3X4c8zOSf94GiKSh1o7AKtS3RdW78+YnLaWFS4mOMXEdhDAbaOwqIrFQR
-	 4RyvFYmDHXKui7cvG7w7o/AroZd6yPSz5xsjH5JrHlf+rJU3embaFUGTZA6B6iiLQT
-	 JMoIRNQenI/3w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B92391B045;
-	Tue, 15 Dec 2026 09:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797330461;
+	bh=huMKzXyNiq4OC6Zl+klNCoTinxbUS7QKulriF2TS+bo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GHuv+/ikZgsQk/uxLidwM7bFkSfXA6eEbEZBHFvCWqrK1cxP+9o6Vo4/4TeET4chT
+	 9NkE//2IwXC19JYNappwDNOrwbaCOq6aI1FBXETbPXreFwyfcaFQ/EmPSMiluPwYAa
+	 jbq+X3wPBx9KXXXTptbGvt9y62lRRMFbynjipMxdYry7NMcF7bMml12H3sAbgKmwEW
+	 kS8Zv2kJashF6E7hLeI8aOJ2EhdwJ1mnKoS9QnOcTt3frOnWL9IPRF+X/yaYV4y1Sh
+	 i7jIb/wG4dKDEL10M5HlZrkVLZ4wzkmrzMrztmsyKRS8GE9dz0PpvZOTw93yTzx1OB
+	 kG1xhPnEvlGfg==
+Date: Tue, 15 Dec 2026 10:27:27 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Nicolas Schier <nsc@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
+	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
+	"John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
+Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
+Message-ID: <ayEUlzrTU_y_s8PA@gremlin>
+References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+ <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
+ <ayAOvkPr6bOMI4iA@gremlin>
+ <20261214225413.GA1245957@ax162>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -61,80 +84,41 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] ppp: retire BSD-Compress
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179732640441.3982578.14455910312939333764.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 09:20:04 +0000
-References: <20261211040148.10675-1-qingfang.deng@linux.dev>
-In-Reply-To: <20261211040148.10675-1-qingfang.deng@linux.dev>
-To: Qingfang Deng <qingfang.deng@linux.dev>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, linux@armlinux.org.uk,
- aaro.koskinen@iki.fi, jmkrzyszt@gmail.com, tony@atomide.com,
- andreas@kemnade.info, khilman@baylibre.com, rogerq@kernel.org,
- chenhuacai@kernel.org, kernel@xen0n.name, geert@linux-m68k.org,
- tsbogend@alpha.franken.de, James.Bottomley@HansenPartnership.com,
- deller@gmx.de, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, ysato@users.sourceforge.jp,
- dalias@libc.org, glaubitz@physik.fu-berlin.de, andreas@gaisler.com,
- andrew+netdev@lunn.ch, linusw@kernel.org, arnd@arndb.de,
- enelsonmoore@gmail.com, alexander.sverdlin@siemens.com,
- alexandre.belloni@bootlin.com, nicolas.ferre@microchip.com,
- ebiggers@kernel.org, dhowells@redhat.com,
- krzysztof.kozlowski@oss.qualcomm.com, tzimmermann@suse.de,
- jirislaby@kernel.org, nb@tipi-net.de, mail@birger-koblitz.de,
- herbert@gondor.apana.org.au, akpm@linux-foundation.org,
- sakamo.ryota@gmail.com, note351@hotmail.com, daniel@iogearbox.net,
- fmancera@suse.de, p.pisati@gmail.com, carlos.bilbao@kernel.org,
- iacobcatalin@gmail.com, stephen@networkplumber.org, jack@suse.cz,
- gregkh@linuxfoundation.org, jes@trained-monkey.org,
- 25181214217@stu.xidian.edu.cn, razor@blackwall.org, rppt@kernel.org,
- ardb@kernel.org, schnelle@linux.ibm.com, pasic@linux.ibm.com,
- meted@linux.ibm.com, sd@queasysnail.net, julianbraha@gmail.com,
- netdev@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-omap@vger.kernel.org,
- loongarch@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
- linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
- linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-ppp@vger.kernel.org,
- linux-kselftest@vger.kernel.org, paulus@ozlabs.org, jaco@uls.co.za,
- carlsonj@workingcode.com, pali@kernel.org, gnault@redhat.com,
- julius@bairaktaris.de, r.smirnov@omp.ru, s.shtylyov@omp.ru,
- lvc-project@linuxtesting.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214225413.GA1245957@ax162>
 
-Hello:
+On Mon, Dec 14, 2026 at 03:54:13PM -0700, Nathan Chancellor wrote:
+> On Mon, Dec 14, 2026 at 03:46:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > Yeah sorry, there's a mismatch I think maybe in how mm typically does series
+> > (respins resend everything) vs. perhaps what other subsystems do where a respin
+> > might subtract already applied patches, + I'm rather used to the former.
+>
+> Yeah, in general, rebase series on kbuild-next-unstable or
+> kbuild-for-next, which will flow into -next, as that is where I expect
+> other people will generally be applying series. I think it is much
+> easier for us to take incremental patches and squash them ourselves in
+> git as we see fit than sub out a whole set of commits in our history
+> wholesale, especially since there are times where we do want to see the
+> incremental fixes with full justification if they were subtle problems.
+>
+> > In general I wanted to keep all of the 'not yet upstream' stuff in one series so
+> > somebody without it could apply all of it in one go.
+> >
+> > If it makes people's lives easier, future revisions can just do the incremental
+> > bits + I can say that in the cover letter? Nathan - what do you think?
+>
+> I think that would make our lives easier as maintainers and it is easy
+> enough to tell people to pull one of the aforementioned branches before
+> applying (if they don't just want to use -next directly) with a note in
+> the cover letter.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+Ack, will do for any future respins!
 
-On Fri, 11 Dec 2026 12:01:01 +0800 you wrote:
-> On an x86-64 PPP-over-PTY test link, bsd_decompress() rejects the first
-> compressed packet with DECOMP_FATALERROR. pppd logs
-> "Lost compression sync: disabling compression" and the link continues
-> uncompressed.
-> 
-> The decoder extracts each LZW code with accm >> (32 - n_bits), then
-> shifts accm left by n_bits to discard it. On 64-bit kernels the
-> unsigned long accumulator retains the consumed bits above bit 31 and
-> the next extraction reads them back. With a fresh dictionary, the 9-bit
-> literals 0x21 and 0x45 yield 0x4245 for the second code, outside the
-> valid range.
-> 
-> [...]
+>
+> --
+> Cheers,
+> Nathan
 
-Here is the summary with links:
-  - [net-next,v2] ppp: retire BSD-Compress
-    https://git.kernel.org/netdev/net-next/c/8bfefbc8a656
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+--
+Cheers, Lorenzo
