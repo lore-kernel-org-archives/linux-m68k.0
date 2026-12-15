@@ -1,96 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797334974;
-	b=gl/z4Y2DNvVfmE6Ee3N5IuVS/exKHLB18dmk0hS7wvD5m9fLj+0zkw+UPf6VfzUQAwMx
-	 J9u0037kLLwTX+Wh2t5It5tWDrvvE5AYOqEAWSHtSJonDNtwV9bd+SSNskt05MvDzfPat
-	 UBJJcqDXdVueNA0nCA45xNb/BZQODMwdjtKK8nHsz2bk4GQ4TH4x6i6QWJAUTnn3KXQOv
-	 P0GkLe1jDEg+tzA+BiEmtXMDKF3YgWEKHhfPvXJNmarn3wvqbF7iiFne31zKrXjWNn/uw
-	 p94aEy021PzGJXwI/wa+zquVNGjndxnQobIoF3eFwDp86cx7NKfr45FsRUzuiKLUT8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=HpS3LTUaoISiK6sjSlGJNf5Q719W0CK795s5VhxEDn0=;
-	b=lUMkRf9gqv4/tqZg0uFGxdihucDwJLMqjzja7MLuOwRpCgBp3BQtGLC0atO5uigwD8sb
-	 D1Y6oMTK0qqKj/aj4o50A08Qvh3Cg4rscTzkJELbJ1rwXTQa2kXrZ429PaYLPkXtM0WHF
-	 CjkAJma8FMO4ncfqb4ra8V0sOPnBQxtyak5h11z4Miqx/sd0UTX+mqIiMDIi/SG3lBpmk
-	 NgdVdIqI2IAtA/ZlqpQqFJulNRgDcjQJX7oOzFPm56Ox9lwpHEa5fDDGF3YDm0SuJO/vg
-	 OZ9GYSWN0G+hrSoWA1gs569l4qYvSyHLQ/i06bQ/6wdjllBWono7Q3KBvNd3BBUZHdg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b="Bq1QD/4S";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345917;
+	b=1QIoRCRvPLu1BWJRK3+QeaZM15Ym2+c+rmWh/P2jEXS3DiDDvL6zdCZGQg7A7WdlTJ7P
+	 nXV0j7m7w/Pxp9fKVqKxlQFQsMO92xPBGY5uRH50TVcaCCphRJPQVm6NhK2KnNasOP3ux
+	 J+/NLYS3LxrKYijUUyNkIQdxrs16dirfeQ/lckuk60fj1P26p4WUPM+mcuj7nlMA0n84g
+	 MDlHwNsMojJGEQeDPkdIDokgV9OGpc+dwnL1nW7umkeFWB8BRdkhWShxgltRvI/HS/Hg/
+	 t4Peq0PlkttdouVq2Fe1to4CNhukir2o0rhEui8e394a0wfrVi2/rQBTIyLV/tzYcBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345917;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:From:
+	 Subject:Reply-To:To:Cc:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:Date;
+	bh=a/2sXBz7hF8+ddam5MQZxkvicNSKbfzENx/jKeB9cyc=;
+	b=0/QxMe6/YCA1mHA2Bsnav8Lt/pUTkaZOHbEo1RgpdjyNUlt2f62/f39UTfD8KqNtvIW+
+	 qVxDvarh7ZU3zBzTOciuAT8eqnytQTV4a2cK2nh1ygtgnap4wI9HQbxXn+HELznxY6//Q
+	 l3Z/KiQ7zgJVJAMemxXhFragv62qJKkqoOEf2ttnvddrOSKLaOeB2C+xK/eKsf+OEe2ae
+	 TVOwg9KT52Og03Ml4I0KwVTtuxN2Pe0fobiUSYAqu+2mYhAO5rMOaYrOC46DU1V7NnYdw
+	 9532VRi959QE5paFMHC3RV0+L3vF1YHSJilcgQii5PGrVq3Mjhp97vtzPl3Nd5x/Kvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.org;
+	spf=pass smtp.mailfrom=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnPLi+hj;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769DF606A329
-	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 11:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 769DF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA408606A321
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 14:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA408606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Bq1QD/4S
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf7625cso840779eec.0
-        for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 03:42:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797334974; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ON/iB3wsPkR8LMkTulLo9CsTbZreV50kmbCo0dvyh0KhzpH0+Z1CjxFK/zgQyhhvXb
-         pGhWUa1iZUfLHJPH7SKUGJ5fNEXhJ9z9Y6rFTjbyBklzGxHxJm/GNw1ccgSax+I2mSpy
-         cnBX/+0NvFdEYgkRLEYK8zZJQU63fYahVfXNBZarPAPPN80LeJROls7+6J9YXaj0I3dd
-         rStQpcsulXRZDpqPoXdQZpuEq1iNdiS3dnbLda5qO7UgBXfESsQAZ7m0S41+jAIqcJtO
-         huGica4tcnOzRDAT1k6kSz8J/eePRBNKUtiYSkf4njIiNi4V09sHxuLvYp1FwpJ3Pst2
-         /qzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=HpS3LTUaoISiK6sjSlGJNf5Q719W0CK795s5VhxEDn0=;
-        fh=mGdcI/l4e9xXRD+4Zr+KnBH5u23HZk7MWNpOzLqFb6U=;
-        b=nyso4eH2X1l8+/4fDnElwYaSnIKmLNsr29jlj1qMHjVIaA4d9S3KmreccgNpGEOl86
-         H2s6WXHr/FGgTX68V0r2UImThWTq7vV8r+cLJI71l5mPqb0qr6LdlATU55q01NN4/MRf
-         8+kZIjGRRUwe/1T5XFdFkZn8fCBfC+OsmulVs44hCCX5jkLfbvWb33og139HAKYGdEp4
-         Zsh4i1IYC6cAZ/zF0ELV7JOgGFv1H9TkznnI78p17bb4hiJTsOQD+xi+qYB5jszvoHnD
-         PGkFNrbkR8Cv3ak7OsMyvKyOpNILQ8zHK7jcHQYp1Zr5tn+RGJQtnNNZwja+eDvHXak2
-         MDHg==;
-        darn=lists.linux-m68k.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1797334974; x=1797939774; darn=lists.linux-m68k.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HpS3LTUaoISiK6sjSlGJNf5Q719W0CK795s5VhxEDn0=;
-        b=Bq1QD/4SDxOJRPzQP6GwPbCIvOHZUwyVbudnyDzzRYDO5BSlA2SLjyBrUTKw8nble/
-         CxovPqFot9jXonNh20b1U54Z7tZ4U3TgHP/mSSCygnT88RmaNo0Z1AGB7MvmpQ64zyI6
-         Ivq/hP2YNaG/WT8EEiJ8s1I60HLwIey7w0OOQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797334974; x=1797939774;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HpS3LTUaoISiK6sjSlGJNf5Q719W0CK795s5VhxEDn0=;
-        b=lCu7bj5V9+4z1HBkDLYl8fMZ1ylLc1JfLjmNaREuWj5Pp5P6oAB5ksdGIVCiTw4nti
-         VrOkeUiUl7G1AjKFGD8H+d3jTJpGZztH3RjzQ71+hdnZ9DS/+rex7KUymsqTh4P/6QKf
-         7sC6hYMg+kCXL41w2KEoTL4KliKiqhrghMfOiEcHcZebTuvmDptpX6n+JIJXmF+Azqj5
-         QiNd1Te7wXDwV2oAIXhOEAg3AZ2pIIRQYcGxOZk2sGjHwvEpGgjcmr6yscE25HWKGDCq
-         rdQ2wrThL4It9DiY5vhhKeDMpVaA6h3Pd2JTOgfDj/cDm3Iweqavm6re4zfRCASYoGbp
-         RDCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJUV494dQxX0lYMoKnJKq2J/Wy39GqTcRxkGcF1qx5KF0Aei7LqEERQY8bs4SK6MPxG9fJcsW4dUBl@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uHQtaBN9mhrZfFJjDuekq1nqAMOvYi+v0RK6lO8x18SN6z2rlos
-	j053fmdJHuGBkGSbHr+E/rI3uK7kf6VC5k5LxqiRu3xgnpFOTRV3TH7Ou9fu4UX4y1ihFw2DJnn
-	70q+cGHtRLcRTkYLqihTMZIIEMUkzsJY54BUFwLQJXQ==
-X-Gm-Gg: AZFdTZe3NjVvyj8XugHQA6t8HkzWk2OJGt9PULO0fGXbp31ai8YbRXs8iGiAFiNxiLs
-	6HIh1j7jVY5GQrJKV5gmtZA2hhLNz/pETT+sqJzBeUSEHSKriyeZqIlebg9U9cFLQniWuBsQ/SL
-	1t78jFjEn4fjUOrvpZlFMGjOKRdi2Z966eyKybBXALTLSf62Uk2OnsJqhnKj+p30PoZ10qc04aD
-	06DW5eUg1HS5L9stXy4rYNOf+jQlCeoChKjWenLT8Cl+E0ml6ghRodz86gCfFF5c3pQGp5aeifq
-	LExT+DXcE9NXHcKZCbu1ioV576gHyWCB93l6Jbg9NABIHNzL1h2UDbLfZzU3yHwjcAoAVFjUGe7
-	LQRGw2qo58kLyhUbGb1E+9tMumDgYJKEmaHzYAnSNN52rQlx8r7O9pIawRZg4
-X-Received: by 2002:a05:7301:9c95:b0:387:13e7:d0bf with SMTP id
- 5a478bee46e88-389fc9245eamr10255762eec.12.1797334972038; Tue, 15 Dec 2026
- 03:42:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnPLi+hj
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3DF4240F30;
+	Tue, 15 Dec 2026 14:45:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5AE11F01564;
+	Tue, 15 Dec 2026 14:45:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345916;
+	bh=a/2sXBz7hF8+ddam5MQZxkvicNSKbfzENx/jKeB9cyc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MnPLi+hjCSryBmFM6Kn4umjVF+s8XiodzC4JnNdJaQn9FatnE8GbfhM0fworXHN2K
+	 HJEf+dpmNmwK4ZwD1IK244nKr4aiSIAk8lX0hhG7vD1I2t7nkHltAER91Jn8wr5M/8
+	 H4wzTtbn0EvM1AmrKBbhOPIrvroQUkc0nEfOn6joDCvKuVez4IQvsa6o1DcDnu+Z0I
+	 6xVm+FSjbNGjHOJO2iP/84LJCnUgI1qqQyi7pXKgLJWJJh4NDUlA6CWLjf7kkewZRX
+	 baGLpu9Td+3ofx9eSzWhRAfPjqwgTM3pVIupPoeC001fpCfGohFnrsLIdru1o36ifb
+	 bixegNJSVo0jQ==
+Message-ID: <sashiko-outbox-270863@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/7] kbuild: implement and use depcheck to check
+ dependency timestamps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
+ Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
+ Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, "Geert
+ Uytterhoeven" <geert@linux-m68k.org>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
+ Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Josh
+ Poimboeuf" <jpoimboe@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
+ Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
+ B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
+Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
+In-Reply-To: <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+ <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -100,42 +85,201 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-kbug-l2821-v1-1-d860f6573661@gmail.com>
-In-Reply-To: <20261215-kbug-l2821-v1-1-d860f6573661@gmail.com>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Tue, 15 Dec 2026 20:42:40 +0900
-X-Gm-Features: Aa3M54qiR7FeTzae3oVYLBBgWtBWaRm1Jj5LJLyitpJcRhbT_6W-xfdc241PHeo
-Message-ID: <CAFr9PXmJbtHC_q=-b8JGrJUh-8rZ9WW2fLT5TnVguWOQd5jU6Q@mail.gmail.com>
-Subject: Re: [PATCH] m68k: Bound the frame format index in mangle_kernel_stack()
-To: anhnh.4work@gmail.com
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Al Viro <viro@zeniv.linux.org.uk>, 
-	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 15 Dec 2026 14:45:14 +0000
 
-Hi Anh,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] kbuild: depcheck-skip ignores make -W / --what-if flags
+- [Low] kbuild: depcheck accepts empty or partial .cmd files mid-write
+- [Low] kbuild: dt_binding_schemas races with scripts_basic rebuilding
+  depcheck
+- [Low] kbuild: depcheck runs and writes .depcheck.mk even when nothing
+  is stripped
+- [Low] kbuild: depcheck leaks temporary .depcheck.mk file on OOM exit
+- [Low] kbuild: depcheck main() prints stale errno via perror() after
+  ferror(out)
+--
 
-On Tue, 15 Dec 2026 at 16:51, Anh Nguyen Hoang via B4 Relay
-<devnull+anhnh.4work.gmail.com@kernel.org> wrote:
->
-> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
->
-> rt_sigreturn passes the 32-bit uc_formatvec from the user's ucontext to
-> mangle_kernel_stack(), which uses formatvec >> 12 unmasked as an index
-> into the 16-entry frame_size_change[]. regs->format only keeps the low
-> 4 bits, so a small positive value read from outside the table moves the
-> kernel stack by an amount that does not match the frame format being
-> returned through, corrupting the kernel stack, while a larger value
-> triggers a usercopy buffer overflow warning.
+commit 1e7b7fda9e613d11e7a791b9741863690e7446bc
+Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-I have a few patches like this in my pile of patches. There is a
-really nice one where the LLM was able to work out how to write to
-kernel memory from user space.
-I'm working through the changes to make sure the fixes are correct and
-don't cause regressions.
-QEMU doesn't quite match the hardware in some parts so testing just on
-QEMU isn't enough really.
+kbuild: implement and use depcheck to check dependency timestamps
 
-Cheers,
+This commit adds scripts/basic/depcheck to check .cmd dependency timestamps
+in C and write a .depcheck.mk fragment with dependency lists omitted for
+up-to-date targets.  scripts/Makefile.build includes that fragment instead
+of the full .cmd files when depcheck succeeds.
 
-Daniel
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index bbe9555c47a8b..696b86d764a25 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -613,7 +613,27 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-built=
+in)) \
+> =20
+>  existing-targets :=3D $(wildcard $(sort $(targets)))
+> =20
+> --include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
+> +cmd-files :=3D $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(=
+notdir $(f)).cmd))
+> +
+> +# depcheck checks timestamps first and outputs only saved command lines =
+of
+> +# up-to-date targets, falling back to .cmd files if it fails. A directory
+> +# whose targets all lie elsewhere may not exist in the output tree.
+> +depcheck :=3D $(wildcard $(objtree)/scripts/basic/depcheck)
+
+[Severity: Low]
+Can dt_binding_schemas race with scripts_basic rebuilding depcheck?
+
+During parallel make -j dtbs_check or make -j dt_binding_check,
+dt_binding_schemas runs scripts/Makefile.build (with empty MAKECMDGOALS) in
+parallel with scripts_dtc -> scripts_basic, without declaring scripts_basic
+as a prerequisite:
+
+Job 1 (scripts_dtc)                 Job 2 (dt_binding_schemas)
+scripts_basic
+  rebuild scripts/basic/depcheck
+                                    scripts/Makefile.build
+                                      $(wildcard .../depcheck) -> exists
+                                      $(shell .../depcheck ...) <-- ETXTBSY
+
+On an incremental build where depcheck is being relinked, this can fail
+with ETXTBSY or ENOENT during exec or link.  Adding scripts_basic as a
+prerequisite of dt_binding_schemas in Makefile would serialize them.
+
+> +
+> +# A single target such as foo.s may depend on a header depcheck cannot s=
+ee
+> +# being remade, a dry run (-n, -q) must not write files and -L compares =
+the
+> +# timestamps of symlinks themselves, so leave all of those to make.
+> +make-flags :=3D $(firstword -$(MAKEFLAGS))
+> +depcheck-skip :=3D $(MAKECMDGOALS) $(foreach f, n q L, $(findstring $f,$=
+(make-flags)))
+> +ifeq ($(strip $(depcheck-skip)),)
+
+[Severity: Medium]
+Does depcheck-skip miss GNU Make's -W (--what-if, --new-file, --assume-new)
+option?
+
+Because -W takes a filename argument, Make places it after the first word
+of MAKEFLAGS rather than folding it into the leading short-option cluster.
+During make -W include/linux/mm.h, depcheck-skip is empty, so depcheck runs
+and checks on-disk timestamps via stat(), sees the unchanged mtime, and
+strips the dependency list in write_without_deps().  Make then never sees
+the -W header as a prerequisite and silently skips rebuilding dependent
+targets.
+
+> +ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
+> +ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files)),ok)
+> +cmd-files :=3D $(obj)/.depcheck.mk
+> +endif
+> +endif
+
+[Severity: Low]
+Should depcheck be avoided when no dependency blocks can be stripped?
+
+cmd-files includes if_changed-only targets such as built-in.a and
+modules.order that never contain deps_ blocks, so container and
+empty-object directories still spawn depcheck and rewrite .depcheck.mk on
+every no-op build.  When a common header changes and every target in a
+directory is stale (CMD_WHOLE), depcheck also copies all .cmd files
+verbatim into .depcheck.mk for no reduction in Make parsing.  Filtering
+if_changed-only .cmd files here and skipping output creation in depcheck
+when no file is CMD_NO_DEPS would avoid the extra spawns and disk writes.
+
+[ ... ]
+
+> diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
+> new file mode 100644
+> index 0000000000000..0e66c4a870fd7
+> --- /dev/null
+> +++ b/scripts/basic/depcheck.c
+> @@ -0,0 +1,542 @@
+
+[ ... ]
+
+> +static enum cmd_fate check_cmd(const char *cmd_path, const char *buf,
+> +			       size_t len, size_t *deps_off, size_t *tail_off)
+> +{
+> +	char target[PATH_MAX];
+> +	struct stat st;
+> +	const char *list, *list_end;
+> +
+> +	/* A partial last line means the file is still being written. */
+> +	if (len && buf[len - 1] !=3D '\n')
+> +		return CMD_MALFORMED;
+> +	if (!find_deps(buf, len, deps_off))
+> +		return CMD_WHOLE;
+
+[ ... ]
+
+> +	buf =3D xmalloc(st.st_size + 1);
+> +	while (nr_read < (size_t)st.st_size) {
+> +		const size_t chunk =3D fread(buf + nr_read, 1, st.st_size - nr_read, f=
+ile);
+> +
+> +		if (!chunk)
+> +			break;
+> +		nr_read +=3D chunk;
+> +	}
+
+[Severity: Low]
+Can check_cmd() and read_file() accept a .cmd file that is still being
+written?
+
+Kbuild rewrites .cmd files in place via shell redirection, truncating the
+file to 0 bytes before fixdep flushes its output.  When len is 0,
+check_cmd() skips the trailing-newline check, find_deps() returns false,
+and check_cmd() returns CMD_WHOLE instead of CMD_MALFORMED, emitting an
+empty entry into .depcheck.mk and printing "ok" rather than falling back to
+Make.  The same happens if savedcmd_ has been flushed with a newline before
+deps_ is written.
+
+read_file() also stops at the initial fstat() size without rejecting short
+reads (nr_read < (size_t)st.st_size) after truncation or checking whether
+the file grew past st.st_size, silently dropping trailing lines.  This can
+be hit in a parallel make -j with CONFIG_HEADERS_INSTALL=3Dy, where prepare
+runs scripts (reading scripts/.unifdef.cmd) concurrently with headers ->
+scripts_unifdef (rewriting it).
+
+[ ... ]
+
+> +	fd =3D mkstemp(tmp_path);
+> +	if (fd < 0) {
+> +		perror(argv[1]);
+> +		return 1;
+> +	}
+
+[Severity: Low]
+Can tmp_path be leaked on disk if a later allocation fails?
+
+After mkstemp() creates .depcheck.mk.XXXXXX, add_target(), lookup_dep(),
+and read_file() call xmalloc() and xcalloc(), which call exit(1) on OOM
+without returning to main() to unlink tmp_path.  Registering an atexit()
+cleanup handler for tmp_path would keep temporary-file cleanup consistent.
+
+[ ... ]
+
+> +	/* Write errors are latched in the stream, so one check at the end cove=
+rs them all. */
+> +	if (ferror(out) || fclose(out) || rename(tmp_path, argv[1])) {
+> +		perror(argv[1]);
+> +		unlink(tmp_path);
+> +		return 1;
+> +	}
+
+[Severity: Low]
+Can perror(argv[1]) print a stale errno when ferror(out) is true?
+
+process() does not check for write errors, so after an earlier fwrite()
+fails (for example with ENOSPC), the loop keeps running and lookup_dep()
+calls stat() on unset optional wildcard config files, overwriting errno
+with ENOENT.  Because ferror(out) does not set errno and short-circuits
+before fclose(out), perror(argv[1]) then reports "No such file or
+directory" instead of the write error.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
+dup-v8-0-166975741d62@kernel.org?part=3D2
