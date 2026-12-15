@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=172.105.4.254
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797321088;
-	b=e9M5H6HN2yA0KDSUOygQpmhNsNbGEgvDFiTrFEri8R/JcjPLfgDOZC1B3mZKyE8+vyWE
-	 /A3U9N6pwi/v/FVbSXvCtO3ThW6lD0vnmrGlGcWvBia5mzCWcqRxAZUAvXvLIbb1tVYL8
-	 cKz63VgLYhYGYxx0ylqxfcM2OWXgroi5SqPQRNHKZ+pxZIkvlXuxwKj3e4qyP6A+tytbY
-	 xGcK/KovA/7RHRQRYJ/RFu+wKhjGJrqSWJLxGtJJoLxdYLaaEJxS7GGtderRYxcSiqVsm
-	 zeMuVq/pT8n0A7DD7TZHiB20THXcw0UBRF+/alFz88mBJgS04HllQKlem0vFn4rJFJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321088;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=4B7e1m4HlqdVzupjkqNXoxY1iuIm0levaoimqIdmJyA=;
-	b=VbRjqu4RSyt9SYEBbBqskz+58ugLlr4V69uoE9VqGX+UDpHQATQDcSBWiy1hr8bm+JGN
-	 YUxojfugUIGWagxYOPCaROEm9kINv34h/JrsuLkVj6kMKbqjPKPPm/iSRNkNLWGQiPKrm
-	 RiP97lK5x0NYxUlmDWSMcAmqYR6X2quQxU3Nv08HImZzuVco2flPhbj/R3UqPlG+fEt/K
-	 IPvTkZ0ERELzibVyBJ0uz1oxZ558Wef+aN6aaKjgiNL5dFvvm8Rg1z5+8Ad3/0eEXdyz5
-	 zuwdGCvTBMKdQPjt6BjbPcyCaBn4fL1dwt15ogkqUL8gq11LFf3RgIXREaoRynYk//g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2jP0aH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797323542;
+	b=sket7TieHcn0pruDaNePoB692b/0CX3PTqhvgB1koPz7KX3c5YI1NMR6X+X7p9/BxdUP
+	 BtCRXM3ME605/fzSUKWFVYVeRmfZYCAOkLidfO/sTvD6kt49yeZ8AVqDHzcvL48HqEfCg
+	 KCRfCfr4z1uFZ9MDnfHIj+5PVbbq26E1vphdHQQ3yyLGHFhzjhpwDnF4H+eYev9FaXqud
+	 Z+/HYuGaTmcF668u0aPm+NmXYtjiBvgV6K0JN61qCHretnOMnIxgIKz+Caz10kufKBi9A
+	 SimZ/D1ZhmqRVdE6bNRymxR88p1huxOb70ieGsRq7omt4oXK35Tq1yOTWaTih933WSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323542;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=qSBB0aCMmlQu4p8j0mSGS1cW6SQb+uN3HHP9z52KBdI=;
+	b=pnMsb4J2nqXXc3r/qtvTcT3uciEw1ytFZKHhm0H2GBBazH22uU/3rIphGSv8cW6IWT1i
+	 kI5JMl7Dq5/Yu6stFV8BLKH8moz0giSBr5fsK26d2ULCLY7A3dNcprNVN6fVNQHdwL1Yz
+	 ezcxLU8hb1hBfmLcVHZoCcqTjaI0kO83BNBxCyOyuEok/3ayh+wzsihSh7e15XzKgjD5b
+	 8tLKs202ksxNRPjikKGGkeEDSgZElJI/oP66R6GylU5uyz6xpYptTntk2EgXdQ5PzQ4Ka
+	 JONdXCad/xeN/8XDvG5gcs60ynu4oEWI/JgfQimayzuiVht1roJSIisGlaCdqaum5jQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BhvXVEbi;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCF2606A324
-	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 07:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCF2606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC46606A69C
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 15 Dec 2026 08:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC46606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2jP0aH
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E96161F2E;
-	Tue, 15 Dec 2026 07:51:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797321086;
-	b=EreL0Gov1ZwcKDbCZ4UzgW8uUlIzEwuLbnkyzCwW1ln68M3KJ7n+sByBl50vpAHxCJkR
-	 6ZtIJIG7C8BhmwXB2WeKpBIjUVdeo44j2WO5Lxog5EQhdl7QTloRy/B+K6AJjFyjJSweB
-	 nYBIwCkphOq3ZUE8qqTjuqE4tAiZuyzWpRceg4od+scwn7fwEbovd1gtKldG/1s6XYSoK
-	 Sz7nW5apIjFzvX77dKm68oh5z5i5/PieLeQgHSd0TOFXE51cP6iBCpEjscXyEkSd9x6cr
-	 MeQpNiIZOEJZZdeQvdjucEmayzO7bsiQHop8NGGhZj6tMHxRS028hkz6J1+u5YD7L2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797321086;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4B7e1m4HlqdVzupjkqNXoxY1iuIm0levaoimqIdmJyA=;
-	b=fMkeHsw5Bn3m6B2VbwKL4FRma9IHN0BH0YNwR1L2rQV+7YeR481QSlNkQ8cqnR8XobqY
-	 JTgVjT679+3MIxMdi+jhpvWVSTH9yJ4p8zUQpVTykSRwOw2HJKD1GqvxM69rav0fTsC3I
-	 URTXsWkhOaXGK4KLC68ZFkMDQa1m6ITiRajvZZ+l9HuhkSHW/uyyR47h9qESh/JK5JgBZ
-	 QEWZ+TdlQeUeyyOplauG0dxdRYr5X+vFO1qHHHyeqWCzBswYQQuw4r4Tpdn42HKUT8D/s
-	 SfqXmLxJTV8iSBHnmQ+/yL3nbCE3vBPDx7vy21BPVDIvxhKy/3M0N1bQuliecjEKk/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 670B61F01564;
-	Tue, 15 Dec 2026 07:51:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797321085;
-	bh=4B7e1m4HlqdVzupjkqNXoxY1iuIm0levaoimqIdmJyA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gj2jP0aHtl0G7f4PYsK/eteFfL+GzdyPkKU5V7PqpqeP89vijj4llNEm1fpUfgOiw
-	 xW8H9uFdp1OhaoNzTMW6q25/u6KWLmLY4dlAw+zFK+XlNnJzyWGeUBsDkXC3XMLFSH
-	 87drAu174yGCGEx3yHNgurkhX1u+Ff9HRhDCQKU61KGirEZeopWiWN18kwDmbFTiUm
-	 8JkomyyXQoilgzcK4DLxY4gMzfTm8lD0gEgKR9K9xjJWF5QeTMbf4/jvXAteNlZQpB
-	 uNhe66+QFi8Y8VDF+8W53qiSxoON6xwbwqsNcGUYAqIielHxAlfsvyly6IhJj3SGPa
-	 3HaxiwbRZpJOg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD3785401F;
-	Tue, 15 Dec 2026 07:51:24 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:51:24 +0700
-Subject: [PATCH] m68k: Bound the frame format index in
- mangle_kernel_stack()
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BhvXVEbi
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 0B15313800B8;
+	Tue, 15 Dec 2026 03:32:19 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 03:32:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797323539; x=
+	1797327139; bh=qSBB0aCMmlQu4p8j0mSGS1cW6SQb+uN3HHP9z52KBdI=; b=B
+	hvXVEbiXuiU5aiVh80nXqYugawFZWhVrxI2+ONPA8LVTCDbfcuNIcbvUSCATfs8c
+	ISO6jdXkzyeZtszrxD8G9tGxLeFkHOuvYGVBcRum8lghfxr98d4ptgmKy+TQV75Z
+	cq+Nwnt1f5BHDgMRsvrMDSymvnMaaX9UTLnyd4pyrEFRWUyOaNb7sorS+fTWOK3p
+	RwNEy4wbstm8TjMoiAh61BdlxpjcoLDmgW5XXx09p5iXHQuuClVqpO08S0Iwlmv4
+	gjMyeJLYB8Qgf5ANZzbD6WhHHWT2RfQb4w1G0fXvYeXTNBLwl5lBnDBH1+dy4hLL
+	7bY07WxFMNx5CfFMhjPfQ==
+X-ME-Sender: <xms:EPsga4mAS2yaiL4dSaSTSXj2ipa0jquaBYei5hgCE0H2tGAgFApYPg>
+    <xme:EPsgayqkexlvX8K2FwN4VeC-craHXc_YNtGumME2-BOk1LSnX78Dz9iY8FiW9mJ6a
+    0Seh544Ib7BMqWGGFx-aGdYzzckJz92MlCLRY4w23Il9OxES9TVWg0R>
+X-ME-Proxy-Cause: dmFkZTFjXIyt10Qr9/x0yXXX5tsoosJHYBCqR221e2CKgtkNamxfDLwYe3OzekWwy2wQeo
+    +H+KLX3qPPW1FGP1LDn0tL9ovU/CMCyvSReN0WNUU2LzH0Y24Yp0xm5yzJ+sFmk4TGuZ5U
+    qv0uJrxDNEWQgPOfc4VJyQs3k4hUH/NU5nsiFJbPPGF8ShYe4Btjm5Aju5uphKbOdytt7E
+    tvehMj9SOExrjhMsKK+wEkW0/MCueVJW5jQ9DIezPLb6JV1P0i6bpBhsvQaI4iQsoGxFAn
+    snwE2qSA1pU1LRjNeiJKlIvLNbfIV+2FfI/PXFx3rIfJ7ulA+l7Ib65W6fEUH5ddVrW0KT
+    UDwhnktfzu1hnzNVVhE9M4ApATlsFY6C3LDNPifIKIJJtoirfoT9yhqExpVY2xV/zC/q3T
+    Y0/cuiTFxPNxD2yz66LQt0f4BZ8v1sJmr8TuX6Lw+3ttl6LWMoDqPiGtBkzR8BlqDybG+e
+    I2/W03w0bE4BIb5H0oN7/bE9py7N9u19p2e1nZv+O2PEbqwL16vPaIIIU/j1wx03ijkGf/
+    KqrFs08LSKQWcMGUm+5FnwgCN0qLOs7mO9lnSDFy0ieaiQ/TVn0nCo30XO/4Z3L6Au6ksr
+    AZR5c/xFNCmjOFTs4iV1Db1xde3BkygschbaepomaRHycP6frKTWgw78TVyQ
+X-ME-Proxy: <xmx:Efsga9PAcqVJMpmvZANsiPJ5SQD-8GVVB3K_cC73uaTWYcJo5o6Yqg>
+    <xmx:Efsga97z1p2WNXgktYfhSyzBq_9IYj9LO5ZPBhLukbzdE5jSVsF36Q>
+    <xmx:Efsga-mKuJ8OmoiS5y0PNuKqCpjkeoIfXKhNVfskQm0UkQ8aikLi9g>
+    <xmx:Efsga-TV7zM_LeTjLgFsDzD9y8TVPuIL8p-qzklv4EjdA9e1npH5BA>
+    <xmx:E_sga1LGWsg8zDisN0M6MQL-GUJjrCC8bqXFdSZD0FJoc_z5xHrMn1Ed>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 30A96F800AC; Tue, 15 Dec 2026 03:32:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -92,84 +83,51 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l2821-v1-1-d860f6573661@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHvxIGsC/yXM3QpAQBBA4VfRXNsyUySvIhf7MxiEdpGSd7e4/
- C7OuSCwFw5QJRd4PiTIMkdgmoDt9dyxEhcNlFGBhLkazd6piUpCZTQZh22OttAQg9VzK+c3q5v
- fYTcD2+09wH0/Pyxi/24AAAA=
-X-Change-ID: 20261215-kbug-l2821-ba2bd1f51c6a
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, linux-m68k@lists.linux-m68k.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797321084; l=2045;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=SBYvxZT7jvaGxELUin4GnY4qUv/vKLo1vJqDr81kC/c=;
- b=iOCF6kusGhM87wj0aiNhLhYWI8AEixDVqEx89bPRaROsoiZdZnSiwGnofYCdhYlocS4cn80rZ
- otdO+2OCZRmA9VFF52wrLFPRWvorKq+sq0EqgxoJjj9PMZzQyR8k3CN
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
+X-ThreadId: Ac66QaWaol87
+Date: Tue, 15 Dec 2026 09:31:55 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Thomas Huth" <thuth@redhat.com>
+Cc: linux-m68k@lists.linux-m68k.org, "Daniel Palmer" <daniel@0x0f.com>,
+ linux-kernel@vger.kernel.org, "Arnd Bergmann" <arnd@arndb.de>
+Message-Id: <bcfcca38-3f35-4a50-aa83-4579306df6d9@app.fastmail.com>
+In-Reply-To: <20261215073249.53046-1-thuth@redhat.com>
+References: <20261215073249.53046-1-thuth@redhat.com>
+Subject: Re: [PATCH] m68k: Replace __ASSEMBLY__ with __ASSEMBLER__ in the m68060.h
+ header file
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Hi Thomas,
 
-rt_sigreturn passes the 32-bit uc_formatvec from the user's ucontext to
-mangle_kernel_stack(), which uses formatvec >> 12 unmasked as an index
-into the 16-entry frame_size_change[]. regs->format only keeps the low
-4 bits, so a small positive value read from outside the table moves the
-kernel stack by an amount that does not match the frame format being
-returned through, corrupting the kernel stack, while a larger value
-triggers a usercopy buffer overflow warning.
+On Tue, Dec 15, 2026, at 08:32, Thomas Huth wrote:
+> While the GCC and Clang compilers already define __ASSEMBLER__
+> automatically when compiling assembly code, __ASSEMBLY__ is a
+> macro that only gets defined by the Makefiles in the kernel.
+> This can be very confusing when switching between userspace
+> and kernelspace coding, or when dealing with uapi headers that
+> rather should use __ASSEMBLER__ instead. So there are currently
+> some efforts going on to standardize on the __ASSEMBLER__ macro
+> that is provided by the compilers, thus let's use this macro
+> in the m68060.h header, too.
+>
+> Signed-off-by: Thomas Huth <thuth@redhat.com>
 
-Mask the index to the 4-bit frame format.
+Thanks, sorry for missing that.
 
-Tested on QEMU m68k virt (virt_defconfig, m68040): on the unpatched
-kernel an unprivileged process can trigger a usercopy WARN and a kernel
-stack corruption panic via rt_sigreturn, while the patched kernel
-handles the return cleanly and rejects invalid formats with SIGSEGV.
-Built cleanly with m68k-linux-gnu-gcc (W=1).
+>  This fixes the "m68k: Add helpers to read and write the 68060's PCR"
+>  patch that is currently in linux-next. Feel free to squash it there
+>  instead of picking up this patch separately if that's more convenient.
 
-Found by a static analysis tool.
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will apply to m68k/master and squash into the original commit for v7.5.
 
-Fixes: ea52b58ccbda ("m68k: Fix stack mangling logics in sigreturn")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Gr{oetje,eeting}s,
 
-Testing:
-- Not compiled: arch/m68k/kernel/signal.c (m68k code, cannot be built on
-  x86).
-- checkpatch.pl --strict: no errors or warnings.
----
- arch/m68k/kernel/signal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+                                                Geert
 
-diff --git a/arch/m68k/kernel/signal.c b/arch/m68k/kernel/signal.c
-index e628b859ef21..71432d739199 100644
---- a/arch/m68k/kernel/signal.c
-+++ b/arch/m68k/kernel/signal.c
-@@ -644,7 +644,7 @@ static inline void siginfo_build_tests(void)
- static int mangle_kernel_stack(struct pt_regs *regs, int formatvec,
- 			       void __user *fp)
- {
--	int extra = frame_extra_sizes(formatvec >> 12);
-+	int extra = frame_extra_sizes((formatvec >> 12) & 0xf);
- 	char buf[sizeof_field(struct frame, un)];
- 
- 	if (extra < 0) {
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
----
-base-commit: af32c3cb72529b14bfb2685bbdaa2b1514496b58
-change-id: 20261215-kbug-l2821-ba2bd1f51c6a
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
