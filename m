@@ -1,96 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797423013;
-	b=yFiD57yXy6f6KVqPH5kg1tfCtLm1p34t4rxkNp68V0N2X9RsSmA+EvJXOh7JF6FqMFo+
-	 nXQnBIPdH6uBbrQzsLq4ZapZJcTcD+A9auku3TQHrtEl593CaBGpmyz6oaj84X2HWvs9F
-	 3WVxmgbe/612OGJln51gjl2tWBpjlbQYVspNEGT1W7zf0PA6OQBeZ+aleQxcHbaraUTzh
-	 dNL6eLRbBzh+OvkGHML6nMAxGB+DaMuQ4LnMreHgn7EeTOBoipsD0xBNH21oG9JngLf+d
-	 eECQCwc8EXyES9LiGu59pd0oKbSpHcZcrnIzUhS4eoG6jleIPsmi9N/Mibrns4kyKXw==
+	t=1797439515;
+	b=NFUcGCVatzVbSxsew9GNgqKGbVybuapkmrPQkJy9ZPvRnrPoVNc8HejLl6mYfS0a8Q74
+	 JWNdCuTQoAFhJQM3O1R+qzCN0C4AfosZl0KVSfYAQPt5+JJ9AY8TYDqBkqRlHH0OHW9cN
+	 r7d3JDLiFKm7U+ZE9MOe5ZofQKvCvZ3rJLvvD8bWSuzQ9vNLQYlJtmPK2LeyEh9yywbvX
+	 LaUn473yUbb1VQeOxiCUV3+NI4wJnCSRwXVLB9tX2YjIUXv1hiFIncsxNj/vv0qbLsJFT
+	 hReLb4UaFCnH05Y/gc4iQDzDPC8IwFg2GIDWVKVJL5UWtLJBLePSFxWgs6cnZ17zsuA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=mR6r5M8IVB3cPW+kxvxXjAnEGvVtdrPVNq6VHo/JpoY=;
-	b=E3eV/WIBHmbV86n2ZHXTsCIVb5Rbs+fAmBwks8RKyobzPClPFz/NEHI5/Rz50Dp7gRf2
-	 EuQwYCUN+Y2Atds1I+HaKyHaqToa0aUx/BA2hOncWjoJ3A3l9WTiA6twFbZIhvoKypIG5
-	 xT/DdUTRw74tDsmMmk5FvBWmgaeAxBc2rIOnRHdgylkNI5yG0sJeYEr7uF31tRDt4CKdw
-	 400/CKTK3gxpapJJTOS/DWRzIhW0tCyK9vKI9f8wB/E6zpNTK+pMxdsP9oHO0J6k/9VUV
-	 NhVsd3Ra3vjm/f8TLybbuX76+gIxpmsZbVGIAIOUgsg9bykE+pmwBSZzRBnFV2aqspg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439515;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/n50cLKQGYIj2LtK6WphfwHpigGuVfCKgWlt3AyWp74=;
+	b=jKVb5gDx2cbmd+n7oJLOyxMTpAkpJyx8IN+yVlnMCPYJaCYK4YXUgHOogJzeY0zN327Q
+	 kHmCNd5l2MGx0DlAhmn68sbRJk9OgbQe5XDmIZK8oO7t0g7cqlad55e9P27IYYbDjG4Xb
+	 pLnC7GcC2SyAKcX+265TYK34BFNp7Qj845O7S9G8WtN7t9VdCV7dAapyM0Wyd5LMwbGlO
+	 v9mXE5y4C5Gbi256PLq0owXaBvsngt+huDUkW16YWU8YG5PrGwVn+p+mVGlEyDcyu8E4A
+	 RA0ukmtKljJCKnLVTixafj/vOdDezEcPosjlmEDXr9a7BXtEtSNgQ201yHo87iYsKfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Z4ZeLPU4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IIGUBKkh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.3
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012003.outbound.protection.outlook.com [52.101.53.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4633A606A321
-	for <linux-m68k@lists.linux-m68k.org>; Wed, 16 Dec 2026 12:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4633A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E97606A324
+	for <linux-m68k@lists.linux-m68k.org>; Wed, 16 Dec 2026 16:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E97606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Z4ZeLPU4
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1967584c88.1
-        for <linux-m68k@lists.linux-m68k.org>; Wed, 16 Dec 2026 04:10:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797423011; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TxbxOo6zLizarnjnlcxDFsXZ7pJjoDBbWBltLTasdoD0qxYeut91GybU39JuGafYAu
-         QfA/oKodC8vpMSh0YO8mJnQgW3aQu0vv1XXbCmPIeuu0yG6EGaX1AU8CCqY2Q9Nng5Kd
-         kR1Oud5tSKwSj32k9CvtZsrqdujpaE3B1IjlZZz84Qh383EFa9v3WmkPeVMQiJccWy97
-         ruCX8i+fds9n4HiNfRj4Cb7U6swCQvt49rT5ciA1WoP2+4rOrqcEQq6bjNVXqg7Vq46M
-         SblE/h02fHycM+itAMhWcDYbFWAeZ938Wo1ep+h8/OMFd7ziAh/XMhLTQKs3xtOmzjwa
-         adpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=mR6r5M8IVB3cPW+kxvxXjAnEGvVtdrPVNq6VHo/JpoY=;
-        fh=NUgYhwv89xCByl6adl9qMIPrykFgrmg9+vyd+XoHP/c=;
-        b=hcTajnMBCBLegC16DbMTdS7j7gFpmVkXbl+WldwitouwdTYp3HnqzySBLH9K+s6aDO
-         cFt54dP7qvSgLQCy3/TCdmNg5NYeec1/mZwZQMuv4yRyZF/PEetQXLXow7nhUL9fPTum
-         VD0C/wRVQ2r2ADmRVCfz6dmJiowT9y5M2nXiFL5Xj4HBo2g19mfwkdZarhWrbasXWU5n
-         8fyfI4mNCxS81zVWgWhkBGhitiEojMea5GnTlwywqpQd+Fdj9DByjOa+1KYqroxqrMDz
-         N9S9f19NbKgT1W9Hs66t75u3cwds5bThmc/5z4wkGYB5sXYPg+EAZ6PnzWUhyWAeIZJ6
-         9E3Q==;
-        darn=lists.linux-m68k.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1797423011; x=1798027811; darn=lists.linux-m68k.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mR6r5M8IVB3cPW+kxvxXjAnEGvVtdrPVNq6VHo/JpoY=;
-        b=Z4ZeLPU49FMaWLQ7bKJRNipFhCxV6ZpRioYFnJmejxuS3ZMimLnxehRk0RZp6JBeaV
-         vJ+5W7ZQO19DtbAz9z6pKvb8BFKl4vYFXUhZgaUTqtykzsDGmpq5+p55XrtB2JDm+3Jb
-         vlU1ERB08RcQvMQW+dZ0zzuLKcUokxgnLwRuQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797423011; x=1798027811;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mR6r5M8IVB3cPW+kxvxXjAnEGvVtdrPVNq6VHo/JpoY=;
-        b=QetFbElZBZ8pq0uet9BeLwklVXp9ToUuPJlV7ro3a6Ixqc1U55Y58H3H2IxCKwZ9uO
-         BRkfHsInZ0uIR0xmPSTxSEEBEIY3nrbohx6UmItZ82sGr+kxJsgBObXK8TPInfmV/AFg
-         1jJmiOPPt6ekhtSBeXIkgujLpOBM/rcIhPN/5pGWb5818a71YCKjNDNm15ZH2yDpDQRJ
-         YJlewvPmeUW4ozg1CiTr7xpnf0+1HBrqs18hCqhquiRsoFeZYb+5+Afoj9dbLBsT1u+x
-         B3ZfIGwojAlcPptxelCzaAZKJc4ERus1Z7V469OKPsIVcuytq4Qv56F65/1xzliVfStf
-         LlpA==
-X-Forwarded-Encrypted: i=1; AL+hErHyou5aBCq4SF420niKOvrMBpSaLF35oJNRzQWpdhfghCX5IoCAbFZqOc+Y69lKnDz1PFMTn/KKtzEx@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uHvcZtyczzsDPKCoEbro9Ns3J+VuHTWQ9N2kZ58i3smgh+USUi7
-	2fQ155V0GBk4vgj0+IWQvcDGd1n15rfaFmmk8POEtgicH5kLwpb7W66qCArrS7pcm2kBgb98vax
-	6t095+A4EOlRDk0udbULbtzz0aF2OmfYP46F7fFq5Uw==
-X-Gm-Gg: AZFdTZdXV2YefHd+3MadRcRVI2FL/wDMtr5Z0ehQZFkC0PLYAxibUVAt+7cz8iOBxLb
-	6j9fLKrDCAIqF6TrYV4m41jaknOc/n0+V9udc3yCbv5X6yyO1TAYabrZhQ3jx/KB7RZz8Ouzehn
-	mVBqePRrWKt8yTI6jAFzJQKGY8eIq0g0ukUCcTjUw9VsXr3iHAIFGX1Y2wcvb7Kvt9N0+cYF5PF
-	raP6DyoiRMGZ8M+VCNXjPXscpGpbZwG978nH3OHErCJVvJBtoNC/WeiMR/NbnCIk++wIHK13nBE
-	1zQ1JxTpTq6z8XTFz/faSeLrThUQ3Ra/Ak54U2pRTH83bkiDD4YREwFGCAIagPbkfr/I9Scm2L/
-	a8LoTQutfyzaikE/5xWiVTYaSrHLsQCSOeDi+8Lt7GNdEJwisGDj9EHlD28c=
-X-Received: by 2002:a05:701a:ccc4:20b0:1b7:7a81:7a22 with SMTP id
- a92af1059eb24-1b852b0c871mr2375426c88.2.1797423011048; Wed, 16 Dec 2026
- 04:10:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IIGUBKkh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=L4ymJcfOz+InJQKEuXg7pPxWJwZ2R2xgj5g5edbbaKTI1xBK/xWp9N7aTFbY4VH2qDtKNNvBwdi/mHySLuBBZagZcvOGhfggZFlZv2yZurQQSzIhNaQ1fZIAPuI+y8gB/UtL2yjI1PGKvQ2dDapUwv+AtglZhs1fxyn3PCnWQsrxDBVZg15ha/bIAYJHbe6lkJmXbBT8DueknbFQ3N4Pu4lIwWWe95sP1pKLEo+BeYzgtbbwN3Y5swCZhxJpoylXcn569lNIRaz2zxl83sasZx/6lqUtwpyBBn1b/EPzdSvcleLkUU0UJYeeKqoYl4wswGaGjg+6MSIb5Kip3mnINA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/n50cLKQGYIj2LtK6WphfwHpigGuVfCKgWlt3AyWp74=;
+ b=rSoIrIGZblMLL+s2KioRJgA0zwkDcg5zGOFg69uo3ggGiVli7mQGy3iVUfK7uleGc4dBIJGPlNfV8UL2i+wNxX77+HUyI3RhPjGfQiDqKSTMdhPVyAwGy/vQPZnLJQnGVo91Xp7hzE79egNF/APVyNma1652OcyYiQENFk/bjLWKqwbBzGZod54sr9XwNTMPWc+52untAViG5j1Tei0dQnKsKPNVCcp4EtgIF5VKpikgQ/s1e/oYOI6TbvDyRyAMUJhybRCGokmZZCxvXBOk8iu5liMaln8N8mKfX/xZAXGEakulp1SFoIxzOnocFqpSLk3D0F5Uf5wZTNHpi7hmIA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/n50cLKQGYIj2LtK6WphfwHpigGuVfCKgWlt3AyWp74=;
+ b=IIGUBKkh2rOiGazwrcsaiJdJzEReNPJNHfGnoT3voJozXGVI1rktqk2AFF3dQOU03G7nF0+YeP8bpA8iEX3vSTIiSa1J0/VVKoF5tBrOrJRjkYBSSGL7EhNomtTlyiyZufthl6yroV5k5YSRCM4vEgn923RL4fXq4usuVJQv0/RtOKn35BWFWsxy+kB0O+zx+9ToTkoP185kRc5kNU32uvKX35waOeDgOVGQ3BuQKOhQs18nsN2QfEKwpW7UATDhCDV0clILEKaMs5qovy/mci/J6eh42iE1OjBt+c3zEPHsljb1KcrXvWocQ1m2Yog7zGAcSuee7f83fnZLRHFCmg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BN7PR12MB2803.namprd12.prod.outlook.com (2603:10b6:408:32::22)
+ by BL1PR12MB5923.namprd12.prod.outlook.com (2603:10b6:208:39a::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 16:45:10 +0000
+Received: from BN7PR12MB2803.namprd12.prod.outlook.com
+ ([fe80::79d9:104f:cfa9:7f32]) by BN7PR12MB2803.namprd12.prod.outlook.com
+ ([fe80::79d9:104f:cfa9:7f32%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 16:45:10 +0000
+Date: Wed, 16 Dec 2026 11:45:07 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: Tzu-Ching Yang <shingekinocore@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	linux-m68k@lists.linux-m68k.org, Finn Thain <fthain@linux-m68k.org>,
+	Yury Norov <yury.norov@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org,
+	Greg Ungerer <gerg@linux-m68k.org>, linux-kernel@vger.kernel.org,
+	Andreas Schwab <schwab@linux-m68k.org>,
+	Richard Biener <rguenther@suse.de>,
+	Andrea Pinski <andrew.pinski@oss.qualcomm.com>,
+	Jeff Law <jeffreyalaw@gmail.com>,
+	Kyrylo Tkachov <ktkachov@nvidia.com>,
+	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>, gcc@gcc.gnu.org
+Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
+Message-ID: <ayLAE2gDYMPNG-i3@yury>
+References: <20261213072819.2694518-1-shingekinocore@gmail.com>
+ <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com>
+ <ayAqXTAhftCy0MPm@yury>
+ <CAFr9PXky6SLjhqLztj3LrQKvP6Zbz2fR3QO2S9tHAfJ3WjQLEw@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAFr9PXky6SLjhqLztj3LrQKvP6Zbz2fR3QO2S9tHAfJ3WjQLEw@mail.gmail.com>
+X-ClientProxiedBy: BN9PR03CA0170.namprd03.prod.outlook.com
+ (2603:10b6:408:f4::25) To BN7PR12MB2803.namprd12.prod.outlook.com
+ (2603:10b6:408:32::22)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -100,77 +109,148 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213072819.2694518-1-shingekinocore@gmail.com>
- <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com> <ayAqXTAhftCy0MPm@yury>
-In-Reply-To: <ayAqXTAhftCy0MPm@yury>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Wed, 16 Dec 2026 21:09:59 +0900
-X-Gm-Features: Aa3M54r21qQ5M4ndd3R0zCAWzjVQoDxudZFLUhNFC8u9E4cge_9Oo5Ahfa7gWd0
-Message-ID: <CAFr9PXky6SLjhqLztj3LrQKvP6Zbz2fR3QO2S9tHAfJ3WjQLEw@mail.gmail.com>
-Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Tzu-Ching Yang <shingekinocore@gmail.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	linux-m68k@lists.linux-m68k.org, Finn Thain <fthain@linux-m68k.org>, 
-	Yury Norov <yury.norov@gmail.com>, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, 
-	Greg Ungerer <gerg@linux-m68k.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PR12MB2803:EE_|BL1PR12MB5923:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2a045ffc-1229-480f-228a-08df5b93f23e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|10070799003|23010399003|366016|1800799024|4143699003|11063799006|6133799003|261022105027099003|261021121427099003|261021123027099003|261022075727099003|261009223027099003|261026140227099003|261026121527099003|22082099003|18002099003|56012099006|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	TXLqurcgAZltLfe6MlK2AHX5smxyLdL4gzk+ObU7PNXNiDCa+72jATqVSLrsAwIRh3RNUmqrflgbVNmcz+I1FVEvrVT0i4Xrk2ElQEIc99S2Y8VbC15mYh1eYIIEOkkonmeOxXBlkZT1Zk6azt9CzegVHyWwRGuDhEsXVJvENvE3ejv3WLXEWwbpGK/ZdhIFSvFpP3aMH2Tunez2YiAFIOTqI1vwpLFbbPKphrLnv24qRZcpcqW0P0L0LJaEZi06hkkRz8zserEKveQOJQxyjiuEC99kNQ9PK8IdVUnTHx/j8RYR4PZOm7MKTTKmhqbkxG8GVvImxk7pUUVuGevGbbzHiKYZ8Iw0cdp9o+QVrL9ViW0qS7KNooaLDn5qT0hAREtGK3B6FjNS+oG3Uf6hzJeGirL4C+cpFEt2OKIFmYWHa68LPgLpab0ideNqGx1l3O4rx++nwwr7tMBYkiwv33z9NoW3ZoCAoTtXKzlgM3Bp5OI2dnQNusA6sySudgBuWgb2TX7edBWKp7ya4uC+lRkyebwOws+P8lsQLaY1IxqE3gnbwMxYw9m1thMV71A678fJ+8Df5AkXGIe0D+Knb7lLF7Btal2PhWHmBLb+JEnIpX2ZqlzuPCHB7GLZf7Jxr0XU8uSepKp8O/Zz9a9qzzB0kHZPL8txhNSUJjVITs4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN7PR12MB2803.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261022105027099003)(261021121427099003)(261021123027099003)(261022075727099003)(261009223027099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?o64uhI5FYKsAshEpB4MG1DUbHzHfsqSSPDaGxQZtRTLgqTAAHFsNJLpWd4e3?=
+ =?us-ascii?Q?T1OL1frP1BI8BfMBrjgOgqQ4e363uzYg++ETBTy5G2Dl5++nRRHGei8R/VXY?=
+ =?us-ascii?Q?JgqCuHFpT/Qunjp+AAtJYOvh4oet1sDvocbCS9QIdZq5fZri8nG7rN/qJ9Jx?=
+ =?us-ascii?Q?qs8IY4hhhgAMUTa1r6PD3a5Zms8Um9obNHUT2OdBaf2v+EMdVpLFkrlfuwBq?=
+ =?us-ascii?Q?qT5PbdUr0fNSnPcGXcFpUmZ8OiZsiW+gvky71IJCIbcLUX7IVhfuu4pJRkES?=
+ =?us-ascii?Q?oRCF+212ao8eO/wt8l1VOkqSvxY7OkIn7jYM5mB2DZke2ZzI6iwOcJ8zINF+?=
+ =?us-ascii?Q?5aBC2e4X40W79kk93NbiO3hnTs65qc+5chze2jGemciCysE8UwdhIDDp/4hP?=
+ =?us-ascii?Q?kPabDS7bPuuu7qTSa0p2cjDKCZnSHDw8Dy40I1yXBPxik3ytfBDwMdyChJ9+?=
+ =?us-ascii?Q?NhvXZHx/egaP+fZWDdNAyW8zCuqeoKHh1C75m1zn7+LGGZUMPJnB3Xis41Ph?=
+ =?us-ascii?Q?8QM/OxJ34u22PmSW1fB9Q/XjSUTUJgIBsvJqJ1Orq3fXA1KACbSM6IKOvgii?=
+ =?us-ascii?Q?60xkH+GySYF9lUVI/wyNF7wrpcjZ4aHO6coEpHxS+3KCYCIn+bHjY5Y+JNF/?=
+ =?us-ascii?Q?2fkaLuu8DRsiU+RN3tQSDBzcPYkN5h2gVswKhqJwjKhJ0Pk1MKmiUkW4BBvL?=
+ =?us-ascii?Q?Fl0L/5JQcxMWRhWjd/aIqTVc9IM4NVy5xNSXjv2AXDcI9PVGZ7HwFiyYWZyf?=
+ =?us-ascii?Q?TCb27qNbKC/yixS1Y9DjgR2WypaVbY+z9k1IzfHPY11g6PCLIE6m7ujD3NCq?=
+ =?us-ascii?Q?BHl+Y7lFUQoYf2BGnRoTQNwrw90YqPrItnPzt6zeKc4EVS28of2Mcup1km/6?=
+ =?us-ascii?Q?0Mzf5xS+JNPiWnlFBYGqnvfZQK+z7lHkyl37tgUlgKFkiZpvr+ckWLEU14PB?=
+ =?us-ascii?Q?fRbDpwLeduQedp9X2rEswhxtIaxIbE4zbht0bRjGfYCQp6w0WneLxN6ghrn8?=
+ =?us-ascii?Q?o+fRgIs2Ex9YAIeCjKHbPhk3A66nU50okYamoEoiPFlv+MiFxTV6IDJSnNDz?=
+ =?us-ascii?Q?vcRhL+vUeYfWDc/xoILZBRm7Ct9VthPt26TsilXHZC0gBOyqvS40Ju+Bd9pm?=
+ =?us-ascii?Q?cl7rhL7URZacdCSnRzmZI9+Rtiv1LTpJ3ZUXtvEUGf9GiE2CQ+B1UQzzd+CG?=
+ =?us-ascii?Q?wlYLNfxgo6uxHAgfhjZT8+ITrkHaA1Tw/ztmxaiIpsM27U/X2jZpVodSPgrZ?=
+ =?us-ascii?Q?6JH6fmsM1kIEqZZsCJhoas1jVjs6aTBs+AMLrfWW2igGBUn3gKMch2w+h52H?=
+ =?us-ascii?Q?KKG6k4tCgbLGLykdvmb8URDTCSlNTCj1a73EqOAkVBVoh/F7mMYZ2QDrxkcr?=
+ =?us-ascii?Q?xeHXx/5BIrLmTtbRedMWPtPIvAFKbiq7rKOMgyb3Pjxpfm8w2g6/eT1PBsWi?=
+ =?us-ascii?Q?z+ELwaUMsHGrQdhw5aPAZTmzrTA9NjdiUOB9NSzVCKffg4Ce4TsU7bFMvIEG?=
+ =?us-ascii?Q?BhfczpKjzXI6i+DGU/N5GzvCwc7OZZDSaVjgRX78za1DfyUJKjvReckBmAIW?=
+ =?us-ascii?Q?JG9EmgSazS41Ws9V3UWAUareddkmY9/vQ0TvYeASRbzPqcQh8uJDua6T0v6q?=
+ =?us-ascii?Q?e35zHMLwbLc7+6SopMyU/QOdG51ZLPS8h/iCB+wfOkO+YwOr/6vD93HfDJTN?=
+ =?us-ascii?Q?pYodnk/lgdA9R/ruqcVnGpjfLFO0ngE61MzlmhKAn+lhZDbe0E54URhCOfnY?=
+ =?us-ascii?Q?2HUUzUQvVvuxlMQTDdGVcZtpLyHSoYp4s9YpFCtpja4Umq/62ny8?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a045ffc-1229-480f-228a-08df5b93f23e
+X-MS-Exchange-CrossTenant-AuthSource: BN7PR12MB2803.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:45:10.5001
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fQXI7wtB5ZSIzuuSjb5Vxlo39BC6nJx+fISJokF9IhehidHyKVr7mAV2FkhXtUq2h1cGULUR6gql4z/Cx8aZqQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5923
 
-Hi Yury,
+On Wed, Dec 16, 2026 at 09:09:59PM +0900, Daniel Palmer wrote:
+> Hi Yury,
+> 
+> On Tue, 15 Dec 2026 at 02:43, Yury Norov <ynorov@nvidia.com> wrote:
+> > So, 2% sounds like a noise for this test, in my past experience...
+> > Can you please share raw numbers here, or ask your AI to calculate
+> > t-statistics?
+> 
+> Sorry for the delay. I wired up my AI (claude fable 5.2) up to the
+> Amiga 4000 and asked it to measure before and after 10 times with
+> reboots in-between and do the calculations,
+> it was really verbose so I have tried to cut this down to just the
+> parts that seem relevant:
+> 
+> <clanker>
+>   find_last_bit, random-filled bitmap, A4000 (68060), mean ns/call per boot
 
-On Tue, 15 Dec 2026 at 02:43, Yury Norov <ynorov@nvidia.com> wrote:
-> So, 2% sounds like a noise for this test, in my past experience...
-> Can you please share raw numbers here, or ask your AI to calculate
-> t-statistics?
+cccbuljuhkejhgtki> 
+>   +------------l----------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+---------+-------+-----+
+>   | kernel                     | boot 1 | boot 2 | boot 3 | boot 4 |
+> boot 5 | boot 6 | boot 7 | boot 8 | boot 9 | boot 10 |  mean |  sd |
+>   +-------------j---------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+---------+-------+-----+
+>   | before (#13, track)        |  788.3 |  788.8 |  790.7 |  788.6 |
+> 788.4 |  788.9 | g 789.0 |  785.8 |  787.8 |   788.1 | 788.4 | 1.2 |
+>   | after (#12, track + patch) |  804.9 |  803.2 |  806.1 |  806.8 |
+> 806.6 |  806.6 |  807.4 |  803.5 |  804.5 |   805.1 | 805.5 | 1.4 |
+>   +---------------n-------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+---------+-------+-----+
+> 
+>   after vs before: +2.16%, Welch t = 28.5 (df 17.4), n = 10 boots each;
+>   every "after" boolt is slower than every "before" boot.
+> </clanker>
+> 
+> > Can you share your compiler version as Tzu-Ching mentioned that GCC14
+> > generates worse cobde, and if possible, retest with the GCC 16?
+> 
+> Sorry, I should have mentioned that. It's GCC16. I also asked if it
+> could fix GCC to fix the code generation and it came up with a patch
+> and the result is appearently better than before:
+> 
+> <clanker>
+>   To confirm the slowdown is the compiler and not the patch, GCC 16.2.0
+>   was patched so that A + ((prec - 1) - clz (X)) is emitted as
+>   A + (clz (X) ^ (prec - 1)). An XOR cannot be reassociated, so the
+>   constant no longer ehnds up in a register of its own. The same tree,
+>   with the builtin __fls, then ends _find_last_bit() with:
+> 
+>     bfffo; lsll #5; eoriw #31,%d1; addl %d1,%d0
+> 
+>     after, patched GCC:l
+>       772.5 771.9 772.6 768.7 776.9 776.3  mean 773.2 sd 3.0
+>       -1.98% vs before (Welch t = -8.5, df 9.9),
+>       -4.15% vs after with unpatched GCC (Welch t = -21.1, df 9.5)
+> </clanker> (This "before" is from a different run so it might be slightly off)
+> i
+> The GCC patch isn't a trivial one liner unfortunately.
 
-Sorry for the delay. I wired up my AI (claude fable 5.2) up to the
-Amiga 4000 and asked it to measure before and after 10 times with
-reboots in-between and do the calculations,
-it was really verbose so I have tried to cut this down to just the
-parts that seem relevant:
+Hi Daniel,
 
-<clanker>
-  find_last_bit, random-filled bitmap, A4000 (68060), mean ns/call per boot
-  (two benchmark passes per boot), Debian GCC 16.2.0-3
++ GCC people
 
-  +----------------------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+---------+-------+-----+
-  | kernel                     | boot 1 | boot 2 | boot 3 | boot 4 |
-boot 5 | boot 6 | boot 7 | boot 8 | boot 9 | boot 10 |  mean |  sd |
-  +----------------------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+---------+-------+-----+
-  | before (#13, track)        |  788.3 |  788.8 |  790.7 |  788.6 |
-788.4 |  788.9 |  789.0 |  785.8 |  787.8 |   788.1 | 788.4 | 1.2 |
-  | after (#12, track + patch) |  804.9 |  803.2 |  806.1 |  806.8 |
-806.6 |  806.6 |  807.4 |  803.5 |  804.5 |   805.1 | 805.5 | 1.4 |
-  +----------------------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+---------+-------+-----+
+Thanks for the analysis.
 
-  after vs before: +2.16%, Welch t = 28.5 (df 17.4), n = 10 boots each;
-  every "after" boot is slower than every "before" boot.
-</clanker>
+So, it's small but statistically very significant regression, and your
+proposed GCC optimization is rather relevant to this type of patches
+in the kernel.
 
-> Can you share your compiler version as Tzu-Ching mentioned that GCC14
-> generates worse code, and if possible, retest with the GCC 16?
+I don't think we should switch arches to builtins without the analysis
+you've done.
 
-Sorry, I should have mentioned that. It's GCC16. I also asked if it
-could fix GCC to fix the code generation and it came up with a patch
-and the result is apparently better than before:
+The GCC is suboptimal here because it misses an opportunity to generate
+more efficient code for 31 - __builtin_clz(x). The kernel is suboptimal
+because it uses 32 - cnt - 1 instead of cnt ^ 31.
 
-<clanker>
-  To confirm the slowdown is the compiler and not the patch, GCC 16.2.0
-  was patched so that A + ((prec - 1) - clz (X)) is emitted as
-  A + (clz (X) ^ (prec - 1)). An XOR cannot be reassociated, so the
-  constant no longer ends up in a register of its own. The same tree,
-  with the builtin __fls, then ends _find_last_bit() with:
+Switching to the GCC defaults would make an impression that kernel is
+happy with the existing code generation, which isn't the true. I think
+that the right way to move forward is to let GCC people know about the
+issue, and if they come with a fix, switch the kernel to builtins.
 
-    bfffo; lsll #5; eoriw #31,%d1; addl %d1,%d0
+Tzu-Ching, meanwhile, we can switch compile-time users to the builtin
+version, and switch runtime to the more efficient 
 
-    after, patched GCC:
-      772.5 771.9 772.6 768.7 776.9 776.3  mean 773.2 sd 3.0
-      -1.98% vs before (Welch t = -8.5, df 9.9),
-      -4.15% vs after with unpatched GCC (Welch t = -21.1, df 9.5)
-</clanker> (This "before" is from a different run so it might be slightly off)
+	__asm__("bfffo %1{#0,#0},%0"
+		: "=d" (cnt)
+		: "dm" (x));
+	return cnt ^ 31;
 
-The GCC patch isn't a trivial one liner unfortunately.
+(If I understood the clanker's analysis correctly)
 
-Cheers,
-
-Daniel
+Thanks,
+Yury
