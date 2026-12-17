@@ -1,108 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503550;
-	b=GeRLIvREf17UNbhL/sh1eTxdnLgojO7kdMuP1axu46k1t6GmQD5h29sDSm+3NheMKTzq
-	 NSEu36iwQFAuEAXQlj00u/30mCCFfk67cCoepACS6OfmXRmY6N5LvyqGQAqG7en8LiQqt
-	 khCa31RZmGZpRcIrBX2OgkQdYYpKI7msg0LBo+XO4wbgjSa1sHE7uEEfPVkq3nx7H0cMx
-	 HxnYrFiMNiQgO4gQxPKzyyXWjMXhZUN36a/LeqKN3AIanar+5sPwrjVZkLV+KbVjF3XE+
-	 uzb8twbn39dePvWPAfat8qDiCKjWhxrkAFBHCmt3oFaIvzzgptNXDJhy7jylPV2kqOw==
+	t=1797510351;
+	b=kJmW2Yd/gEW1iqfWvrhqzLfp8jxiRJaNYvJeTDPwqmrlnWJv+nbaiv6lL0za8dSeV4le
+	 CRSxne3kC3ikHhrlrxXxFKVLYuJV5k1pHRDtDV1OrfmmRp+2CGVtFbCtYVl7KHUmOABAI
+	 SMn7ooWj2Oj4PkDNHv7T95s4v+jL5CDu7e9G3Q9Gx/BbB/ArMG55brLD6GGVb4zi9Lr09
+	 TMmS+tq0/X4t1CwAoRx6JvajoXV8TXlDeXuyPbl5jLqyU9S2d4fPek9WPOyt/HUnHLl+q
+	 hza9dvoy/ghzEWARWAJVRYdPTIw3blPxsSPKdKscQsDNFm3xVHanNDzUHY0Ocmb6vUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=h9dww8iGUqprqh5x7c+p7rYws4pP2QmLmkDRsVoRScc=;
-	b=P3Wm4h3ap0LA14NwWVfTny55x5Jcrt0HJ6DzUoBrfDJ7yJaAloojOpac9Nnz41hsiKcw
-	 preKOLh37RPUi48YUCCN/zDAIYcq1QoXAvciOUNHNHmDPxYvyLy3NcVM1VSixt+d7uUlK
-	 NxwcxrKtwBGKeqNeB5wPfrmPHawkKFd+w0HbNT/YGHUufyc4zhaLDiHeslKx89CH6iKFv
-	 96alu6MTQiG2AQBh51gNTqD9m2sThsBZLHMWJddhkyJLJb+8HzMt/T1OGGa0+KPeEPX5S
-	 jtp3i9YQwqSqX6iGM9CxusvpI7ZmLjEa2xLk6tgYi+LjSY2ljlqnb4J+WGd92E51mAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510351;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
+	b=3dg4uTZ9nZxDnjM5pCLhw7q6XFwZDpuoMjunQWIX1WqO5RwwWPrUezhKx3pS3zYqy9+s
+	 MKMguqACRtFFjwTlBNUFZbaF+j3mJ+USA9W8qrq4VNG+rBwRCJ/0MvJZcH153QqXC+eJQ
+	 ru1PTXO+dlX57vrJezciXJEA1DovgLH9YhLLDrIhkztOSbbk+jNJKjfUCfH49fj+gCLuT
+	 9M+cbqmKgCDCjvsttMne0vD21fTSVFSSHN63uNQK1UP56jXVwGGXwDO0pOQpAm1fGjP1d
+	 lkSXVbefF0AqOaiCNYZyGthyjSy/LIerQzFF+oqVS2bTk0Wl7odoB2fHkFxgA1Q7raw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iG15lSv/";
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43;
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0650F606A32E
-	for <linux-m68k@lists.linux-m68k.org>; Thu, 17 Dec 2026 10:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0650F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D236606A33C
+	for <linux-m68k@vger.kernel.org>; Thu, 17 Dec 2026 12:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D236606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iG15lSv/
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so280670b3a.3
-        for <linux-m68k@lists.linux-m68k.org>; Thu, 17 Dec 2026 02:32:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503549; x=1798108349; darn=lists.linux-m68k.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h9dww8iGUqprqh5x7c+p7rYws4pP2QmLmkDRsVoRScc=;
-        b=iG15lSv/vPTtgBr/sqW1rmCPhLVPP3L3BhfBBAeC2z66MBmUCo6LmkDRvhE2JmsSxC
-         3lG3Uj5EcN4pve3yEC9rsWDBGckcuxaR8qxgxhtnKN0TU3gRagy+u5PupJpHY6Y2CXrM
-         aicDOc+5NY0vqfSFV6Ig2QiqIO93ks0jfzDgb1F7CmoTZudMuSXD0AEHxqZSdSshrnZZ
-         wpQuilTDGrTarlHi7uHApTOKhcVm0arxtZlD2vmcg02JiBhJnV5GarZp4Xg0rsDJQJQJ
-         VA6MpZ47mMuPk8iFZUX3iz8iBzcupLzDs8/r6mH6BlzgaoP/Biqivb6HckeN/7ynne+G
-         DpZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503549; x=1798108349;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9dww8iGUqprqh5x7c+p7rYws4pP2QmLmkDRsVoRScc=;
-        b=uqANrNN60wbxTd2fFPQWYWcV+CQUVYddt/uItwXWNa3i+fhP78vgnW+lB4u9KRAw4s
-         xVga5DIThvC6hNNhzb/0MDCFI2ObygscJBWGX8IqKPjzTRN98UpD6l0/QIYR98cTUXKL
-         B/gOpXbb00q/Q8clETDjeascJuTDYXPMW5aLmsHhQxfKk0wbw/8+cdjm1uBBSgN1q0bJ
-         VCpY3bhX4R9u9/zXzIGrYWp/D6vjzHHd5xU+1oEuwymcle/AQht8xjPGTuHQCHvLfYpv
-         pd0u1CiiPrqhZnZZWI76Bp5dt3gyO6ItONdskqtIjQPvayT4ExqjdzNajYkctKGTkme2
-         IW4A==
-X-Forwarded-Encrypted: i=1; AL+hErHv7lsktKLYEV4RoCrB2qYmU+Ajdiy+3hA+ROqCY+Wu06a6xcwVGi1UsEEmyElS5ejSux9ZB09/V7FN@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uEz6u74UysLreKuZk0a4n+oWF3AfNYdxl2YEEGrMhAYsgz1clBL
-	wh8365qNl8DNubCxLjF1iUVVNVrQzjrZVwqLfthcrMcdG+6vUEExDJl8
-X-Gm-Gg: AZFdTZc8MYJ8IF3bGgdy83vBkxlBvUT0FHUiR8yZmVidwKr3wn099zFVuWevJ7ich7K
-	jG9dNZwSgYAMNKPnBpZyNIciPx/V5Y0wHmg3lJRKhw57qRAklA1gnUngVJRPItnDRWjVOL+0jaT
-	KiS4ioxQkIggrbcUFvlSYVygjfVr7Fr+sKx6Php73YYh5ZKky/1nnbaNvfylz0Ywx89fO5aR2kE
-	wvgXudDzVt3b7VMZqME+je/wruT+kemu52FbqbP9AP8lheSYFspXtFahtLTwxZGlxuyWruxbrkv
-	nMjN5jlUFxiN+m7tYPBr+pBUzqbvFDGUb/FZuApTpNCE8uYcZIUxDuF8pAslYsaXay1o1uIR73p
-	ceCuL8OQTLMkFODLTFrZBF9JLikjo8qKjAO/O9vlnnTsjUiiz5ZsRtM9OZPKuRx+0mq3lJU5z0L
-	e7lIL5u6TmHDTNXN/6QqKcawWYQTKWOQZWW/UHhNQfL9LY/JTHxRxFdrJNeamSH3aq1fPHY//Vv
-	XahhS96KcDupbfJ7u84EPsndMYGXg03qUwl6i1+rbBbcv56E4kA+RxfmqQ7HQJPtciUNgp8tc6O
-	uQm4VvMEyhQ9ProwIjUiniQoqMgh4De/8RwXkEkFJSw6mHYtSwEPXFA=
-X-Received: by 2002:a05:6a00:bc0b:b0:8a7:3c62:30f2 with SMTP id d2e1a72fcca58-8f210f10b97mr1104014b3a.36.1797503549313;
-        Thu, 17 Dec 2026 02:32:29 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a597247sm7752061b3a.45.2026.12.17.02.32.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:32:28 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Daniel Palmer <daniel@0x0f.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-m68k@lists.linux-m68k.org,
-	Finn Thain <fthain@linux-m68k.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	Greg Ungerer <gerg@linux-m68k.org>,
-	linux-kernel@vger.kernel.org,
-	Andreas Schwab <schwab@linux-m68k.org>,
-	Richard Biener <rguenther@suse.de>,
-	Andrea Pinski <andrew.pinski@oss.qualcomm.com>,
-	Jeff Law <jeffreyalaw@gmail.com>,
-	Kyrylo Tkachov <ktkachov@nvidia.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	gcc@gcc.gnu.org
-Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
-Date: Thu, 17 Dec 2026 18:32:18 +0800
-Message-Id: <20261217103218.2626381-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ayLAE2gDYMPNG-i3@yury>
-References: <20261213072819.2694518-1-shingekinocore@gmail.com> <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com> <ayAqXTAhftCy0MPm@yury> <CAFr9PXky6SLjhqLztj3LrQKvP6Zbz2fR3QO2S9tHAfJ3WjQLEw@mail.gmail.com> <ayLAE2gDYMPNG-i3@yury>
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43
+DKIM2-Signature:  i=1; m=1; t=1797510348;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PGxpbnV4LW02OGtAdmdlci5rZXJuZWwub3JnPg==;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:pkJpixFiKDm5a08iMnmjNpmIm4kD
+   WCYiavXJYUMy9cOcm5Aw8LvnzG0EgtSTg5uqKl3sO7s/WNxK6sgnXc3IR/mjPKOL8LWwFeZSPHS
+   IJjPADDEwJFz4fI91zuk1o9zi+5XFAGdC4i/VCaHS4FpZKeRceEIKhdSEwAoecoTrDyowAseoGw
+   YKGa+Hc0gJLIoH7Qlcz8dQkYJKYSYRfkCtnSseO4pgCNlO6WVke+hyFSR2JHMCh3P5DxhwwrXqh
+   DEZJOqw2y/keIoM32sVsJcqbd3JXEV9aVuFkm4xBP8j8ZXKSwFJQC1cy7Ok2wmzDs/OeFe8RQbA
+   vdH61COh4iM71Q==;
+Message-Instance:  m=1;
+ h=sha256:
+   6F95OckhkFjRJM6oKloZvtZUaAjoeRwdazn0/YVRNss=:
+   5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=,
+  sha512:
+   jMlnvkhP26akxzn4spf03sz55DiKk5XCPciI79UQcYvOrbfo6+KueVq8RscngAsJrGGxqL4gobaYBB26BquW1A==:
+   eG7YANGtKMZWCewMmOxrNq3+QcX3JVZvHZHL381OG87fOMhUQa81ZBCtJqjz/gK43fA2t8KV47pRXhMu5DS7Vw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1797510338; x=1798115138; i=linux-dev@morknet.de;
+	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=JMz7JN43XDFb6r0UuDkcijB0KT1roexResW9FlDWvb7DcQfiFj36zrM46q+DFwJd
+	 4/C7y7PEskqlbIOLJeiM7P/TZ+/Sm0DNrHNGhAA+5qnC/oDaoJxZLLfWGMWh66Dy8
+	 lbC7+7YJEZg9X3761CSldw5z1nLQ7U7pmZlIWpolRhrMmb5j0zHZEcdIC2DQi1bqT
+	 FUYhnKf0yJ+7VodDObV4VxvGRF9mTTMxqnSxzK3DJmAoF2pjR7YhunjRs8stBYRih
+	 C1dSHe2YBBn7a4KZrYlAQY/wBtRxGxFQrgyKuDLPceck6tSzb4EEYV4mGlHw/U1XZ
+	 YgSYzFCQ4njSX9TFXg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1M3D7V-1xhCQR0Eqz-001zUj; Thu, 17
+ Dec 2026 13:25:38 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHCPaZJ295431
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Thu, 17 Dec 2026 13:25:36 +0100
+Received: from sagittarius.morknet.de (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6BHCPanX1587218;
+	Thu, 17 Dec 2026 13:25:36 +0100
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Daniel Palmer <daniel@0x0f.com>, linux-m68k@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        "Steffen A. Mork" <linux-dev@morknet.de>
+Subject: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+Date: Thu, 17 Dec 2026 13:25:18 +0100
+Message-ID: <20261217122518.1587192-1-linux-dev@morknet.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -112,24 +94,95 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:HlKMrZD1+IqSkXBjBheyLet4h4ObDvdhkr8XYqMRTbwR/lubr9v
+ 3/Yt5fCnNuri+M6grRQ6HsS0G8WAM5EPfvnaf8DRLlvTVjmxnMspV+v8pRqpLA+VTnDNxX7
+ +V6uaFGdFwlWYzChJcH4wyyQyPffaylq1+rFdsK7FVCR0x4aG+Vbw1X0Lw7Jl+NEYhG671y
+ GAEi/CFUZpwCYYXH/QwzA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:yckAoira2xs=;JcDaea9LxgvtOg84j3vW2Ddk2X8
+ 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
 
-On Wed, 16 Dec 2026, Yury Norov wrote:
-> Tzu-Ching, meanwhile, we can switch compile-time users to the builtin
-> version, and switch runtime to the more efficient
->
-> 	__asm__("bfffo %1{#0,#0},%0"
-> 		: "=d" (cnt)
-> 		: "dm" (x));
-> 	return cnt ^ 31;
+On Debian/Sid, systemd is the preferred init system. It strictly
+requires CONFIG_CGROUPS support; without it, systemd will refuse to
+proceed with the operating system boot process. To prevent further
+warnings, the options CONFIG_CGROUP_PIDS and CONFIG_CGROUP_BPF are
+also enabled.
 
-The builtin works with the xor too, and covers both cases in one line:
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
+000
+Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+=2D--
+ arch/m68k/configs/amiga_defconfig | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-	return __builtin_clzl(x) ^ 31;
+diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_d=
+efconfig
+index e2d474e8cb8f..c32c9627e331 100644
+=2D-- a/arch/m68k/configs/amiga_defconfig
++++ b/arch/m68k/configs/amiga_defconfig
+@@ -4,6 +4,9 @@ CONFIG_POSIX_MQUEUE=3Dy
+ CONFIG_BSD_PROCESS_ACCT=3Dy
+ CONFIG_BSD_PROCESS_ACCT_V3=3Dy
+ CONFIG_LOG_BUF_SHIFT=3D16
++CONFIG_CGROUPS=3Dy
++CONFIG_CGROUP_PIDS=3Dy
++CONFIG_CGROUP_BPF=3Dy
+ # CONFIG_UTS_NS is not set
+ # CONFIG_IPC_NS is not set
+ # CONFIG_PID_NS is not set
+@@ -552,8 +555,6 @@ CONFIG_CRYPTO_USER_API_AEAD=3Dm
+ CONFIG_PRIME_NUMBERS=3Dm
+ CONFIG_CRC_ENABLE_ALL_FOR_KUNIT=3Dm
+ CONFIG_CRC_BENCHMARK=3Dy
+-CONFIG_XOR_BENCHMARK=3Dy
+-CONFIG_RAID6_PQ_KUNIT_BENCHMARK=3Dy
+ CONFIG_XZ_DEC_TEST=3Dm
+ # CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
+ CONFIG_MAGIC_SYSRQ=3Dy
+=2D-=20
+2.43.0
 
-GCC 8 to 16 give the same find_bit.o as with your asm.
-
-Please let me know if you agree, and I will send this as v2.
-
-Thanks,
-Tzu-Ching
