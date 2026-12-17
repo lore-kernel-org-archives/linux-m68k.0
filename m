@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510351;
-	b=kJmW2Yd/gEW1iqfWvrhqzLfp8jxiRJaNYvJeTDPwqmrlnWJv+nbaiv6lL0za8dSeV4le
-	 CRSxne3kC3ikHhrlrxXxFKVLYuJV5k1pHRDtDV1OrfmmRp+2CGVtFbCtYVl7KHUmOABAI
-	 SMn7ooWj2Oj4PkDNHv7T95s4v+jL5CDu7e9G3Q9Gx/BbB/ArMG55brLD6GGVb4zi9Lr09
-	 TMmS+tq0/X4t1CwAoRx6JvajoXV8TXlDeXuyPbl5jLqyU9S2d4fPek9WPOyt/HUnHLl+q
-	 hza9dvoy/ghzEWARWAJVRYdPTIw3blPxsSPKdKscQsDNFm3xVHanNDzUHY0Ocmb6vUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510351;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
-	b=3dg4uTZ9nZxDnjM5pCLhw7q6XFwZDpuoMjunQWIX1WqO5RwwWPrUezhKx3pS3zYqy9+s
-	 MKMguqACRtFFjwTlBNUFZbaF+j3mJ+USA9W8qrq4VNG+rBwRCJ/0MvJZcH153QqXC+eJQ
-	 ru1PTXO+dlX57vrJezciXJEA1DovgLH9YhLLDrIhkztOSbbk+jNJKjfUCfH49fj+gCLuT
-	 9M+cbqmKgCDCjvsttMne0vD21fTSVFSSHN63uNQK1UP56jXVwGGXwDO0pOQpAm1fGjP1d
-	 lkSXVbefF0AqOaiCNYZyGthyjSy/LIerQzFF+oqVS2bTk0Wl7odoB2fHkFxgA1Q7raw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43;
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510978;
+	b=amCV1sLII10pphz/Orir5s66Rc5k4m21nE71zfZE2AmxOPCSlGcTkyrPgU/d8r42D/KW
+	 +AyN6yr/ZqxqCvwKiiNhEQjea5gRCWPwKozVeCFPVQfuo+98Mfi881ZeM3/63U3+JIXB5
+	 uLkmPkk5zqVWd9FBN2g+RwF/KxiykT2tQcfWE0BPtOk/oJ4RdL9tDV3aGznDq4DvQdf8Z
+	 UKc+JxjEwR9h26lbKdBsr/ItR3kk+Y117ycXX5YLoPB7gRlIM9M9zEr0bw/0fgsFiR+k7
+	 jnIGOrQutAeTFP2jpQ53oYzZbF8y9olr32topmghUODs2OVp3TQ8MsLq0ycyNph18KQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510978;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+	b=PYw2J6xNvL8BSq0oXw3EI8+ECbDQtv+gq0tLsNtUSxeIoBsVvuydNCNvbMnuK9XK0zLQ
+	 wghvw/9Ax5/qHrwqdzf6rakCZ/xXdUIdkr4fo2B9UtdFYua/mHQSTyfi9id6Ve5vB+meo
+	 A72k9Mmj+MvJ/GurOAB2/vbxHyx+QeoJgLocN+ayIiZr56pbuCI11/Qd3sErABzyPrHw8
+	 5CzBlZvD8nhXXacW+15zucXXsSt3Vrmj1sTFW4K/ZKdR/o9Pht2i5I3FHBVzfkuY4PIGn
+	 X+6uV+Ik69HMhcIQ2x9lpLz8GzqzEqJSRaEUu/TL1TLATvCPpXyvYklQZuwZY16ck5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=tTvRct8G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D236606A33C
-	for <linux-m68k@vger.kernel.org>; Thu, 17 Dec 2026 12:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D236606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4789606A323
+	for <linux-m68k@vger.kernel.org>; Thu, 17 Dec 2026 12:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4789606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43
-DKIM2-Signature:  i=1; m=1; t=1797510348;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PGxpbnV4LW02OGtAdmdlci5rZXJuZWwub3JnPg==;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:pkJpixFiKDm5a08iMnmjNpmIm4kD
-   WCYiavXJYUMy9cOcm5Aw8LvnzG0EgtSTg5uqKl3sO7s/WNxK6sgnXc3IR/mjPKOL8LWwFeZSPHS
-   IJjPADDEwJFz4fI91zuk1o9zi+5XFAGdC4i/VCaHS4FpZKeRceEIKhdSEwAoecoTrDyowAseoGw
-   YKGa+Hc0gJLIoH7Qlcz8dQkYJKYSYRfkCtnSseO4pgCNlO6WVke+hyFSR2JHMCh3P5DxhwwrXqh
-   DEZJOqw2y/keIoM32sVsJcqbd3JXEV9aVuFkm4xBP8j8ZXKSwFJQC1cy7Ok2wmzDs/OeFe8RQbA
-   vdH61COh4iM71Q==;
-Message-Instance:  m=1;
- h=sha256:
-   6F95OckhkFjRJM6oKloZvtZUaAjoeRwdazn0/YVRNss=:
-   5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=,
-  sha512:
-   jMlnvkhP26akxzn4spf03sz55DiKk5XCPciI79UQcYvOrbfo6+KueVq8RscngAsJrGGxqL4gobaYBB26BquW1A==:
-   eG7YANGtKMZWCewMmOxrNq3+QcX3JVZvHZHL381OG87fOMhUQa81ZBCtJqjz/gK43fA2t8KV47pRXhMu5DS7Vw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1797510338; x=1798115138; i=linux-dev@morknet.de;
-	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=JMz7JN43XDFb6r0UuDkcijB0KT1roexResW9FlDWvb7DcQfiFj36zrM46q+DFwJd
-	 4/C7y7PEskqlbIOLJeiM7P/TZ+/Sm0DNrHNGhAA+5qnC/oDaoJxZLLfWGMWh66Dy8
-	 lbC7+7YJEZg9X3761CSldw5z1nLQ7U7pmZlIWpolRhrMmb5j0zHZEcdIC2DQi1bqT
-	 FUYhnKf0yJ+7VodDObV4VxvGRF9mTTMxqnSxzK3DJmAoF2pjR7YhunjRs8stBYRih
-	 C1dSHe2YBBn7a4KZrYlAQY/wBtRxGxFQrgyKuDLPceck6tSzb4EEYV4mGlHw/U1XZ
-	 YgSYzFCQ4njSX9TFXg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1M3D7V-1xhCQR0Eqz-001zUj; Thu, 17
- Dec 2026 13:25:38 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHCPaZJ295431
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 17 Dec 2026 13:25:36 +0100
-Received: from sagittarius.morknet.de (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6BHCPanX1587218;
-	Thu, 17 Dec 2026 13:25:36 +0100
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Daniel Palmer <daniel@0x0f.com>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        "Steffen A. Mork" <linux-dev@morknet.de>
-Subject: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
-Date: Thu, 17 Dec 2026 13:25:18 +0100
-Message-ID: <20261217122518.1587192-1-linux-dev@morknet.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=tTvRct8G
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5cd9b3131so566903c88.1
+        for <linux-m68k@vger.kernel.org>; Thu, 17 Dec 2026 04:36:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797510977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cRqJmKdxYyxP6kWKhvASeFa7mGZcDSRaRHjsokrVmfHehvrTnm7XzsX35kNmMjnVgt
+         BMpAMgjiCfOObDAZwgaW8GsE1gi3xudnhQT/m6dUUVSnE7XPAnH6g2YwAmDTk4tidecI
+         M2hqVqvnh3KyTqoduryS1C1avl6g3XrQEOBjFMIRxNP8ena187cUr/osBnrd8v71G7lx
+         3Y/KqMjUpF45liSpS+OsxFTLjMj2LQq4ocPKs3IeTpIzM5xxQIDyuPWF7Fg0OyEvJjuv
+         Y4IjzcWhUHdXnetYy3lRHbWWWI7MOfNFrUE7cnNuM7N77+0LCFCozWyvNobXtxRjupvb
+         gKvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        fh=NFhdRqH+UWECEceP/pzN+3OZcNi2UmdOCmBLQUDoGkw=;
+        b=SAlWT58N81znYRjBHTElq/f6du7aXCghE6ITEvg9JWQego9yZBx//p6abN35VrQEO5
+         NgROOdauNswsH5OMBx+v97b15OOaNZjw9MM9vG1n9y6kZbnZNWiXTz+pPdH/QUFFsQcS
+         L3ID4tRUFbUuAeqWKkpCSBWPxtDwurDdPhsfhduqDZ7rSmj9HnHXh5fJrwIN0UlByzNo
+         TAevu5JHllp7ARpcKyCrrPFUc6J2oGEdqQ3gGwjIL+1r1OYkTCFBzjDeprDgy1SY6vS+
+         OhawI0B21RmqHEaoBpNtpoVUF8xHGeMZDgGVQCfMHavH0cfGjdbBg8oc+yLYYkE4jC60
+         d/EQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1797510977; x=1798115777; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        b=tTvRct8G2EFU4R/NM64BhRbH37w5EvBxSLboxjcvMWdPtHDi+/b3wu9VYLnk88jB4R
+         x38Na+dbaVh0VQoLn0tWWxfZK6ylwe1CpIjPSdSC5DSEW/2CVP1/tersprxbTfcxjWuf
+         UoecS3DDwoZFvR2v1i+tCDgXOcNSj9jLDiI2U=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510977; x=1798115777;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        b=z7llDjHiusMyCljuypA8PbH6lH+x7KoKhgEvlTAFewiXzX+inCi2VJYuujKeBXP4Dr
+         SzihRKmKIFbkgLK3myB5j7Q/hvjCeSpvZdLJo7Ms2ODeHEoc/+irwblQ9BpANZ9ybUmI
+         iQeVLvOpIzWSnX7IRSBCe7+mFKJKMzKn793UCiPhCtHVendpHB8P300ICu2Clgc3lN8N
+         nHxzcJoRdAxRDToC7NHP6P25a+mMbI5tzpIvDfVtCkqo011BFABJY/EOnFfyLVCo9sv/
+         PeZzJs3DBK03TpetsCt5h2O/2MVrCr5n/ur8c8mYIcWATkWmF18MSQb6zm6EsYliDU7q
+         OLGg==
+X-Forwarded-Encrypted: i=1; AL+hErGTdmG27eMTu2a320Q04za+Zc8bdKpjWumAonIRlBm8s5hJ5K5PPjoAQAezn46u7Y7xWD0w5HA8l5UV@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0eOn2veb8sScfAzudMK0ld4zrm8p2wj9f2n/k8zaDPvNjrXFE
+	zoYulq24TWcPrP7pR1EvFBLpOuLo+mOrR+dW6dvT+sO9QO69g5XiPKGif3v530frvSVyZIhFr9M
+	z9zHjsycLjcZ9dr6zyqvQgX+nUWNRh3ZkGAEyBJOLlg==
+X-Gm-Gg: AZFdTZesATE4XAsLTv3kUCGnNGfRXWAdUScAwPyakWWWaaCiZiiVc1Y4j7OHK7EHU4t
+	iuvTKxQ2Qpc0TC+z0AF+VutLbrXr0wu6HKRmxExastHsHjPrW0aGLQ2Kn9m5Tnq4WIoysb4GoDP
+	/3veJI3hqVf5WsZCos09cmQU5uvAcpsjjDWcHhmHNCDWXxDPwPAwnVGNdWX4nY/rdBEDIUovrOk
+	iAzhQTAHaUyeTMjxZ3XzVTM+I3jUlnEtQ1zVAPshOW++sczjLCbKuKmy1qplyB14iL5F1n+2a0S
+	dCh7Nd8RALXykQD0uTd4q6GVkJdrgQbswDNFs5pHNWByZ9yDGdfH8kjpLhUaLzARkH8qrtXrBbQ
+	kYxbUURr4kfwN1IPVdciH0e+5UaG5q6xx5KZcNFAJQuGGBugL5NCgoftGymc=
+X-Received: by 2002:a05:701a:cc5e:10b0:1b2:6b17:28e6 with SMTP id
+ a92af1059eb24-1bc09e4876dmr1456159c88.9.1797510976995; Thu, 17 Dec 2026
+ 04:36:16 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -94,95 +100,29 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:HlKMrZD1+IqSkXBjBheyLet4h4ObDvdhkr8XYqMRTbwR/lubr9v
- 3/Yt5fCnNuri+M6grRQ6HsS0G8WAM5EPfvnaf8DRLlvTVjmxnMspV+v8pRqpLA+VTnDNxX7
- +V6uaFGdFwlWYzChJcH4wyyQyPffaylq1+rFdsK7FVCR0x4aG+Vbw1X0Lw7Jl+NEYhG671y
- GAEi/CFUZpwCYYXH/QwzA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:yckAoira2xs=;JcDaea9LxgvtOg84j3vW2Ddk2X8
- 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
+References: <20261217122518.1587192-1-linux-dev@morknet.de>
+In-Reply-To: <20261217122518.1587192-1-linux-dev@morknet.de>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Thu, 17 Dec 2026 21:36:05 +0900
+X-Gm-Features: Aa3M54q-1VQw10YJ-2T3zKcNaZq45oVUcbRbCyGi2xWMA1hbHbW1aO0Gv3AIGDQ
+Message-ID: <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
+Subject: Re: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+To: "Steffen A. Mork" <linux-dev@morknet.de>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Debian/Sid, systemd is the preferred init system. It strictly
-requires CONFIG_CGROUPS support; without it, systemd will refuse to
-proceed with the operating system boot process. To prevent further
-warnings, the options CONFIG_CGROUP_PIDS and CONFIG_CGROUP_BPF are
-also enabled.
+Hi Steffen,
 
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
-000
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
-=2D--
- arch/m68k/configs/amiga_defconfig | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+On Thu, 17 Dec 2026 at 21:25, Steffen A. Mork <linux-dev@morknet.de> wrote:
+>
+> On Debian/Sid, systemd is the preferred init system.
 
-diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_d=
-efconfig
-index e2d474e8cb8f..c32c9627e331 100644
-=2D-- a/arch/m68k/configs/amiga_defconfig
-+++ b/arch/m68k/configs/amiga_defconfig
-@@ -4,6 +4,9 @@ CONFIG_POSIX_MQUEUE=3Dy
- CONFIG_BSD_PROCESS_ACCT=3Dy
- CONFIG_BSD_PROCESS_ACCT_V3=3Dy
- CONFIG_LOG_BUF_SHIFT=3D16
-+CONFIG_CGROUPS=3Dy
-+CONFIG_CGROUP_PIDS=3Dy
-+CONFIG_CGROUP_BPF=3Dy
- # CONFIG_UTS_NS is not set
- # CONFIG_IPC_NS is not set
- # CONFIG_PID_NS is not set
-@@ -552,8 +555,6 @@ CONFIG_CRYPTO_USER_API_AEAD=3Dm
- CONFIG_PRIME_NUMBERS=3Dm
- CONFIG_CRC_ENABLE_ALL_FOR_KUNIT=3Dm
- CONFIG_CRC_BENCHMARK=3Dy
--CONFIG_XOR_BENCHMARK=3Dy
--CONFIG_RAID6_PQ_KUNIT_BENCHMARK=3Dy
- CONFIG_XZ_DEC_TEST=3Dm
- # CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
- CONFIG_MAGIC_SYSRQ=3Dy
-=2D-=20
-2.43.0
+Not strictly about the patch but is that usable? I gave up on debian
+on these older machines because even just running apt update was
+painful.
+My amigas, sparc stations etc are all on buildroot.
 
+Cheers,
+
+Daniel
