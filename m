@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867553;
-	b=xPWDwGgJ9c0m8obkYBzJcAZIBQwiN2AWwp1iBInsOVS0MFxX+Cg+UOVx/7emI5fExua2
-	 lItoHN7esnDnWRQkgkBCspcNs0h9zd3QBhbjeLta8wxKcAPBHxbOl8IoGUaoQPc3AsGkQ
-	 K+qKV3MJ6lnTTyxk5izI2PKDg30iyA/v/l1jYonEBaE5GARwSZrvPSvc8i0pyPigJmMmg
-	 QZnPD1qNGOyotcZffpHOGkcm7hCW4vBt4m3EMXtkVk94UNd/nyU+snpNnxcPZ2J+Py0AX
-	 BAUvS823tCn7Sl5VXhLzRteZu1hRwEUIF+kbJnxzxE+znLVEEXE8cyrm7O1S3d92rWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867553;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797868633;
+	b=AsStpUF1lASO5Rz+ekuY/warMU/Q7a1HEHZpIvmcvTTj/Az3yJHEQis9ySZslAhSgabs
+	 v/gipUycWNJwveVyYuxwwEZLE57MdvphxKwnmxY0LthU8ARt4iEEYC1l2TbUBSxlYzgwY
+	 sXUeULhgOOXy+pueQXAZFpOAMqMbf518VQk4ozHkF67tpMvEo1WmsJFJGx0p0L5A+NHDx
+	 WpxKfvpQIXiV7mT3Pw/yudfGN1nSdAMvhsMsp9U78BYyPAI+XsGkg3XdFRRy2JtDK5BWx
+	 ZnRLZsMBvsQ4BeiWsPTtEljNJYVnYFX5j7eHql3KrppQIkDvHsAq0bPPsUlJ+OZrOnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868633;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=s4QV30bfCnnOQXLm+R3VCZy/iClRPt9YxIJNGpNfDL0=;
-	b=KPJHhBingowxCdfYj/0MNPbgj+bLDoHtDgUHFJT983zrCJsJ6HyvvoaQEv/iGllLHNuE
-	 KCJsb0V4znmotq8nlZg+ewojCCayK3f2NRyI72a7ISHLYvuNeVFaZMpD54BPA3Kls97ao
-	 iIuYbw8VYc3Q0Gh2oA8uO0qf+GcptwgdR3Ex5XoA8bO5p+ukVGh1hjMDk/O12z/slHDud
-	 NfEWIrtgdaRz5jQPSP2pfxhhyJkCkMur5cVdZiK398wrxPwH1KOcX6eqT0qOCLvP7ypAX
-	 8YCgnUy1KKjOYQMparigSduOm3j6rJsxK54/Wr7jnhWSUGH4HC/Q85y56EmmLuGK6cQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDgTgSEK;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+	b=4bnn2UO9MFJxDg5SQX/fC9JhM10lhVCFPImaEDLom4TueSOmGdjm2K9dDfplx21hQLgG
+	 f9GxZJrmakPEmjmAW7HLoG4yM4DQ33bhSRtGYRaBn2NhQDuHH4vuE43DYFCLo6EcJCrtX
+	 czlayjt5ef6rVoIthxQTVgqo4yr3tVKppecaer3lvUkmjg3Ppim+aeg3KpLas+krfoizl
+	 cDqC4hw5WXsyQBWLz4aVQ2j54nHnKGJzHV3QqBFERIGdFITt+P02qzlPSr1YicXUyqV/3
+	 e9VfBToDZY0/rWpqenfj+CKlUZseqNvlmyIAz0sBi4xFCD3cKmS7Vgu+G1cw7Peiu+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=irDHv0Dg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD9F606A31A
-	for <linux-m68k@lists.linux-m68k.org>; Mon, 21 Dec 2026 15:39:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD9F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BA9606A31A
+	for <linux-m68k@lists.linux-m68k.org>; Mon, 21 Dec 2026 15:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BA9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDgTgSEK
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so3322736f8f.0
-        for <linux-m68k@lists.linux-m68k.org>; Mon, 21 Dec 2026 07:39:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=irDHv0Dg
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so3072166c88.0
+        for <linux-m68k@lists.linux-m68k.org>; Mon, 21 Dec 2026 07:57:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797868632; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZbYfP/f8gdR9VbPn2kCcQKYZAkEgr2dDYcoVK41W+rLaGzJn2Wuz5QnaevZQHDp1n7
+         A4SQJ9c2RhuPXjc+5qu3RiSBnrWyDp9pbWfFwRopOxxwnyd/PCkwrtfAXvcrfA130Ptc
+         OdIrTjazXV+l8dhtJMUv2YzpM8d1fXFfcBWdPCRR6lgMVHVZ19X+BxWTSrzS8Qhv+q7q
+         HsChlvuWvsrSXiYiMoHaZxAEb1OZcPx/tA6bD2q4kh0ffvESHNXS5ZXO/gOBHd/TKG4W
+         1zupgMkR6XwfPOOyUXW4xS70gPdQQXnbcoo3u+KtPHxnA5WTDw8lDNEzGvOBtdxRTgpg
+         muMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+        fh=sKIUs+x5V80ZStFUdB9ii1ty9XQl3fe655BLCqHDq2w=;
+        b=otMBhSKyFSoguv+9freTjWWDWOJ6MTwUa8s+0C4G+Y93/AjC9XcxaGmDC4caYkqo8h
+         ztlf7QrEO3RWTjqWwavvcgh4HdgvNVB6lZk9YOauBwaQ7wXV5WY1ES0zHTnBHVjJOZaD
+         XFt1WnPuy+XEwfsZ5j/WfqBbv1cm6W634sotZcuAbhbfVU8lBcW3TtDZEM6I6wt/45wz
+         2G7nkag6L455J4orS9xg4sdVHKtpNcnUrphin1M0SqkN2Yrbx78dsuyIDfbrzE+B0DUl
+         r8dRtDfgHZeLzA62Kd2HpEShq/rHJhyTNm4sULw992oAK1frC3akMQcIBSm2HyqPet7o
+         KYjw==;
+        darn=lists.linux-m68k.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797867552; x=1798472352; darn=lists.linux-m68k.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s4QV30bfCnnOQXLm+R3VCZy/iClRPt9YxIJNGpNfDL0=;
-        b=qDgTgSEKP7E5Ar3V6/QHP3tKbOfQizPsZOvtyLD6sdFOd+rBrfaR6wm3ZEbtb7x9bJ
-         v/GXO9IIHe0wLZcPCBtKIOI9h7GnSysTq7FI/c86GL6F0K8jmYRncBfdu80flpMhaJYv
-         8aGscyXLwUQ3p8wPx3Frga0kMTGf002PcvmFF3W0mqjkMhppEJDn5ftPlCDrx+tkclZp
-         I6Ri9K7DHHZFDSYNq4y4+7c3lJmLBw65Y8bVO8mV4DgvyhbrOmS0hNWXTFBVBrJPedv3
-         iWDoOe/Op41EgzMQqqh2sEMOO5hj5lniNoXseUABNX0AbumHVUQC4GeakWbpCT1zUD8Z
-         bztw==
+        d=0x0f.com; s=google; t=1797868632; x=1798473432; darn=lists.linux-m68k.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+        b=irDHv0Dg+eHtgHqsgNfWyWdvI/1Oii72+m9m49/CULs7rSU4Tc8OIw16NfG0C1PGXm
+         gn1grTEFI2sTeywAy6b1KB63Y6d92dIfK9dHGN043GV94RrQtJuttH01B5mhYY3mt1zx
+         7Ai66qvOlLisRoPLqw5UPXvhsaGT/1bT3JHhE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797867552; x=1798472352;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s4QV30bfCnnOQXLm+R3VCZy/iClRPt9YxIJNGpNfDL0=;
-        b=vR8a4CPdHuRASAFmiGaIYkSQXIcR0UG58b96zSArhaABY5G/r109QvkoP4bn67I/Kl
-         kzyqq7Gt1uACsTs28DXAcO3AURrL0u3dIev+bZb2FQr6MEN1cWyehwlJI9U/lG3Q0JJ3
-         +hRa4r1fx8vBBWDZsA3a7jieAfzvKtjfn/H+frNpIeidCp+IqtuNgqiUlQP21yfx2KkC
-         5AfUbJ/eBdfwHfDksc8+HZK/e+CGhpEu7QhavEggvqdp5LqiloxpdF+LMnIINW20bpWA
-         K/h1iWdxu5XK6baMOBLFiw/HVfIJltPkKUG9FGq0ReoV5qbhCw6PkwahxM3UDDvA2mn3
-         /fHQ==
-X-Gm-Message-State: AB4q+uEAJisBUJDHc/N5yI7XBta1N6S08rr+4ihQh00fks6KUFCEDISV
-	g9tn3a2U3vF9ev2/K7B9R8w1x01BPkDdETJl2JqtnU+MBxKQvztLg9MZ
-X-Gm-Gg: AZFdTZfLXwVOBZ+yS7Jgc3yar19feJlYcWtuy1k6EB205l9n3p8xHN95/eE7pSDwoYe
-	0SbR/ktg38bpZS61ETalpC0Z5A0SQd90SvYAKQLqbbnRfB3JbVIR8jeYWjNxRxojd8yFRBXXxXS
-	oUYXN5G2uxsNXuKV0OaiawEP6RZhEWPAsjPrMOWdrv+1B8EgIXXJq6clRVGFHS2NVCn3Oca7VqD
-	FQQCKriO1VcqCOMCfqWWcOeknvg/KZrb0TjeDl1yKCkT0FnxaUNwZ61ZNf2QbqFaUuiMdmP5u4e
-	71Pk2FuLLVWzw7Z4dxXiwGP64TLab+EtyBOWEcDLqg9XXjrzypQ5hH61KCYFkGDXhmt4XGsZ1it
-	K8EFGVVfq7ebo9H6OGJtdlQmKeVRup6ahk71y7+rHqlnMKQE//E13jHqTINygHhYxUVBzoCw516
-	ja/OtLh+aE8naDh3Gk52XxAcGPHGHmLhMjfwsW54ui9wDRDrS6fi5TVyrFliZy2P8ngo/UBrzDT
-	W+XxxFUo91ylNKt/gG98Y4XixIeSvBm2OTJcaTCX+snm5hvYJ87NREfuDgps/FSDFoU0Hl0lrP7
-	KlXIjCyyi8G02sV/QRitpJHX7CwSLMmDua1yvBnt4AOroFofIzUEUlJZkR5xd8OqbbH5HsFUqdn
-	AQKr6GzcISA==
-X-Received: by 2002:a05:6000:611:b0:4ef:8e1d:4cec with SMTP id ffacd0b85a97d-4ef8e1d509fmr9048186f8f.54.1797867551720;
-        Mon, 21 Dec 2026 07:39:11 -0800 (PST)
-Received: from debian13.8 ([78.241.145.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm11156629f8f.1.2026.12.21.07.39.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:39:11 -0800 (PST)
-From: Olivier De Smet <olivier.2.smet@gmail.com>
-To: netdev@vger.kernel.org
-Cc: linux-m68k@lists.linux-m68k.org,
-	Olivier De Smet <olivier.2.smet@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net] net: 7990: do not wake the TX queue while the ring is full
-Date: Mon, 21 Dec 2026 16:35:46 +0100
-Message-ID: <20261221153550.50992-1-olivier.2.smet@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        d=1e100.net; s=20260707; t=1797868632; x=1798473432;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+        b=1wuE/bkeDBCS4I61YS1vhV/e6CfH45geYCJ46UARsDmxxO2rGtfO0q6oAoc4F2Ltga
+         7SrEm8TBe42iqIFfyO2TSNp0kOD/SZ2a8yWKooioANMUDOB45u5UStAy2WuO63La6shY
+         eonJICv//YzeUNG6OMS4UcS6fEhsungoBoUAIBV+TebKrcN2KbTjLmUamgILjNP9Pv/T
+         AbbdFaUObnBCVPEyC1E8HHxkX3RC0kBs05WzGl2xmEYmkWA5l43w1X76hnkRV7+yiCX4
+         jk2FJ1FjUwG9Wmdh50ChcubBC4934IRNo8qXqbHZK2xM84IobIvyHESVowNQpjQErpfl
+         FllQ==
+X-Forwarded-Encrypted: i=1; AL+hErGsVuAntZpCysIWRsSu7EhkqvRZWUEYJ/vpKqdcfNLQh70QG4En7bANFobAm40mmluIuD6hZErAVe2F@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uHM8WD0969HDtTlQX9l1O8aSBp/dY1iNsbNNiIeELzsQMy1eLW5
+	AJjwrR8XMTZ+80rqCCPvTDLd2F9oPQXiqnbo7NsVmsBkTbzX47xeg6AyV8YNEE7iyFD5N1/maI2
+	WjXarftCD6rPm2JCtGvHHsBnF8h+ByNpxlY6jFJDSaQ==
+X-Gm-Gg: AZFdTZdFWKPuVJFw2VsV6Q284i3ypzA/5Ber+KTwoxqzIfGRe3GZK/BZgQZRPDewf60
+	/TUjNl9FxbE0+etSpVXh+o1Xaso/cD+n6ZmpY0NLRmvi97fcOeJilR0l4yvosZbkQIlcKpHSXGp
+	uMOt3StOVI6Oyibv3soqiLH3V7mMBq9lH8O+ZUZwDp1beGrLaO1PRMDQNGgZTCrmukckypevuv9
+	1umBWATC1qIg4Ruga0Lemct9MRR/s+JeSyBvXUAeB0FghDwpWtF7Ql4nZkkQVAnc+ILfEuF82O+
+	qZs9tvyuIVyYobgfI2D5X8Cc54fg/6kVPnOzkjvUnNIJciiTDIzOHbn0i235SLHvDet8m6ljwrT
+	yTtsredB/Cv5fi6qD9XuJZm+XsVa6mKG5e7QnwD3+AIHUD9W8L9gcVH5965zI8Mm2z3B0bBKTaB
+	OUL0poY/hWZzlqyX92
+X-Received: by 2002:a05:701a:cc0c:10b0:1c4:6b9b:82fc with SMTP id
+ a92af1059eb24-1c46b9b8842mr4093572c88.32.1797868631720; Mon, 21 Dec 2026
+ 07:57:11 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -98,56 +101,37 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+In-Reply-To: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Tue, 22 Dec 2026 00:57:00 +0900
+X-Gm-Features: Aa3M54oRsD2SNAeAgcrTvQu4Hka5hgYK84Q95ZlHEP7_2aDoFLDQFs7zKrTMfNg
+Message-ID: <CAFr9PXkBx=Dz=FFP=RMADsA1W1Ppp8tquPqYJNJ2KRG1PDETog@mail.gmail.com>
+Subject: Re: [PATCH net] net: 7990: do not wake the TX queue while the ring is full
+To: Olivier De Smet <olivier.2.smet@gmail.com>
+Cc: netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 
-lance_interrupt() wakes the transmit queue when tx_full is set and
-TX_BUFFS_AVAIL >= 0. TX_BUFFS_AVAIL is never negative, so the queue is
-woken on any interrupt, including a receive interrupt that arrives
-while the TX ring is still full. The next lance_start_xmit() then
-finds no free descriptor, drops the frame and returns with the queue
-stopped but tx_full cleared. Nothing wakes the queue again until the
-TX watchdog fires five seconds later ("NETDEV WATCHDOG: ...: transmit
-queue 0 timed out").
+Hi Olivier,
 
-Only wake the queue when a descriptor is really free, and set tx_full
-when lance_start_xmit() returns early on a full ring, so that the next
-TX interrupt wakes the queue.
+On Tue, 22 Dec 2026 at 00:39, Olivier De Smet <olivier.2.smet@gmail.com> wrote:
+> Seen on the MVME147 (GoMvme147 emulator), where a remote shell stalled
+> for several seconds, for example while running dmesg over telnet. The
+> code is shared by the other 7990 users (hplance). Not tested on real
+> hardware.
 
-Seen on the MVME147 (GoMvme147 emulator), where a remote shell stalled
-for several seconds, for example while running dmesg over telnet. The
-code is shared by the other 7990 users (hplance). Not tested on real
-hardware.
+I will test this on a real MVME147 but I can't remember seeing this
+issue. Maybe it's not possible on the real hardware.
 
-Emulator at https://github.com/OulanB/GoMvme147
+> Emulator at https://github.com/OulanB/GoMvme147
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Olivier De Smet <olivier.2.smet@gmail.com>
----
- drivers/net/ethernet/amd/7990.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I have a working mvme147 machine for QEMU too but it needs a lot of
+patches to work.
+If you could add emulating multiple mvme147s on the same vme backplane
+that would be fun. :)
 
-diff --git a/drivers/net/ethernet/amd/7990.c b/drivers/net/ethernet/amd/7990.c
-index 27792a52b6cf..a4a87f0b0835 100644
---- a/drivers/net/ethernet/amd/7990.c
-+++ b/drivers/net/ethernet/amd/7990.c
-@@ -482,7 +482,7 @@ lance_interrupt(int irq, void *dev_id)
- 		WRITERDP(lp, LE_C0_STRT);
- 	}
- 
--	if (lp->tx_full && netif_queue_stopped(dev) && (TX_BUFFS_AVAIL >= 0)) {
-+	if (lp->tx_full && netif_queue_stopped(dev) && TX_BUFFS_AVAIL > 0) {
- 		lp->tx_full = 0;
- 		netif_wake_queue(dev);
- 	}
-@@ -547,6 +547,7 @@ netdev_tx_t lance_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 	netif_stop_queue(dev);
- 
- 	if (!TX_BUFFS_AVAIL) {
-+		lp->tx_full = 1;
- 		dev_consume_skb_any(skb);
- 		return NETDEV_TX_OK;
- 	}
--- 
-2.47.3
+Cheers,
 
+Daniel
