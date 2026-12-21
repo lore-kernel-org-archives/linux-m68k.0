@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797765165;
-	b=2delVMl8RvYLJRj3ngjyd3Ffu2o8kxXvLArwBYgGPyliI7xcfbs7vMw18teQVleOdMfW
-	 4/d9RaC/tukcGVVcoIFREty7BvqyOzuyMVjWX8kOJpEj2DI22PP+nRzMFw6ZQ1ujeTUSM
-	 YNkBir9HHZAkV95MTZKAx2Ow+5wB3ppQSXNZtyiTNTZYbUYKvqVSG6w9XTULK/Q956ETp
-	 /+hO2s8nxWkfN2BCnzvIoUdroNZ8+Hi6V+frzI7gM6m9ivJl3X5dnsK0MXl5v8KbDWnNm
-	 nlvfUntPWwz5lGDtaBVK6AMMWb5KD+m2uqkf0vLvJXL9BOZS/D2+QAIO9JTY8WoEZqg==
+	t=1797847664;
+	b=Bg4icvPZ9+e8H2TPCyC54cAOTOj02PvOcvyiKvZ/kLTpXsSoDssIkkTJe6b7PMKGR9pw
+	 V//F5XwEM/z5e9F57508QrNOep1Z2UyAjL0Fkag7bCxnyth5EZf+aLS5AW4WRdG1scLlf
+	 d69+l42S1xxo8UMkNth88dpKEiHo/KYifqTfJYG/j2qT+SZPEY1FwS6DVjYh9Ucp9CXu2
+	 B1ydRHYqLcqvG1s3l8spua0UYiXOD7WzIJdBy0TUyXaBp16F5Xf2uizpNFVOn1TTkTtpe
+	 DDk7hpdCNOt9/osbgutCATj+WUBPLQxx8b8Xaowc4vixXfHsvRTptjldBPvaojdqJ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797765165;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=7EZVIog2NMKFHw0X1+mrsOt9NJ5WpfGoemHtw7YySls=;
-	b=3Isd+xmbLBXHtPBv/sSLZ45I7ZbrnAd2+iJL9kwoNp/Nhm+uHuw8ydKeEeL/z9c2/Zea
-	 kYfBnN1/sqctV1yW3Acq3aXhhXbvHewshQ9+m08szC/qBM/2InytG5g9wRx3t+cudzRQk
-	 4iSq3NPu2qU80I+ohp5dGSR8wE+V2MqkOx8rrou51MDm2wHN0K8stGcoHX6kCAjx6Xoun
-	 VA+A2ygqXq1UqeskRVFHM7PmxC75kmrZbJbXltMS81/b7qh2Ld7ZnyK1dgBgBBCy2z9Y7
-	 HC80xABh5sUZ3HeHtzR/02FQXtsbBCBI0n74OTdXOzD4kqVCYkt4gtv62IDhkG8OdaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847664;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3QAZHWrncPFgk3HXNUSJi+7LsLIN9TEXy3Vm/CAf1s0=;
+	b=BJ4iN94vs96jJK+2tubArkKMFjpBKB0qm5sI7mam6a8+4Nc2u2OLuF+phdrmZULloZdt
+	 3+Q+XrToL+LBkScbucIBKpP1Naj4Z1pGGinGQS+toyiLgA8JsGakGt7Dsf3M0MmtdHcay
+	 tu0dxtwqcVhlGcu8Z6x8iMVXvjFEAn0bIAPsg6tZIbyM2JwHA91ULLj2+VNuq1QFVPunb
+	 9ncehqmRn4GAaj4wu5jroUxH/xECoPv/o6p9zNIEuON06vrvxKtB7aSnnYDidGelFrVvj
+	 vRPZqn4w8qPTGXfWCTg+LcoDUm28r00F0xabX9hMO54dQM/Y5Iq3h1W4frX6Vwp4RhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1AjnZ1fa;
-	arc=none smtp.remote-ip=202.12.124.142
-Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
+	dmarc=pass header.from=kernel.org;
+	spf=pass smtp.mailfrom=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEYFrq+W;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA95606A32F
-	for <linux-m68k@lists.linux-m68k.org>; Sun, 20 Dec 2026 11:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA95606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08BB606A332
+	for <linux-m68k@lists.linux-m68k.org>; Mon, 21 Dec 2026 10:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08BB606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1AjnZ1fa
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id C045D1300144;
-	Sun, 20 Dec 2026 06:12:37 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 06:12:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797765157; x=
-	1797768757; bh=7EZVIog2NMKFHw0X1+mrsOt9NJ5WpfGoemHtw7YySls=; b=1
-	AjnZ1fa2bH9i3F4vGfxO/rBYsO86JOWhezsjZOiHO2AaIs8Ya9hgPKMS0asrbMkH
-	p197PJzkLCr1F6Rea474dW2pF6IRto9qCyPQfAded5aLFlc/jXnjTfVp8eQRlsT/
-	WKYjv3p+/VGNro7tS7clv/wk8Zr5O3vj1H3xjtTpxVzPCMxmjAWH8bWNJQDv99zM
-	xQ5S+upy8a8XmGbzcQCTK720mhPnRG89u3S1yD820SMLZ+X8UxyLaq8iuRfdY8j9
-	6R08xaqayRHI9xO7Gk0HOKrKVeY/f7DfZCVwyLONhgSCiJAxtmc/JYGSLaVyS93d
-	/spybWBFmza74F3P6Lh2w==
-X-ME-Sender: <xms:H7gna61vtciKxlBfpMSApjAC_zrKUQqIonaUYBnoIcqfZ4CPuijKIQ>
-    <xme:H7gna37OoEy4rfDhS-26kPqyEA4p7hPsZ8iLovzmFK1fmCO9oPxHbAfSDVI8Jdu2b
-    mD2t4xFTyVquOlemjFnlaNPeq8zUCM3i7bx_tnXoHkB6eLNknQ3M9nR>
-X-ME-Proxy-Cause: dmFkZTEbIdF/yNq6IRo4GFvlSyjamkws96rXgOGgFgIZy0kLX76KesTeYlo4i2VdLBApcz
-    nXZYeZ17gwJxn6nZVZ+m/U4vxruYA++xWdBKfpvxpdsczOtpSKd45pTppsqde0XQ9rW7AH
-    djaDtje328GJCESp2NQ3ftBfzf4B0jwUdnw+ebZfTdMj29wrHdMn2Xtcfxb2ij0eQEkQsg
-    Xi4sV9WmGcp6zgDp9CnWr7TJ6DvubqH5ueeEVE+8vQrd/SXjU8dLaErwZigB1M5rRJK3Zs
-    IVsxUvmNA9WJ6CfR9Q7ZaxXmimhxutnIIwSUi6X7Ij2CWhBqVIavUUsepGl5IpzJrdcjHK
-    mF3PA+EQx8A1XN0Zp83hoe8K0jUS42vLT+y8na30xP4XeryA2kiciWA4rEh8+RV1Rqpvw8
-    OOiYJf/6/h4KEuRayRBbof5NX6tq9qx83xwxhiVtv8npOHSGmH9QYWtABTyMftbG2zSWOA
-    WaX0yB4pbk/nP6r2/PwklIH43Y/pe6z4BIFPxRfECYHk7/qnx93FNbrEh1VsmC0R/HKPsM
-    v/IfRW3arnQUzOfhwcsJhgeANX6RrfeJgXOgjI30e2nllFZ83FpY2BH1IDcLX7HyOz83Jy
-    JAwbczZIYbPXTvNKw5xZrB8zZeQGQJ7YYCvCGoftUQ3eMHa8q0orSbpYrKbw
-X-ME-Proxy: <xmx:Irgna5hVo-F4apVqWvTwEYkUvkKOdSkKpeqY9WhTucHY1oxvDFcLZw>
-    <xmx:Irgna8SHCuyfhmIZCFOxB8pV5Q6pcN5RBl78nw0-abFzQ9SCriX2lA>
-    <xmx:IrgnayYqdA6YESUDJCUepwmify-IOq9dwlAsUzjWChuaiYzaJN6OTg>
-    <xmx:IrgnaxTpQEt__s9bVZ-HOrmQFSUvYs06p2_MVYyB43orS-V9tnoctQ>
-    <xmx:JLgna6Mj062y6q74LThDRe1eZsXxgSxxpq0z6G884I0QFSTWDDJDlSpC>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9A92FF8009C; Sun, 20 Dec 2026 06:12:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEYFrq+W
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3EF88400D9;
+	Mon, 21 Dec 2026 10:07:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2931F000D9;
+	Mon, 21 Dec 2026 10:07:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797847663;
+	bh=3QAZHWrncPFgk3HXNUSJi+7LsLIN9TEXy3Vm/CAf1s0=;
+	h=From:To:Cc:Subject:Date;
+	b=MEYFrq+WW2f0IMH94OsbKNoDGY3VAVanXWxe27iFwqdvdykNx1/VlLPCYFpmbgkOR
+	 ZtJ+TntjbRtCjymYt488XG2n7z+DS6u2XtQEpcJKknAr0VbN4DD6SYUAiIHhQQvRa6
+	 PpWoFv+CPCMGXX+BiIQVKnUHgq1Rgo5Muksh/iqKuej7XhCLG69lWffff/59LDc/cM
+	 VR1YUlQiMaisWx76+6oLdf/CbycmCHU0xLQCrIiYCeqTngx+ZHAPLKK1L8UY/xfdPD
+	 oOsaYLzfnperun2oESTCTl7bCav9wu5h2Z2aAFt/9qNGBuBfY7V1SUMZGoi9ZSa9gR
+	 aTcunXeMqiXmA==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Greg Ungerer <gerg@linux-m68k.org>,
+	linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	Geert Uytterhoeven <geert@linux-m68k.org>
+Subject: [GIT PULL] m68k updates for v7.5
+Date: Mon, 21 Dec 2026 11:07:38 +0100
+Message-ID: <20261221100738.3168545-1-geert@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -83,91 +67,130 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AydJSpdvl4Ys
-Date: Sun, 20 Dec 2026 12:12:11 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "kernel test robot" <lkp@intel.com>, "Greg Ungerer" <gerg@linux-m68k.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
- uclinux-dev@uclinux.org, "Thierry Reding" <thierry.reding@kernel.org>,
- "Mikko Perttunen" <mperttunen@nvidia.com>,
- "Jonathan Hunter" <jonathanh@nvidia.com>, linux-tegra@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-Message-Id: <d089f4b4-e3a4-49b8-93ee-a85ae3b319d8@app.fastmail.com>
-In-Reply-To: <20261220020709.dGP4erfO-lkp@intel.com>
-References: <20261220020709.dGP4erfO-lkp@intel.com>
-Subject: Re: [gerg-m68knommu:dt 7/21] drivers/gpu/drm/tegra/hdmi.h:122:9: warning:
- 'ACR_ENABLE' redefined
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-CC Tegra
+From: Geert Uytterhoeven <geert@linux-m68k.org>
 
-On Sun, Dec 20, 2026, at 02:11, kernel test robot wrote:
-> tree:   
-> https://git.kernel.org/pub/scm/linux/kernel/git/gerg/m68knommu.git dt
-> head:   025b3142940d444f882500dc0bd514fb1e8ee1f7
-> commit: a657e594b53c8c60d41b339c3441011d3bb105dc [7/21] m68k: coldfire: 
-> enable common clock framework
-> config: m68k-randconfig-2200-20261220 
-> (https://download.01.org/0day-ci/archive/20261220/20261220020709.dGP4erfO-lkp@intel.com/config)
-> compiler: m68k-linux-gcc (GCC) 15.3.0
-> smatch: v0.5.0-9187-g5189e3fb
-> reproduce (this is a W=1 build): 
-> (https://download.01.org/0day-ci/archive/20261220/20261220020709.dGP4erfO-lkp@intel.com/reproduce)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new 
-> version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: 
-> https://lore.kernel.org/oe-kbuild-all/20261220020709.dGP4erfO-lkp@intel.com/
->
-> All warnings (new ones prefixed by >>):
->
->    In file included from drivers/gpu/drm/tegra/hdmi.c:36:
->>> drivers/gpu/drm/tegra/hdmi.h:122:9: warning: 'ACR_ENABLE' redefined
->      122 | #define ACR_ENABLE         (1 << 31)
->          |         ^~~~~~~~~~
->    In file included from arch/m68k/include/asm/m5206sim.h:20,
->                     from arch/m68k/include/asm/mcfsim.h:21,
->                     from arch/m68k/include/asm/io_no.h:35,
->                     from arch/m68k/include/asm/io.h:6,
->                     from include/linux/io.h:12,
->                     from include/linux/irq.h:20,
->                     from include/asm-generic/hardirq.h:17,
->                     from ./arch/m68k/include/generated/asm/hardirq.h:1,
->                     from include/linux/hardirq.h:11,
->                     from include/linux/interrupt.h:11,
->                     from include/linux/kernel_stat.h:8,
->                     from include/linux/cgroup.h:27,
->                     from include/linux/memcontrol.h:13,
->                     from include/linux/swap.h:9,
->                     from include/linux/suspend.h:5,
->                     from include/linux/regulator/consumer.h:35,
->                     from drivers/gpu/drm/tegra/hdmi.c:17:
->    arch/m68k/include/asm/m52xxacr.h:47:9: note: this is the location of 
-> the previous definition
->       47 | #define ACR_ENABLE      0x00008000      /* Enable this ACR */
->          |         ^~~~~~~~~~
->
->
-> vim +/ACR_ENABLE +122 drivers/gpu/drm/tegra/hdmi.h
->
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  119  
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  120  #define 
-> ACR_SUBPACK_CTS(x) (((x) & 0xffffff) << 8)
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  121  #define 
-> ACR_SUBPACK_N(x)   (((x) & 0xffffff) << 0)
-> edec4af4c3d6d22 Thierry Reding 2012-11-15 @122  #define ACR_ENABLE      
->    (1 << 31)
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  123  
->
-> :::::: The code at line 122 was first introduced by commit
-> :::::: edec4af4c3d6d225578290a9acc38c78147df55b drm: tegra: Add HDMI support
->
-> :::::: TO: Thierry Reding <thierry.reding@avionic-design.de>
-> :::::: CC: Dave Airlie <airlied@redhat.com>
->
-> -- 
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
+	Hi Linus,
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k.git m68k-for-v7.5-tag1
+
+for you to fetch changes up to d96ad826a0b38852a58642cb77b63eadabb564a2:
+
+  m68k: Handle all six syscall arguments in syscall_[gs]et_arguments() (2026-12-15 22:37:35 +0100)
+
+----------------------------------------------------------------
+m68k updates for v7.5
+
+  - Add initial BPF JIT compiler support,
+  - Defconfig updates,
+  - Miscellaneous fixes and improvements.
+
+Thanks for pulling!
+
+----------------------------------------------------------------
+Christian Zietz (1):
+      m68k: Preserve fixups during dead code elimination
+
+Daniel Palmer (7):
+      m68k: Define m68k-specific syscalls with SYSCALL_DEFINEn()
+      m68k: mm: Set min_low_pfn to the start of RAM
+      m68k: Add and use wrapper for FPU inline asm
+      m68k: Add and use defines for 68060 PCR register
+      m68k: Add helpers to read and write the 68060's PCR
+      m68k: Show the 68060's PCR in /proc/cpuinfo
+      m68k: Handle all six syscall arguments in syscall_[gs]et_arguments()
+
+Finn Thain (1):
+      m68k: Handle put_user() faults more carefully
+
+Geert Uytterhoeven (1):
+      m68k: defconfig: Update defconfigs for v7.4-rc1
+
+Graeme Harker (1):
+      m68k: irq: Fix irq numbering in m68k_setup_user_interrupt()
+
+Kuan-Wei Chiu (1):
+      m68k, bpf: Add initial BPF JIT compiler support
+
+Nicolas Schier (1):
+      m68k: Use target specific temporary files
+
+Thorsten Blum (6):
+      m68k: atari: Reject bare switches parameter
+      m68k: atari: Use strscpy() in atari_switches_setup()
+      m68k: amiga: Mark amiga_model as __initdata
+      m68k: amiga: Mark sine_data as __initconst
+      m68k: amiga: Use clamp() in amiga_mksound()
+      m68k: Bound writes in *_get_model() callbacks
+
+ .../features/core/eBPF-JIT/arch-support.txt        |    2 +-
+ MAINTAINERS                                        |    6 +
+ arch/m68k/Kbuild                                   |    2 +-
+ arch/m68k/Kconfig                                  |    1 +
+ arch/m68k/Makefile                                 |   20 +-
+ arch/m68k/amiga/amisound.c                         |   14 +-
+ arch/m68k/amiga/config.c                           |    8 +-
+ arch/m68k/apollo/config.c                          |   12 +-
+ arch/m68k/atari/config.c                           |   49 +-
+ arch/m68k/bvme6000/config.c                        |    6 +-
+ arch/m68k/configs/amiga_defconfig                  |    2 -
+ arch/m68k/configs/apollo_defconfig                 |    2 -
+ arch/m68k/configs/atari_defconfig                  |    2 -
+ arch/m68k/configs/bvme6000_defconfig               |    2 -
+ arch/m68k/configs/hp300_defconfig                  |    2 -
+ arch/m68k/configs/mac_defconfig                    |    2 -
+ arch/m68k/configs/multi_defconfig                  |    2 -
+ arch/m68k/configs/mvme147_defconfig                |    2 -
+ arch/m68k/configs/mvme16x_defconfig                |    2 -
+ arch/m68k/configs/q40_defconfig                    |    2 -
+ arch/m68k/configs/sun3_defconfig                   |    2 -
+ arch/m68k/configs/sun3x_defconfig                  |    2 -
+ arch/m68k/hp300/config.c                           |    4 +-
+ arch/m68k/include/asm/fpu.h                        |    6 +
+ arch/m68k/include/asm/m68060.h                     |   36 +
+ arch/m68k/include/asm/machdep.h                    |    2 +-
+ arch/m68k/include/asm/syscall.h                    |   20 +-
+ arch/m68k/include/asm/syscalls.h                   |   16 +-
+ arch/m68k/include/asm/uaccess.h                    |   10 +-
+ arch/m68k/kernel/head.S                            |    3 +-
+ arch/m68k/kernel/ints.c                            |    3 +-
+ arch/m68k/kernel/process.c                         |   19 +-
+ arch/m68k/kernel/setup_mm.c                        |   28 +-
+ arch/m68k/kernel/signal.c                          |   63 +-
+ arch/m68k/kernel/sys_m68k.c                        |   38 +-
+ arch/m68k/kernel/vmlinux-nommu.lds                 |    2 +-
+ arch/m68k/kernel/vmlinux-std.lds                   |    2 +-
+ arch/m68k/kernel/vmlinux-sun3.lds                  |    2 +-
+ arch/m68k/mac/config.c                             |    7 +-
+ arch/m68k/mm/motorola.c                            |    2 +-
+ arch/m68k/mvme147/config.c                         |    6 +-
+ arch/m68k/mvme16x/config.c                         |   17 +-
+ arch/m68k/net/Makefile                             |    2 +
+ arch/m68k/net/bpf_jit_comp.c                       | 1752 ++++++++++++++++++++
+ arch/m68k/q40/config.c                             |    6 +-
+ arch/m68k/sun3/idprom.c                            |    4 +-
+ arch/m68k/sun3/sun3.h                              |    3 +-
+ arch/m68k/virt/config.c                            |   11 +-
+ arch/m68k/virt/platform.c                          |    3 -
+ 49 files changed, 1975 insertions(+), 236 deletions(-)
+ create mode 100644 arch/m68k/include/asm/m68060.h
+ create mode 100644 arch/m68k/net/Makefile
+ create mode 100644 arch/m68k/net/bpf_jit_comp.c
+
+Gr{oetje,eeting}s,
+
+						Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+							    -- Linus Torvalds
