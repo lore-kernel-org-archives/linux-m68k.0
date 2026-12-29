@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376941;
-	b=zdareVPz6HVdihChuQa89Wk6HlNYDywOoa51Nu7mIYXg75idANDDIuIgIDnPzNDcmBEh
-	 ytulbnlxDIef1OZkRTJXvx/eGr6phUn8NYKQ6ZdkJ0bimkNwL9U/M2fwgwbKFBdYILOkP
-	 S2QS9pfnEfrSee1bjJNMNFsYxt19e5uOqSp4fHUAt3JQXhfr7R2eGmu+hoXf3l7ToxJ56
-	 qcAQlULEmprOQSOn2aIRtQCgggBgoKSfMppdwLBLoY//dO/fb04RLR6R+Y/F20ibyFlMC
-	 jfItwFnlQ2XMCD8xnObJSDeN7s/IuTkW74TmrDj3HCbWWJQgr61nRuQc57U6bZY7sXA==
+	t=1798509619;
+	b=tWYH3odABGSbwkbyKFk1peyX57tzUSKovtQorXf7wG3sLYgKshlQal4C0lOZleKr5GoU
+	 ijAtFfyhJ6P+G3M1sEGmNFoul2WvsIoyxnpRli3u/uRuOmY/LJI4V/MAQNriGxUqDosVi
+	 DO0xNM3pBLxJzQiudmdOcBxwFVIakMHjCws3B5KOUkEDJYBeM0rVUJ4pkOQ4vCAh4daBT
+	 NtreSnfv18Tzn4Tedu1fbGpa2JrGeDvp/KDNvE0yEkLMHnYoLA2kFqJqKsbUJDw6vhg5b
+	 cSsZfxvE2TSGY1+0KE+2ntP+OP45qXvZ9SvnhAiFzh7/OPYeObrq59I960a8d6oIfrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HXyZpEpdz2p3Yr9XHmmZPtxTH6WlbKuig08NMXbWlq4=;
-	b=i1/lizwQtPPQaqCRWLrQFyql52QYu9IMHPf91imPbLuc79Y3q4lxO0HGBj2n0zYI7JBZ
-	 mYPZoXGXxNQoaQjoujeQ9SODyYbraEVtV2mdNYt0rUCERnsJ+wNXfB1rUZ1k1axvKNJCJ
-	 iApep0It+gwjU4T8FPUZPfjhIYz8YPXifnbr0nEANYnDNnddqO7JXDn0xSOtpexaYex4h
-	 AZ5T3L35Js73sStOznd9ziDWk2iMQijXLNdbtgE53u7ao0WBlqxasdLFJp/g3K/L9OD/n
-	 mZ3RcoSe1rNXtMbRdEmH1U1Wvn0Nadbz0Ef5FY+deRtUr28IimJj2cTGQCpis5TaxuQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ct1caEkEBAedfIWkbb8x+cBkrs0CXD5IngSA0YmOzf4=;
+	b=Kf1eDHGPQ8weT/3X++QfRtgPhOpch1ZxS32zSQjPOArCElLo7rf2p2fZR6pcXFbCa/CV
+	 8+jKqM27h/842Cy/CW9rxc/2bxf1EZq/b4fIAYrYGAgmmffIDOjfTQD1VBHT0UduWbbZz
+	 1LE1EPrS3jtkpcv1CnoOPioHVhPIXMnKOUYe0j1aidUpaK0tANWPH5PmIMOysgj/7Ya35
+	 FTxv7gADXcl8OMt4xjy2ReBZXl/LTtY9Fdfz4RY5mKti0kCv8x2+61pRgneiJJ4s6Wd4V
+	 tljcoJF1HcARnoHvmv6nCN7gl+n6Y1Q6z2s6EUn3anHlM7ax5RuAIV4kWnG91ZrZh9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=vDZWbaz7;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g2lRoE/r";
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE839606A31F
-	for <linux-m68k@lists.linux-m68k.org>; Sun, 27 Dec 2026 13:09:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE839606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F3E6606A685
+	for <linux-m68k@lists.linux-m68k.org>; Tue, 29 Dec 2026 02:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F3E6606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=vDZWbaz7
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so2110029b3a.2
-        for <linux-m68k@lists.linux-m68k.org>; Sun, 27 Dec 2026 05:09:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2lRoE/r
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so3717970a91.1
+        for <linux-m68k@lists.linux-m68k.org>; Mon, 28 Dec 2026 18:00:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1798376940; x=1798981740; darn=lists.linux-m68k.org;
+        d=gmail.com; s=20260707; t=1798509619; x=1799114419; darn=lists.linux-m68k.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HXyZpEpdz2p3Yr9XHmmZPtxTH6WlbKuig08NMXbWlq4=;
-        b=vDZWbaz7EUbyc9B+ioKSEAQTWGlGYnUk0isL8aJ3shhySetWl9wDQaX5uXZvb4JIEi
-         AWh6kbF6nzV4KqED1sFzMfqxDiqJYm7e8UA7etRR+32QkpL4HvORN1UZ5d8Cq08ETide
-         mBFwTSrCCJBsxn1BTVUrPTmaYBFCtps7fASAY=
+        bh=Ct1caEkEBAedfIWkbb8x+cBkrs0CXD5IngSA0YmOzf4=;
+        b=g2lRoE/rURj7EuN5IojLspHGaSFUVmK97oSXklpL+z9JH73DloWJlmav6dJZcx8nce
+         2NcxQJZAm9AuOo5WjCy85tipUijjSr1TjG1lQwnxx0dxcbui6k5RtrwdfVRZ7sjiRRLH
+         MdNZTnvpxBNrKtZyfAh5pJGmhM905r/qWd9G517tWzLUJJRLuaPopoiqOFw6C+S//C1g
+         1AIsggdxr8iilfu7k2IiwQuhpEVbJ1oaRomHxQD46+3YAIUMtoUGL/rVPbsfId4Td/sm
+         39xoZ2JsOELP4OBC8zM/iao6EPE6+272FqBy0wuIuWNXyNohOHziAOHgxtY1heUV4sVV
+         yJNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798376940; x=1798981740;
+        d=1e100.net; s=20260707; t=1798509619; x=1799114419;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HXyZpEpdz2p3Yr9XHmmZPtxTH6WlbKuig08NMXbWlq4=;
-        b=0ygnkg2vOOBquj9eLsCEzEO4iV/LJbeuSiRpUnJ/J7Nf3vVjAjbDWfJoIxT+9IM1HZ
-         sdC0dKxDn9Br95KCCWu5+aSFXll09mlhGKcsJ533bvq4wmVNDAl8wDDZDtqdxRumFBoG
-         LgVn1dzzmrfT9Lofss8sozCwo7QqImskcWiwXpUANolbpWPA1HTeMFkI1Emype/NkU/q
-         R2Qheo762mLQ7AnIsKwUOeQxiRoIFBMw5ZPAywOxFhtcM9lrAV7tNcAe7o9WxwaaahkF
-         5a1AU2mK1HbbiBYWItenqU4Yfxbfb2lhPJPxIbYEiiXv5qi9pwoJ0e69N6T35nT+S3rh
-         sq0g==
-X-Forwarded-Encrypted: i=1; AL+hErHpU+aYxETjsR1SE8En4aaNR8q+i0LT+v5yx7/pDwNvV9z5+LLMNRqP2iyPE7QrwO6dTx0ZEW+f8tN5@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uEW83V7l6qbGMEvnFspR2KO2ODVSb62f00HMNskF37FQheEPyAW
-	mRQ4r2JYWNWASagNbEbHqIL3ImgCkjDTyqWN/20F+wvqyi22VB+newc0DV/nT4+XUxA=
-X-Gm-Gg: AZFdTZet7YvJ4OH9eNzuJRNI+3w/o6+hQfy5fHe54mAp+I+LlDMi7SmNvF/mYOypWSl
-	l0DNBBFfenUTSC6T61yKwipcOwtFgCe9RAak6Z6DzLfPGpGr5kMd72gDN3mr0ALM9stBWOhpixB
-	A/J23u5H+vOBcHObtTQ7noa3CmWsmsH2Lxyh2SRwhAVdzFqYBcmj07csDeVVEGO0N4uVLfJQla8
-	eqBS9XQxt6n9+VjreJas8AGQR15ZKfRzX5l1oNSdDGKr0UnXC8bjUyCW3UTygwFB4MSENc6fUpX
-	2geIzOxG7pO7Kq/vkeezCcZIOMImqSS5qQvHqMnM4CKXOHVl2dpPqvpzgeh6NA+NFoDykSRUWdV
-	DohokfDRKzER7J1ajokDYJld242gd96iwkmsCQr8ng2OHvko9VpumeOHLZ7ctrTkQO6mlfwKPVP
-	t82EQ7ob6QpfsVdIPMPaM99gVE2oTOIhJfXn0NAA+yzrt1EoiZxiEfngwAA4h8x1MuKUX5joQHI
-	6HkSVQjmMBN1YjEt7gIiaR9SVN4C21NO5zKAZkv2tl4OAb9SaiuJUYrI+BOT8nSLYEp0Wr8el7U
-	n1RlM6qiDIfxEqLsVD1vRLed0OlK972dCXgsGrpzPLHtKxlJcSWpCA2+VOKb
-X-Received: by 2002:a17:90b:268a:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3bbbb0e8a06mr12778991a91.8.1798376939793;
-        Sun, 27 Dec 2026 05:08:59 -0800 (PST)
-Received: from shiro ([2400:4162:2428:2ffe:7fdb:cded:ab3:dd95])
-        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm2838672a91.6.2026.12.27.05.08.58
+        bh=Ct1caEkEBAedfIWkbb8x+cBkrs0CXD5IngSA0YmOzf4=;
+        b=UmdBwZT2Wwt3Jl/7N0H5dATRQJkyfydFqy+l0FyVaGfOYhMWpBVQne9ojs/Ue2NW2T
+         XxNLLjZhcmwwu3+NYpZIhV+Ae3k4sey78J6aCWrGpzPn+VVpCCPOfeoLYOuE09zB18jA
+         OGX1m3rejOJdwwMaZ9akJauiRmZSf/mW1L3WKLEtoldTJR3qZCssDbdcbYgnTtXf8JVS
+         L+6ADXA0wcDPqqJeUGBcmPxhkHn0UPDaoBFFRLDLHeZz2gHgMM8QhgzQg1plJqeY1l+v
+         wujmRn22EmE66p0GpAeGAEBXDxO35wNOGLaMtGOFa6sgIL5RAnGgNqBnPdiTa65RoL6Z
+         Cddw==
+X-Gm-Message-State: AB4q+uEqF63p/6Q7MjcSmW9EnqVG3oc6P9aiCnii7j8/rZ7nX8ZQZSfR
+	8sB3xwrAML3LpjQN5SFZzashS5FwCjkRHmgaHpVMOT9Y/k7YC3RP1L4h
+X-Gm-Gg: AZFdTZcZ2Q1lHg8+OA7etDsm4jlWjTd1/DDKSF/lTsKwvx2AO5rcIAlVjT3+uYViZc0
+	UgCDvbTgMNfWbQ+Q4vBRPgpCdVbt+ThG0oiwp6eS/MzhnGHze7dnNRJSjS0wzN1uCdelxGdKnID
+	QfFDLLKeUFJUutnIx3FjGNxkF8nmbqGgU4wFj6P6mP9P56CGcNYBE+nyu+HG4gRwmkfu1/IvgNp
+	pNXIQ5MGSExBXOXpY9sqyMNfs8Hb+mxWvnQpup2eCHkltH2g4Uy+0rLyO9vFarFq6ddccQDKP0+
+	tnEnIJNYdm5Uzcry1nEvzMygCYR24cAwUIUgIm9heASrRg+7jBX/lITxH0900o7VKS6Ra7YGJht
+	va+N/KuzVT+G5PEC1aYVUfYTLWTkbCpB5jCp7+JSTy3AmQOSn8syCQD9XeHJjaiz2OqlfU7VVdk
+	bax0AtH/lxG0n61lIBOX3T2Rnq//Y1ZM0bN2aKEQwc6ctODiJ9F5aHrk1mqR7KgLO23T+PcK2nD
+	0BHqzGKHrgB0UUz93/7E2DT6DthkRd8FzPp4Y62uYvLOToEtxwOxelukzF3js5srGb5dg7XgSAr
+	1jJhdkLFFRwqIg+OUpCRnjPubogEjKeD+JIIanfjBleoac5CgpInrN3F
+X-Received: by 2002:a17:90b:1c86:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3bbbb7e08cdmr17173717a91.51.1798509618606;
+        Mon, 28 Dec 2026 18:00:18 -0800 (PST)
+Received: from arm-a100.. ([140.112.28.118])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc28525b77sm10626436a91.2.2026.12.28.18.00.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:08:59 -0800 (PST)
-From: Daniel Palmer <daniel@0x0f.com>
-To: axboe@kernel.dk
-Cc: hare@suse.de,
-	linux-block@vger.kernel.org,
-	linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org,
-	Daniel Palmer <daniel@0x0f.com>
-Subject: [PATCH] amiflop: Fix regression with multiple drives
-Date: Sun, 27 Dec 2026 22:08:44 +0900
-Message-ID: <20261227130844.908512-1-daniel@0x0f.com>
-X-Mailer: git-send-email 2.55.0
+        Mon, 28 Dec 2026 18:00:17 -0800 (PST)
+From: Tzu-Ching Yang <shingekinocore@gmail.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org,
+	Finn Thain <fthain@linux-m68k.org>,
+	Yury Norov <yury.norov@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Daniel Palmer <daniel@0x0f.com>,
+	Greg Ungerer <gerg@linux-m68k.org>,
+	linux-arch@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] m68k: bitops: Use the builtin __fls() for constants on 68020+
+Date: Tue, 29 Dec 2026 10:00:08 +0800
+Message-Id: <20261229020008.1283396-1-shingekinocore@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -96,41 +101,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 0033a9b41fc2 ("amiflop: use separate gendisks for Amiga vs MS-DOS mode")
-broke having multiple floppy drives connected to an Amiga.
+On 68020 and later CPUs, __fls() wraps the bfffo asm of fls(), which
+GCC cannot evaluate at compile time. Even a constant such as
+PP_DMA_INDEX_SHIFT is computed at run time.
 
-fd_alloc_disk() sets first_minor to (drive + system) but floppy_open() is doing
-(first_minor & 3) to get the drive number and ((first_minor & 4) >> 2) to get
-the system.
+Use the builtin for constant arguments, with __always_inline so that
+GCC sees the constant. Keep the asm for run-time arguments, where the
+builtin can make _find_last_bit() slower. A multi_defconfig kernel
+built with GCC 16 gets 1.2K smaller.
 
-The issue in fd_alloc_disk() shows up when add_disk() is called for the second
-drive as its minor numbers overlap with the first drive and add_disk() fails.
-
-Fix the logic in fd_alloc_disk().
-
-Fixes: 0033a9b41fc2 ("amiflop: use separate gendisks for Amiga vs MS-DOS mode")
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+Suggested-by: Yury Norov <yury.norov@gmail.com>
+Link: https://lore.kernel.org/all/ayLAE2gDYMPNG-i3@yury/
+Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
 ---
+v2: Use the builtin only for constants. v1 made find_last_bit about 2%
+slower on Daniel's 68060; now lib/find_bit.o is unchanged by the patch
+with GCC 8 to 16.
+v1: https://lore.kernel.org/all/20261213072819.2694518-1-shingekinocore@gmail.com/
 
-Spotted this error going through the dmesg on my Amiga actually looking for
-something else.
+Yury, I dropped both my __builtin_clzl(x) ^ 31 and the xor in your asm.
+The xor saves an instruction per call in most builds, but with GCC 15
+and 16 at -Os it makes _find_last_bit() slower on sparse bitmaps: the
+loop runs one more instruction for every all-zero word.
 
- drivers/block/amiflop.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Daniel, I dropped your Tested-by because the code has changed. Could
+you test v2 as well?
 
-diff --git a/drivers/block/amiflop.c b/drivers/block/amiflop.c
-index a477ada6b1ef..d1d8ecc02a03 100644
---- a/drivers/block/amiflop.c
-+++ b/drivers/block/amiflop.c
-@@ -1843,7 +1843,7 @@ static int fd_alloc_disk(int drive, int system)
- 		return PTR_ERR(disk);
+The ffs and bitops KUnit tests pass under QEMU with GCC 8 to 16.
+
+ arch/m68k/include/asm/bitops.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
+index e9639e48c6c3c..8536caf2fbcb8 100644
+--- a/arch/m68k/include/asm/bitops.h
++++ b/arch/m68k/include/asm/bitops.h
+@@ -549,8 +549,10 @@ static inline __attribute_const__ int fls(unsigned int x)
+ 	return 32 - cnt;
+ }
  
- 	disk->major = FLOPPY_MAJOR;
--	disk->first_minor = drive + system;
-+	disk->first_minor = drive + (system << 2);
- 	disk->minors = 1;
- 	disk->fops = &floppy_fops;
- 	disk->flags |= GENHD_FL_NO_PART;
+-static inline __attribute_const__ unsigned long __fls(unsigned long x)
++static __always_inline __attribute_const__ unsigned long __fls(unsigned long x)
+ {
++	if (__builtin_constant_p(x))
++		return __builtin_clzl(x) ^ 31;
+ 	return fls(x) - 1;
+ }
+ 
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
-2.55.0
+2.34.1
 
