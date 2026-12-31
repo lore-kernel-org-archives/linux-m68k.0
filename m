@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682108;
-	b=xM3YU5MDl12bSYTRdU84rUxFcYV0zMhr0vOzhcRhBCvqu+3SnjjhKZwnU7Yd9JHzIIwy
-	 azZ+cebYPgEPCz8mebIYDe6q9+VWtp+tjTGThG3ElWJ7TBe6Jd7qFTPu3CEeBxUZO82k/
-	 asRwI9YjdzfTn3D8OEWsXgbcMi6iHGdZA/0+uSJF+zLnb0B7Prkbc74yfAe3tVRQU7D6X
-	 b02SMn//6Wja2VGrrfeERKm/D3rxlX4/P590jilTmiyh6T3URKgwYNSXH86o9PqZ1U2d7
-	 H3Ldj0inIzDJ3DxnxpLkw9V0Ln8i+l5UrthOXbAoQJ66JHoDRrf16ZeoJwfTrsHomSA==
+	t=1798684472;
+	b=YgPpiy1qXbQjkM2dwtW41FklUNLVbUbOxJ9u3Az8LmBdVqsxQsCv+qfsxiIvaeOk8bTB
+	 403hyUmhI6V1lOhEY0mRPlN0JHY24JP3Mc6ZdVaolsn/10+Sh76jKAQtlJfGmK/y+Q77h
+	 MPh6JWzm3812SBo/6I+rdty9GFQsBfllEw3VmSAbn+Hum3Q51qYUnE4AwV9Atner7W36M
+	 jlQNdnINb/96E2trn1z87YhR9DjrHde0VZA5em7/BF/OXZh0crv9p3JwvGjcNbOUPF9xT
+	 7D6DUP72naUvvDaDRaOd4D76mArfyRpMBq8pBfWJrc/hmPZ8A8q33SvporwNbnGzw1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682108;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
-	bh=MokelY6kUyUdSFdpRZwhNwYoke0OA0Q5N4UvNaOOk3c=;
-	b=X4+qURyf+Sb4owEL1LXMPF+yHeCsyaG1KglUvqklgtxK/wgr3XA/sQmA4XiYzVoPCc/K
-	 LGH8UxV4lMfuqP4lN2Ym2RsVg2LMyM7nDxUYprQBdyMimMDRSzA/CabTwrHzLueHr64aw
-	 Eczp4fUaUz0t+pMJHBd4Vv9jE+wkcA8JNdX1cjd9bfb2xN3JT/TYj+VhUjK8W3WEmirHj
-	 s5GWb3IlfC2YGH6RkgoKAliOP22MfVBNnrli9mfLKAUsZItPO4tnv5uM1JPHKGRh3J/cT
-	 BBDdLcbh1dhPnE2WE49Xa9bmZhgeo4A0mTwUh13XpAjfMJcUptJLbsWrIAXZIsmlYjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684472;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=Tzc2j3ObGX4MLqd62hg/M+G65AIHz1QAnzerQ87UHL8=;
+	b=MsdpBF/zx8mDqgciohce3jHAKvXXji7Fw00V1UZkC1sGtXgI8jqfBPgY351BuikQC4xQ
+	 zph80XbFhfPz6qllU5b8rl+bknSDRS7GiWCum8Gru716/CivSx1EljCDoGXkGabKB/L8W
+	 GnD78/GrTzzJHyU+1kJ7jY0Op/E7JrjOAlKbsY75Yf24aAwLJwUnchdLCLQg+/l6jxky6
+	 gbuys5C2BhrdgeTMmdnSpjSX0UPmuBsvDwUwwrTv3tXV7P4P2zJIQxRp+sIccHSVnPyHT
+	 +6Qc4AChys/wT34nIoBiEJzxbG5TbLpNLuIYqiPVwd10tUA/7NNRXvhcIxV+lLpJUWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=treblig.org;
-	spf=pass smtp.mailfrom=treblig.org;
-	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=pxCcYn0O;
-	arc=none smtp.remote-ip=46.235.229.95
-Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
+	dmarc=pass header.from=kernel.org;
+	spf=pass smtp.mailfrom=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3sl0WRc;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB073606A31F;
-	Thu, 31 Dec 2026 01:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB073606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAED6606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 02:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAED6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=pxCcYn0O
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
-	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
-	:Subject; bh=MokelY6kUyUdSFdpRZwhNwYoke0OA0Q5N4UvNaOOk3c=; b=pxCcYn0O1qzStTyP
-	BgXf6fyPzOp7oP8ZuH1pgadD8cpgEFOH26+Mb3v7/9xdF8xht16VUKMsxlNc63kkkeS/3BccSrVxz
-	CSjTbgRrz+2UMghen3ySrh0CjgKeQZjsDCji52dBclfdNgYncfJpceGt03SdK1gN/hSsw+nyzj/IT
-	kvJOB0IgngsUP+4XWemQoL5KIq7a1GgUtmXgGzJYYu5kQHgEm69x9r3hPZ/+Shqp3Lhqp74Rj/0EX
-	8GW6NRLmzMGSCylei4zuRdCQeIChKgpAdDZ40LWMRnpCYaTPIkgiW0jwAlRuOFFjBt4MzudDVsebg
-	XRzL3mGhXvBr5SpZ9g==;
-Received: from dg by mx.treblig.org with local (Exim 4.98.2)
-	(envelope-from <dg@treblig.org>)
-	id 1xj5Ng-000000005XN-3p5w;
-	Thu, 31 Dec 2026 01:55:04 +0000
-Date: Thu, 31 Dec 2026 01:55:04 +0000
-From: "Dr. David Alan Gilbert" <linux@treblig.org>
-To: Daniel Palmer <daniel@0x0f.com>
-Cc: sammy@sammy.net, geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Make sun3 work again.
-Message-ID: <azW1-DaOvk_rYYdQ@gallifrey>
-References: <20260924111851.3501100-1-daniel@0x0f.com>
- <azWiibkZHDtSAlSe@gallifrey>
- <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3sl0WRc
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 89EF240F09;
+	Thu, 31 Dec 2026 02:34:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7925C1F000DA;
+	Thu, 31 Dec 2026 02:34:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798684471;
+	bh=Tzc2j3ObGX4MLqd62hg/M+G65AIHz1QAnzerQ87UHL8=;
+	h=From:To:Cc:Subject:Date;
+	b=T3sl0WRc8s1opWQv5JhtVWRRNk6KpJ7MCbFIBa47c0qQM6r5FwBQkOrWGwcb75xwl
+	 IHEmWoNNhGezQFXs7U4KH4pPJPfzwo1/dr81xmItAYO97hAgHpr5hQPayhb3sYY1vb
+	 PVH9/4SkJ+4JGKHeJDWSGKlXAfQqFcnpXPm7q8g2avz9/wbkkvze5N81UhWUx3wSc6
+	 CqJ0b4i9mVcQqPdpK+lQ30gfxPxSxPkXQfxQSRNJmlvFq75dzt6D9C7W/+8vkw8pNv
+	 CrElWEOSWCq6zPFzFJEYBVIHutZeyzkZ+MEohR3fwNX3ZY3ZweyXbZ0KGEPX5LI+h+
+	 qIFULuZ+vYNnQ==
+From: Thorsten Blum <blum@kernel.org>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Thorsten Blum <blum@kernel.org>,
+	linux-m68k@lists.linux-m68k.org
+Subject: [PATCH] m68k: amiga: Fix potential NULL pointer dereference in Gayle IDE probe
+Date: Thu, 31 Dec 2026 03:33:25 +0100
+Message-ID: <20261231023325.214049-3-blum@kernel.org>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -64,87 +65,66 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
-X-Chocolate: 70 percent or better cocoa solids preferably
-X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
-X-Uptime: 01:45:56 up  7:22,  3 users,  load average: 0.00, 0.00, 0.00
-User-Agent: Mutt/2.2.13 (2024-03-09)
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2188; i=blum@kernel.org; h=from:subject; bh=dqnpHjkyRJycv274l1ieqojAIBpiO9S69NduV66JBto=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNmm+766bgpw3rJywi4RhnfCrjP2zQmQOSy46bjdDq6J+ dUGkXfOdJSyMIhxMciKKbI8mPVjhm9pTeUmk4idMHNYmUCGMHBxCsBEvuYxMsx16TBd9k163pV3 7yUmX3XdPHXTS3fp015RydeKTguX/wpm+B/D/VPx4rH7P33CGgtyYr8+nXt/1U1lG+87L2/3T/y 4N4IRAA==
+X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
+Content-Transfer-Encoding: 8bit
 
-* Daniel Palmer (daniel@0x0f.com) wrote:
-> Hi David,
-> 
-> On Thu, 31 Dec 2026 at 09:32, Dr. David Alan Gilbert <linux@treblig.org> wrote:
-> > Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
-> > So,
-> >
-> > Tested-by: Dr. David Alan Gilbert <linux@treblig.org>
-> 
-> Awesome!
-> 
-> > Some questions below:
-> 
-> > > While doing the QEMU work it also fixed up some of the machines
-> > > so they work again.
-> >
-> > Is this a separate qemu from:
-> > https://github.com/MelkhiorVintageComputing/qemu-sun3
-> 
-> This is separate. It seems like everyone is burning their AI budget on
-> similar things.
+If platform_device_add_data() fails, the platform device stays
+registered without platform data. This can lead to a NULL pointer
+dereference in pata_gayle_init_one() when accessing pdata->explicit_ack.
 
-If we keep the AIs busy on 68k then perhaps they'll be too busy to take
-over the planet.
+Use platform_device_register_resndata() to attach the platform data
+before adding the device. If copying the data fails, the device is
+released without being registered.
 
-> I'll have my bot look at that tree and work out if there is anything
-> we can donate. :)
-> Hopefully some of the fixes start landing in mainline QEMU.
+Fixes: 9aed23026558 ("m68k: amiga - Amiga Gayle IDE platform device conversion")
+Cc: stable@vger.kernel.org
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+---
+ arch/m68k/amiga/platform.c | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-I think the last version I'd seen on list from them was:
-https://lists.gnu.org/archive/html/qemu-devel/2026-09/msg00739.html
-
-but someone else found me their git tree.
-
-> Since it was pretty hard to get QEMU to boot some of the OSs that use
-> less exercised parts of the m68k like non-4K pages etc I've started
-> doing the same thing as I did with QEMU but now in FPGA.
-> There is a ~$100 PCIe card with a massive FPGA you can get from
-> aliexpress and that is big enough to fit a complete version of any of
-> the m68k Linux supported machines[0].
-> 
-> > Do you have a git with your other patches in - do you have just the
-> > serial or anything else?
-> 
-> Yes but it's a mess. Once my bot has finished on some FPGA things I'll
-> get it to create a clean branch for you and I'll send you a link.
-
-Thanks.
-For reference I've got a pair of 3/60s, both have colour graphics (the 3/60
-version of what I think is CG3) and I have a SCSI emulator on one which is happily
-booting SunOS.
-
-> > Now, to find a userspace!
-> 
-> I have been working on a completely static (no libc etc) userspace
-> that uses nolibc from the kernel source:
-> https://github.com/fifteenhex/smolutils
-> The shell and stuff is very limited/crude but I needed something small
-> enough to run in 4MB of RAM on a sega megadrive.
-
-Yeh 4MB has always been tricky to fit stuff into.
-
-Dave
-
-> Cheers,
-> 
-> Daniel
-> 
-> 0 - The current bitstreams are here:
-> https://github.com/fifteenhex/smol68k-bitstreams, I will make the
-> tools public later.
--- 
- -----Open up your eyes, open up your mind, open up your code -------   
-/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-\        dave @ treblig.org |                               | In Hex /
- \ _________________________|_____ http://www.treblig.org   |_______/
+diff --git a/arch/m68k/amiga/platform.c b/arch/m68k/amiga/platform.c
+index d34029d7b058..d4f496818a2c 100644
+--- a/arch/m68k/amiga/platform.c
++++ b/arch/m68k/amiga/platform.c
+@@ -134,7 +134,6 @@ static const struct resource amiga_rtc_resource __initconst = {
+ static int __init amiga_init_devices(void)
+ {
+ 	struct platform_device *pdev;
+-	int error;
+ 
+ 	if (!MACH_IS_AMIGA)
+ 		return -ENODEV;
+@@ -182,25 +181,19 @@ static int __init amiga_init_devices(void)
+ 
+ 	if (AMIGAHW_PRESENT(A1200_IDE) ||
+ 	    z_dev_present(ZORRO_PROD_MTEC_VIPER_MK_V_E_MATRIX_530_SCSI_IDE)) {
+-		pdev = platform_device_register_simple("amiga-gayle-ide", -1,
+-						       &a1200_ide_resource, 1);
++		pdev = platform_device_register_resndata(NULL, "amiga-gayle-ide", -1,
++							 &a1200_ide_resource, 1, &a1200_ide_pdata,
++							 sizeof(a1200_ide_pdata));
+ 		if (IS_ERR(pdev))
+ 			return PTR_ERR(pdev);
+-		error = platform_device_add_data(pdev, &a1200_ide_pdata,
+-						 sizeof(a1200_ide_pdata));
+-		if (error)
+-			return error;
+ 	}
+ 
+ 	if (AMIGAHW_PRESENT(A4000_IDE)) {
+-		pdev = platform_device_register_simple("amiga-gayle-ide", -1,
+-						       &a4000_ide_resource, 1);
++		pdev = platform_device_register_resndata(NULL, "amiga-gayle-ide", -1,
++							 &a4000_ide_resource, 1, &a4000_ide_pdata,
++							 sizeof(a4000_ide_pdata));
+ 		if (IS_ERR(pdev))
+ 			return PTR_ERR(pdev);
+-		error = platform_device_add_data(pdev, &a4000_ide_pdata,
+-						 sizeof(a4000_ide_pdata));
+-		if (error)
+-			return error;
+ 	}
+ 
+ 
