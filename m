@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798718669;
-	b=bQ36ACnRCBNYT6HP8fovHUm9MbQn5SLQ93tTOpcbCBJhrvfwr7L5XtMGsyArgZsB6cGa
-	 MFEQDj/kBj95rhMcKXNRB3d64r/6wmJ0mVhGxWg/mRn2WuIX9xsntJdpzWO0jLAv4M1DJ
-	 aA7AteSwxJfldxUE0H/TeLidOL72V0gZMnRcsI1hUZMPNh0dwP5wGPyCUZmQtucW0hj+X
-	 zvA4vASgjEAMCQlNII80V9suWCogFjNVnruYeDlH+Yi3eoKppZFXDejAzGreTuObvFCL2
-	 mnZgwz72IhnoyAe+0Gb1k5x1J5SW/IKe2vgxMQG0c+vQxNXdq0eBFRXvbk41EJz6n9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718669;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
-	bh=swGRmYzi6CgHD/NsZ1dIDUHvUZUa9eiC8BzA8Fxehm4=;
-	b=QHZmWtkFs1sRKv9gCg24fm3dZPabTjNUPkbbfR+Dxl3GNYMYCI8b82ud/l9cR6tX5iaG
-	 LMfWCuYiPCFThVYFOqaxNN09yfjB15yFYR3SUchZO0wCCB0sZkGNnch0yAQxVddbCe5pG
-	 rWOzLAh54YKwmkTIwJxP5sPlS/CKSPEqn0TrcWq9VrUduvBjCizg8kpKgWM4z5qiniiEO
-	 lDC7Amg90z6Q1XB2jwHagmvSKB5QE7C95RFvpqcEyn1DGndZewROJt9PlZuiZs4/lAZUA
-	 gcUOZSksEWwSd44vjXXjFp1MQkhHfe0qbtuChxmDsIYJqG/kTKv47DzmoZrNPjwil/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=treblig.org;
-	spf=pass smtp.mailfrom=treblig.org;
-	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=qQEmFY8X;
-	arc=none smtp.remote-ip=46.235.229.95
-Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798720147;
+	b=2lwMB6y3LmtvtRZmVjR26XjMIhnbROWCzxwRJAjLCO320e+RcxHHxxhUZSEs4rI+agDl
+	 vhBK1c2E3gDpirfGyhI9CdrrM7hewUUY2TsVd5ZIMmQedt6Zvl9SOGa2gk5pwIHjsaBwB
+	 jMEu9dRKPI+GVOghs+phV/MJZvjWdU8lkDcep8mJ0gpuETo/fPK5fsxfnN/UrV9fA3OSw
+	 QJkRYa7pUXVSeGEjy6OLnu1PtpnRAigb+FaQSy0ZQWoscFEIvjsxcAbSh1zHCukwSqCpb
+	 gdWDzASbkSGhERA9bkliqzjTrDJiC6hpoLYfMA2DkErIg6dTD4io99uQgfBylfdx4HA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=TgiDaKIkPQt/sjhgT+inDmRmwJhvzdF7oO8DKmHweH4=;
+	b=vxkvTNyc4JvJz4cd0QQ51zBMXdivxtmfnI3DWs0JSvXBFjHM2DZGmX+J0MqlUbGTIqPA
+	 S0YFOUqA3hJKMgoGJaqLWQ5yM00Jca8D59t+vlbvDua/c4XE3Ei5kcOOHmO1GvGoZ0y2w
+	 SrPVCc9ixzIUcwfHMQolw1Gp8Zwd7A22ov5UMe6YdcqbMl8946dPDB71Mtz0hmNEoGHZi
+	 OuQanOIWGifGTL+Zc/9BB0Z+xAPyOKI/NkLqYmiZN/OwmucKsb6ivbq/qW8iSJNbgTv0p
+	 EH7ruclyjYtgnqvPjfVPyf+BFl7n2JnklMc5egy0ffmehYTYXsxmrrcblC9pqQWpF9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=PTF0B4Mf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A92E6606A31F
-	for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 12:04:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A92E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DFB606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 12:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14DFB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=qQEmFY8X
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
-	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
-	:Subject; bh=swGRmYzi6CgHD/NsZ1dIDUHvUZUa9eiC8BzA8Fxehm4=; b=qQEmFY8X5fRL7pig
-	t0l54i+02K30N1RErVCDmozNe9hX2hurwQkwZ/I4uG1ChgpIZoF9XSqQLZ+E6TcrBBory1jMYut4G
-	ziHaXVEnkf2uVeO7JasygKYkvn9tAc4bTo/ntqhyiGEYTzwBTFoorEzj4fjveYd3IQO4KIk7LIVv4
-	aVvkkM6VIy7SgRVwRUWlleLI+9GEOisuM+zVHoANPgYRH2mq7Dsp1ul0g7xXq04nw6gqveCMWJHL8
-	G+Kp//fKmFPL4qXRV8qwmyVyv2MU2eH2mkoTasNFbqAgAqyIgWqHqZzyIybN1I+Mg3yj9V3AAjJQF
-	5KQgw5NxpZeI6x3ozQ==;
-Received: from dg by mx.treblig.org with local (Exim 4.98.2)
-	(envelope-from <dg@treblig.org>)
-	id 1xjEtN-00000000CDE-1K6v;
-	Thu, 31 Dec 2026 12:04:25 +0000
-Date: Thu, 31 Dec 2026 12:04:25 +0000
-From: "Dr. David Alan Gilbert" <linux@treblig.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Daniel Palmer <daniel@0x0f.com>, sammy@sammy.net, geert@linux-m68k.org,
-	linux-m68k@lists.linux-m68k.org
-Subject: Re: [PATCH 0/2] Make sun3 work again.
-Message-ID: <azZEydPxKz1vjJlT@gallifrey>
-References: <20260924111851.3501100-1-daniel@0x0f.com>
- <azWiibkZHDtSAlSe@gallifrey>
- <20261231111407.075434c2@pumpkin>
+	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=PTF0B4Mf
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38abd922fc3so12755851eec.0
+        for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 04:29:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798720146; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z5m3CSMGwaRNcQJ3OJZ5V+Ycbxqkcci5Y5JlRvM3Grb7IPNCuJUjDNOMeI0SvcJuJo
+         HZhemnEOdVqzr7JJszPFuAVfOv2j1JCeni4Kr79EJG4k0oeLByTUrO0iywjfqpRUZBzV
+         Jv+zvyCJHd//oZQMvL3UVcLJ054nJ7a2Bcn7AOBCRXnru9bTuZ9+dsxyzjq6C7LwE2or
+         Ba1MBh0aeRvdVA7+DBjR8OyGcy3CUxzFPrnHEbVV7mGN4v+z1TUSoy8cIKyXq7itiLC4
+         3xz210pgJO7sIcOinMMZCIQ+OZQ0TutosyS5NwIVEgyV9OnM8GgBplTirYuTri1QDfsd
+         oJCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=TgiDaKIkPQt/sjhgT+inDmRmwJhvzdF7oO8DKmHweH4=;
+        fh=Q5qIcsRSmcl4YRjoIMaqkv28zrdYT2aICJd3SR3PJr4=;
+        b=sqiVZ912677Wti17bwR1ehKSlu+lphgtxdiz3eh1wTTOXOiVn1BJKSUj73KKBUeetC
+         WlRJWAoKcnvRLBFW6z0uiM69W/akC1KIqszl/9LHx1+CrtvhaGU6K5GnOyEKhgKn3aGJ
+         rI9DgwTi0pLAdCi270j4GwsLegfj6BARfmvO98WNOvM/00nHoJFhbL8FJJMyGJbdK0af
+         cu/YlHy8yHffCkthvHUyvdXq0egtQXzx+n23qVidxLDjDb2DVhsAmTkgpomqRkDsDnpq
+         I7hAeoCRV/l7EJCxzgAm3QIj4mjV+3DjJakHLNRJj89ju9NojSEsBuuGw1k0J5CswlcS
+         D7VQ==;
+        darn=lists.linux-m68k.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1798720146; x=1799324946; darn=lists.linux-m68k.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TgiDaKIkPQt/sjhgT+inDmRmwJhvzdF7oO8DKmHweH4=;
+        b=PTF0B4Mf1jTPQJ/um9gwF13brbNIBZ+a+SLjLAC0DymcWxW7wAjKGfBWfX3TDpqIEJ
+         QeqiP3Kokki22i4oz3dsmG/UPeFZI8jgbL2e5OLnDXMgrq+pawqStnjw3yEop5GcYozh
+         RxM2hiZzEFxaUAUHogxiRhtVErNZRCiutF3dc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798720146; x=1799324946;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TgiDaKIkPQt/sjhgT+inDmRmwJhvzdF7oO8DKmHweH4=;
+        b=Ase40xB3ozWqlwG37NKWUKum8dLk9ziKhVH6nS3fqlzH6imXT65fklKlNepDW1e8lw
+         9lq0zRz4dpU+n0BAPqnfqu9D+wMt+KLQlccCmOShJ4WQq4Q7VfsZnkoYNen8+B+dfeVO
+         mz3wMZEgHQyGuw7bxtxubJKMq1X6n4kGAlT8pZ/K0th8FmMmnAf265xKpCRtyX4sGcWh
+         ZF/5LuI/4x8+9cs6MDVgTG8nS/tb+H83UhPGudnipK473OqMiPhVBPNoWvl7Po4Cd4uy
+         jwm/6/LJm33kgSw54MC6Tc4rCruhtcbTixXHQgOef3kCq3UQUvzH2hFwactRRYhvpt+p
+         cFnw==
+X-Forwarded-Encrypted: i=1; AL+hErE8eHT3JJhNbrQtrabA8wlqVYajafmyU1tZ3Ag9Tj9OeyBY/Smbq9omLEmXwu3O3ulpRfh4WJFwLgGb@lists.linux-m68k.org
+X-Gm-Message-State: AB4q+uF+aI2Gajq9b5TMCxBxlnuO0O/YEwzgrJxC6Vc3eLX9b4LL5TxA
+	p/95XBfahMBMC+p2i5OGBH1cCalyd1AaAlzSttM8iyOfgylGP0N1U34mnm2iweWtl+J+OpQ/dgx
+	KdmlL7NESp57vu/Gm7FQgUQQIUJMu0XydNIqzXc22Wg==
+X-Gm-Gg: AZFdTZeIEBsb0YypGrfqdzq2oM2OpA1wlOw1EjIpMmTzIdCmWfPy8S7RSUEM+1lFr9R
+	KxYO0yC8970QR05HUk0BrMpdYWu6wt8uuj1d0IGgYrrMqaQgVazkJTYt8EDbRlDa8+pNzsYofzU
+	UvXGf9JwaYtJmLMBJsc+y4li9iMnHf/iNWMA0eT1wrHk6jK3grjWadHNULal2HGLy8fILBm1Gnd
+	Ptz6cVVnigYrizJdrIyY0H46KXL4RStDpTo2Y8Ot5pcRB7WEOvcXFYffdYmdfF/c+hEv/qACwkJ
+	TlEwu7pMnGIPzpxgwlTfnCBd/KMwJzd2hinFCvVEDpTz1B+xwsGvSckDKUt4sNaHZVjPd69HRSG
+	fWnTVmBKUXItVOmrLAq0ONNZGZ0GpcfnDplk10EhkI3fHG34PiE/bsEIrI0RrctaaQwIBlTFRr4
+	JXrjFBcpo4i/JWZqAR
+X-Received: by 2002:a05:701b:4506:20b0:1b7:8093:dd17 with SMTP id
+ a92af1059eb24-1c9b210df1cmr26006912c88.1.1798720145739; Thu, 31 Dec 2026
+ 04:29:05 -0800 (PST)
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -64,54 +101,45 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+References: <20260924111851.3501100-1-daniel@0x0f.com> <azWiibkZHDtSAlSe@gallifrey>
+ <20261231111407.075434c2@pumpkin>
 In-Reply-To: <20261231111407.075434c2@pumpkin>
-X-Chocolate: 70 percent or better cocoa solids preferably
-X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
-X-Uptime: 12:02:44 up 17:39,  2 users,  load average: 0.00, 0.00, 0.00
-User-Agent: Mutt/2.2.13 (2024-03-09)
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Thu, 31 Dec 2026 21:28:54 +0900
+X-Gm-Features: Aa3M54p8D0WVgyveP0qgz1yref-lbDfgLED-suVZIjEv5tqno7s7eK24dRvQNwA
+Message-ID: <CAFr9PXkKKh8AJSwNBHAZFPWHjchyCvWnx48Bz9hZChBw45BBwA@mail.gmail.com>
+Subject: Re: [PATCH 0/2] Make sun3 work again.
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Dr. David Alan Gilbert" <linux@treblig.org>, sammy@sammy.net, geert@linux-m68k.org, 
+	linux-m68k@lists.linux-m68k.org
+Content-Type: text/plain; charset="UTF-8"
 
-* David Laight (david.laight.linux@gmail.com) wrote:
-> On Thu, 31 Dec 2026 00:32:09 +0000
-> "Dr. David Alan Gilbert" <linux@treblig.org> wrote:
-> 
-> > * Daniel Palmer (daniel@0x0f.com) wrote:
-> > 
-> > Hi Daniel,
-> > 
-> > > Short version: Have a QEMU fork that can emulate all of the supported
-> > > m68k machines via the magic of LLM. LLM also fixed the ones that had
-> > > bit rotten. This series makes sun3 work again. Commits are cleaned
-> > > up but I have intentially left most of the comments intact as the LLM
-> > > debugged it not me.  
-> > 
-> > Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
-> > So,
-> 
+Hi David and David
+
+There is a messy branch here with a bunch of stuff the bot has found:
+https://github.com/fifteenhex/linux/tree/intern-sun3x-linux-20261231
+Maybe there is some stuff worth having there. At least some hints on
+getting things working.
+
+On Thu, 31 Dec 2026 at 20:14, David Laight <david.laight.linux@gmail.com> wrote:
+
 > Maybe its time to get my one working again (IIR has the colour graphics
 > and I might still have the monitor).
 
-Oh I threw the monitor years ago; but the colour graphics works fine
-on a VGA monitor.
-
-> Trouble is it doesn't have a PSU, I blew it up trying to get NetBSD to netboot
-> a few years back.
-> The 'magic smoke' escaped from the main power FET (open circuit), the part
-> number didn't seem right for the UK's 240V (+10%) mains voltage.
-
-Mine was the older version with the voltage select; it took a while to
-get working after fighting the PSU; see https://www.treblig.org/refurb/sun3/
+If you get it working in the next few hours we can officially say the
+linux sun3 user base has massively grown in 2026 ;).
 
 > I've never got around to wiring up an AT PSU (an old one designed to deliver
 > all its power at 5V, not 12V).
-> 
-> David
 
-Dave
+mmm my Amiga has a lot of stuff on its 5v (motherboard, memory, 060
+accelerator with its own memory, PCI bridge, modern-ish GPU, G3 PPC
+PCI card) and it's working fine on a corsair modular SFX PSU.
+SFX is still too big to be hacked into the spaces on the broken macs
+and sparc stations I have so my plan is (eventually) to make some PCBs
+that replace the PSU with a USB-C PD input and a bunch of buck
+converters.
 
--- 
- -----Open up your eyes, open up your mind, open up your code -------   
-/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-\        dave @ treblig.org |                               | In Hex /
- \ _________________________|_____ http://www.treblig.org   |_______/
+Cheers,
+
+Daniel
