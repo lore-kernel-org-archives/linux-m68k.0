@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723498;
-	b=nrv8MxIAo4oEOJg9Nr1tMGEfHFp2k4sRn34nRXtRJdKX5CkAFt+j7OEs5/P0caQCMEd2
-	 jJlGCOjbTZTylVwa0t9aK8UPeF9i7OkHclhKlLOW3oOTlWzTAsuCmQcJbktGNv8x729+S
-	 IfgMC6oHSvZa7B5prSGIH8O5cZnyHjYBxJ3Cz8Qyzezcpv3kk7Fd6+Edw9ISsb/4MOAKd
-	 x1gLbxg3Twh1sG+Ms1HXBWRA7q5g/bxpYatBM02S2mh7Xb4iMIHfqLMs8KVNa1NjZIrw9
-	 DcTqFW5UELIMijmIeki2FreLpT7rDlQrafhVdP/47G7V4p7avdZ8Rc1U/BWaSubf88g==
+	t=1798730851;
+	b=CFlTH9AIz9MT/qFauWbj+FEU/Qwi6DBLeweeiUhWwYH04SkHQREkVtpR1AaSShueWkAV
+	 QG3b0Xa9eC2H+Ag4J+gwSnu0kxuF2OGpIJcd9pwsThfrF/VkX0TELYqdQ8BVi4LVdtaUa
+	 3OTxD6BJfkm3RN8CbIyOi7Ghsj/HbasWBkIW16hNASVWbZLkAHGhDQBrJmPmYqwjWfq3D
+	 At4DtClqasv2BDNl02icAmuM0EmI8D+a7dBWgavW5P58NqzaCFYJMyyEaNIFVf9v381wB
+	 KxJI2l4MznwqZNEJuH+vfCk5fcyA1aDQnzKUUVi0SLZYtyhIB426Rod6cqUzg6B24yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=liBZAhVumhaVQXJepWKq+/ceKt/UxYhdTe7atnhPjrw=;
-	b=fY5P0/FRra+zOIA+e/czKgnIbY4uCZ/MPYXNHXs6gSl/Pl53D8kh23TxOvVzVa+uCDEI
-	 OCmoAgt+DTNnNv9kISdIuvyhb13OLQkC6grDn2WQ68cALpwlXQhpTKh5i3lE1djjdo0as
-	 15DbMtvzi3H+uM0d+XAsLP2Lvpd7xrol7evm0GDSE8I+WeapbzYc/MDbVa5G6WbUsS/v4
-	 ujrJ6wMT3EDv3/RWm+FEgMuojS9/1kzPsfe4+jqA4UbhYHmp+5vSFXmC8dk7SvJmrpe8D
-	 NNWHFuSXJ6yILSNEui88TOoxGUljuv7e+SUAS4W669ZFs0xrp9OzyRSdd/e85EwMHCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730851;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
+	bh=Kek60dsaRqC1kAfNEAK1v+LYcDRRC6SrGqXHq0zHnYw=;
+	b=Mb9ttsR5msivHikrWmOt4M/rsTbSOSlQg8JiI3UIjj7nBOYA7gr6ulGvbJA48UWPcJRy
+	 n/JvInX1tuX0ZWobAw36jcoDLAuKKPEFzL2tXX/RVBZ0Nu68c6lVYzrje1ovLMucwl+88
+	 z46Q25eLTZkgsAfX66U1DpZXD1Vz+zgIjRzLuNBKmyZgJtTBZDQ3beWP0e5crKlGVlRBB
+	 4OV+9z47g31iTlsWzsk515+gHdph3FUutBpvL//eethgXq8DFSTfQoJXmYptqIL8OZWQa
+	 d2dJgLSQUwL849rKMHTh/YW3MPZTkwFangLL1jJdKlE8Phei3BEbk6m+6xpcVdqvHoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYDzC2uK;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=treblig.org;
+	spf=pass smtp.mailfrom=treblig.org;
+	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=NpUjcD7K;
+	arc=none smtp.remote-ip=46.235.229.95
+Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA0E606A683
-	for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 13:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA0E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C64B606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 15:27:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C64B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYDzC2uK
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so58514715e9.2
-        for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 05:24:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798723497; x=1799328297; darn=lists.linux-m68k.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=liBZAhVumhaVQXJepWKq+/ceKt/UxYhdTe7atnhPjrw=;
-        b=tYDzC2uKgGgk7vsirdfFFTtXIY1LFQIONvCf7aeYjLfP9uX565vqK6fXooPV0xnTG6
-         Svz/X8q3pwlwk8EDqGdDPy8ApRLyEC/qEX92wRUmRG8UUh+VGEB9PCLCmaTrzO3wDNE3
-         u9IsSO421t7YQ+zLj/VQ/ocQoBzGA4l+92/2Dt0daEJpmFB8BtkMMgbVetce9rx4BFs7
-         jUuzpC43R/45KhX2vTxn9kkesYk8SPxoA7maXdGTfohueaN8bt/mTHirF1RYkgqWxQhs
-         NcYt9brFiiCEi9BADy86WuHOVlO+jjhh2etneD+lR8I/fR3q7/23rJmcXzt+dXddzLlq
-         cBqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798723497; x=1799328297;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=liBZAhVumhaVQXJepWKq+/ceKt/UxYhdTe7atnhPjrw=;
-        b=RxA8ORFwg7pEMfmgR70jjplBRuuNB6k8pcSzMnEmVZ/uRL2GUV0Vj8gDK2GEqFdK5h
-         29ZkgbWwde3n07C8hpgaabQdbDZCevBD2ugvL59xQ6FzjUig6nuufrWDpgllL7X2L6sm
-         Bzz+u8s8C7gS310C8IP7VWDtfSPcjaM30cMIX/0Vxv8xg2lr5lao/71Yce8fyrrsmsLA
-         vz3Xlt7Ivvt1+RckxunaCYMBHyej2ZEIk/M8BebdJCZo+uUL0CuIdJAG6oXzL5qaY8pG
-         FsGmBwse45RZxAm7tf54JNsC0per5I1MciOfSMsxdcMEVs9OGjF39oHxrZ68Ya9GpSS3
-         NDYA==
-X-Forwarded-Encrypted: i=1; AL+hErGBkoEcnegSugcQms/sAeskmfaRcWmojDaVVrgS4MVMh4kQj4mnLMyAzKHP7f0bI6wwPZnCduPE3vhZ@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uEwmXYu7QRw0jcfY1yEcY3igxufiOb2oQXTvjedbh7gF5d85h1D
-	p834aMbi3DfmB3cGvD2GKxn8vDf7WL0iWq2d7FTKD9kKWBLwfDxT3qR8
-X-Gm-Gg: AZFdTZev4s2gn9SUd+6anIv3TScpmYvhY7uQIFLlwW1Xt8kWV5k4Ntb6jDDJYLABzF0
-	CCF1RwaEx8BhHx2D9Cezr0ULQ8lb+JO8kjG6N/3AL+VqGY6na/JO5JuB/3I3IXOnqfx8MDsJnVI
-	PCToJG806sb4NyKRhvK+kMt7ZdMw3/FUj2kCuscLnkbPmzksdzqfYZ1yxxroLeqwuHOLEnABWaj
-	OkLSxE2eEaQt6eHTHjqQ174UnOd3K2D8uOKXa93khbpXVsDn7Eb0+saA/b7Lkt0YspWqg/bB2C9
-	1ODKljW2Pwvllzw0Xr4iF6K3oeHPaytzZjVmVEYJZtDen3mG1v1f01VJwIM0hG0zia9+WOKrp+i
-	nHQfCWwUXDdY+89DlTQy3NIfmw3dVFwli2OUOZCHBQP5uJkMr0wFJUxiX3dT2N6AzuSohYdBHRd
-	d73LMas9XX1y+xs/TydhPFRPoCODRrnAoI4wS/n832qS/HEwchP7uqq/z9nZUkuy7H+eSHmGyKj
-	bwNG9eAAeHes0KAL5T99Q1AqXbo1vXMVe3eCLo0nJKXFiC4dok3tpgwEqorGSfhUJlTDKScAZPE
-	0eo3uUJHn43GKZkmkyCA7Tgc9gVT88a1fgNrk/uXyUO9AwIrVbOOsAs0GBKXE7wV5gPhFZuRp8o
-	+UHuqJm+UPB4=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdcf8923ddmr439001475e9.6.1798723496395;
-        Thu, 31 Dec 2026 05:24:56 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm624389835e9.2.2026.12.31.05.24.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 05:24:56 -0800 (PST)
-Date: Thu, 31 Dec 2026 13:24:55 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Daniel Palmer <daniel@0x0f.com>
-Cc: "Dr. David Alan Gilbert" <linux@treblig.org>, sammy@sammy.net,
- geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=NpUjcD7K
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
+	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
+	:Subject; bh=Kek60dsaRqC1kAfNEAK1v+LYcDRRC6SrGqXHq0zHnYw=; b=NpUjcD7Kp9x8BKuA
+	50ARjwvCvtSf73IPQkX6X4BU/o9WOs+T6OcZnB012W2CI4WUzTy8Tpc3wEEFe7S3biYuYSh/OlIyl
+	tOgQ/ZaYYD+R2lW+rcuQCRiy5yMUzIFOxmHvSrboA6SLNsl0W43Cf99aewb8Kyyg7ictdvkyVZU+y
+	pMskGOyEoRK4ikFe8l9ngUh+pdgDjD2M2s5Zw9r9GNBljZCdiKpgPB97VNDX2bQrxmr+EQOko2VpP
+	If4z7XitDv+aHIm5oXLMRUdKYX9Q3C2iy/LItGxhME4nkjKqJ5vxqiI3cIFWJnPEEk2eoYS67FjcU
+	fG0IX1an062Jox0Srg==;
+Received: from dg by mx.treblig.org with local (Exim 4.98.2)
+	(envelope-from <dg@treblig.org>)
+	id 1xjI3q-00000000EIK-2VRj;
+	Thu, 31 Dec 2026 15:27:26 +0000
+Date: Thu, 31 Dec 2026 15:27:26 +0000
+From: "Dr. David Alan Gilbert" <linux@treblig.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Daniel Palmer <daniel@0x0f.com>, sammy@sammy.net, geert@linux-m68k.org,
+	linux-m68k@lists.linux-m68k.org
 Subject: Re: [PATCH 0/2] Make sun3 work again.
-Message-ID: <20261231132455.1bce8bfd@pumpkin>
-In-Reply-To: <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
+Message-ID: <azZ0XmjoU1BWwQS_@gallifrey>
 References: <20260924111851.3501100-1-daniel@0x0f.com>
-	<azWiibkZHDtSAlSe@gallifrey>
-	<CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+ <azWiibkZHDtSAlSe@gallifrey>
+ <20261231111407.075434c2@pumpkin>
+ <azZEydPxKz1vjJlT@gallifrey>
+ <20261231131743.38d4fcc7@pumpkin>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -102,31 +66,42 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20261231131743.38d4fcc7@pumpkin>
+X-Chocolate: 70 percent or better cocoa solids preferably
+X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
+X-Uptime: 15:26:32 up 21:03,  3 users,  load average: 0.00, 0.00, 0.00
+User-Agent: Mutt/2.2.13 (2024-03-09)
 
-On Thu, 31 Dec 2026 10:26:01 +0900
-Daniel Palmer <daniel@0x0f.com> wrote:
+* David Laight (david.laight.linux@gmail.com) wrote:
+> On Thu, 31 Dec 2026 12:04:25 +0000
+> "Dr. David Alan Gilbert" <linux@treblig.org> wrote:
+> 
+> > > Trouble is it doesn't have a PSU, I blew it up trying to get NetBSD to netboot
+> > > a few years back.
+> > > The 'magic smoke' escaped from the main power FET (open circuit), the part
+> > > number didn't seem right for the UK's 240V (+10%) mains voltage.  
+> > 
+> > Mine was the older version with the voltage select; it took a while to
+> > get working after fighting the PSU; see https://www.treblig.org/refurb/sun3/
+> 
+> There was a voltage select on the case - it just wasn't connected inside.
+> I don't remember the psu looking like those you have.
+> I think it was just a single PCB.
+> I gave it to someone who said they might be able to fix it - but never
+> got it back.
+> But a modern PSU to generate 5v at 20A will fit in a matchbox.
 
-> I have been working on a completely static (no libc etc) userspace
-> that uses nolibc from the kernel source:
-> https://github.com/fifteenhex/smolutils
-> The shell and stuff is very limited/crude but I needed something small
-> enough to run in 4MB of RAM on a sega megadrive.
+Ah, in the service manual there's a note about the replacement PSU
+coming with a bung to fill the selector hole, perhaps someone before
+you didn't bother.
 
-I'd start with busybox (which you probably are), but the nolibc code
-will need some work.
-- You'll need to stop it adding all the functions to every object file.
-  Instead generate a nolibc.o that the linker can include.
-- You'll want a rudimentary malloc() than doesn't call mmap() for
-  every allocation.
-  It may be enough to have a un-ordered free list and scan for 'best fit'.
-  (first-fit generates too much fragmentation - I had to patch VxWorks's
-  malloc to use best-fit).
-  For a static binary using [s]brk() might be good enough to get memory.
-  (IIRC the original sh called brk() from its SIGSEGV handler - I wouldn't
-  do that far.)
-- You might want a printf() that does buffering rather than doing write()
-  for every call.
+Dave
 
-David
+> David
+-- 
+ -----Open up your eyes, open up your mind, open up your code -------   
+/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+\        dave @ treblig.org |                               | In Hex /
+ \ _________________________|_____ http://www.treblig.org   |_______/
