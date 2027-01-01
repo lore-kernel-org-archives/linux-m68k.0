@@ -1,97 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798771780;
-	b=KlJxWAGSfwMcNgwTciTH36cRqi1s8h88ee5awN9xbuA3hGbH4S6Xhoql+nXwmaR2zd0I
-	 bfZfUE6XpQN1d2SavZf5396wJZRLAKpjJxbVZEPIutQSPp2gdCrvDllkoZ1X0C7pmA2LC
-	 7TyNto6oBLiA5Zmi9R+oaxDKylXGnxMWyogLmusnzAA/yEPDRk5auOVRJDsAXvdDVveg7
-	 Mu3G899x80GWAMyI79ubnuNQPlHk/RO6JcyWRxXZM/S5Zt2cdMQhhilywEnfRivJ07y+c
-	 NcrCHcPJpV2SJ9xbOXN6nhYBvlDLPDNbUkFxIiIKgw5aU9Z57hyvGAQD0mo1P4kMNVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798771780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ffgsbCiwPX4vFh19EdzWuourccAdCfvdTx1elEvdxjQ=;
-	b=IFs7eqfcwTHUxd1kM6EfjqEKz/N3DsggPLh8gTB+9KV20v9u9xb0TLoFuLnAd0WY1877
-	 OqnxJb7So2v4EayhcuftIigN1zbJrsbyOHA+CJKVR2kWaCOPDGUNe15tcyclAq5J/UjOH
-	 x60eJKKM+SY7oWq6eMIdVDNDOVPEC9/bCg4wqsIFXFCLFVPYMCZ8uj9EGiZneYSXMq0NN
-	 QS6pGOdwMe4usBc0/QNtfrF8FbbSqPbXAmFYSfp2c4rwTCcBrxfvGyrRuM8SD0tHWfMS4
-	 WotYpjP/gydod3BI7OkRvQn4tdwe5IgMM5CF8bJkyFqa65o0Erundi22/GyMP9BIM4Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=sfHJBWzz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798774862;
+	b=xYqHitQEj501rlr1FCKJ9Wep5JDQIPjE6m+z1T2mcqd6vZnoYhP6P6Sm3Sa3goCAAyd2
+	 CLCMlRc8Qr1YjAR9MJc4wNGsCXHJK7JLnfoe13isMfu754GbeidUkbzZdENkx5b0OCZoW
+	 7XMwpJXh32OL5cDh6KxvyVBcI3wf9wJHl2EJL4FYA2RfG/AT9v8vcPx1OBcOsOkd+1vaF
+	 0/ctn126g03XvA61fwcrulwiVYyWNoh+3189HijcH8xZOkBRItrHl7DtreMYvdutg2zDY
+	 xKPdMmVRqfMRg2rZB8cZlNQLy4OIRTMHUm09hdtycGAeLYJgkDUQAcEA3gDwBmgee/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798774862;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=;
+	b=omwtkCLqrpD9XRUhlgo+5pDLofwqCE75feZYXA8hlf9scQKoXP5UkWXtrFlXZJfqq1lJ
+	 60ZcO5CcRwYommjY49iBFYZPOYWs2DYbTQ1YnC4HSpbDDTajhc24DvClJl0ULS66uB+Tp
+	 5jagMQN7bViTKTz7g2pj5LDbEXMxmtke/jFP0aoDHGn8mHSL7jY80ELPERoFt8yDqC4H5
+	 lycAZZSeqc3bhtQFCAnKduFI3GS9nbAskOu6MFSLCvfijeSjDYdVCnK9MLLHWdarCAkwc
+	 7pmxqCiJpFmRC3IsQ75DDCvG1TKuvgfXsPawr9nShqqioBW0T/Up9U20vBfy9z6mH+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=polyxeno.com;
+	spf=pass smtp.mailfrom=polyxeno.com;
+	dkim=pass header.d=polyxeno.com header.i=@polyxeno.com header.a=rsa-sha256 header.s=fm2 header.b=TK7LBxir;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="fDpRrrv/";
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9A3606A31F
-	for <linux-m68k@lists.linux-m68k.org>; Fri,  1 Jan 2027 02:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF9A3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D82A606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Fri,  1 Jan 2027 03:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D82A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=polyxeno.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=polyxeno.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=sfHJBWzz
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1c00498b978so4939419c88.0
-        for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 18:49:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798771779; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xdj4rf6Qpi3PXdlXuuByycRnldMpZ+UgOAeTZ2bXGEELfqFY6HeiC0WADZ4v3+XrAP
-         6lGFLofTIJrZOgeEErjG7yP54RqqdDxVVrIgyNrAvdlzG2kcivFVSm9nN/wJBrB/1qqu
-         Im2+AIQD8GfwJNCoEqVuVGngkxsxmiU+k3fXWoGIm+Egz0oc8YvG+bedSec4qTvuaGKh
-         s9jX4MpL4gCk9dZ4VaA+YLjG+ok2RlH59UPTKQMaHWlfqlRgBno4wds4gLpEy9AET9jW
-         0L+ezGwB0vIWyfm9tGzg3foa+/8Oh+6muAXtBJqJGSpUA9FG9dlfaCRyEUoUrMVbVLfY
-         J0TA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ffgsbCiwPX4vFh19EdzWuourccAdCfvdTx1elEvdxjQ=;
-        fh=tNJC5UUlJrcmRN0ILbjCIf39bETUB8C9dKRysPQzhtw=;
-        b=Tg0vvthwoxSP0BYG2TWk5Lr7dVvM364zR3FkVftulvM18t0hzRdOYiEcrOvjr4qjyN
-         JNeQmZs/hsZNpAmO2lrPtXz64mi5PHP6C+mEDzBhWkqX8mVHoI+hG8LqZSZ3hkXPZxb5
-         SGXahni0p7jhNCls+da8MioJsyXQPiWK3KvNq2MWfskS0GTb4R+CAufwSkaSH1ztO/zc
-         jValkMHbbUw7iVusi7VlENflrbESr+yQjEcmsK9D01M62wh4/pwlslVJEkjzSTS78x5S
-         mXWZJDkARFwKLVvtePGLMNsmVKsNKv2LJiD5SiZg1gE/UIYvo0WX/+lS9L7WJD8rKtFB
-         hC7w==;
-        darn=lists.linux-m68k.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1798771779; x=1799376579; darn=lists.linux-m68k.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ffgsbCiwPX4vFh19EdzWuourccAdCfvdTx1elEvdxjQ=;
-        b=sfHJBWzzVlVeBYxzz0k1k1q5xKOYspXQfBny1K1t3lBcsO61NnKEEpMNtsmnhtDlXq
-         M03pY+IG1pTxCZRqGQL9lMkLQyKF5uM2SZ7Yw38wdXum3DYFb4mQiAMB2FoXRSKiYSRE
-         PDglpVqjWqTRwxE+4cBkezF9/ArIZg0oMliLc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798771779; x=1799376579;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ffgsbCiwPX4vFh19EdzWuourccAdCfvdTx1elEvdxjQ=;
-        b=gXr7/xkI+SsHQ+ZNwbKWaDX4d+Ns9vg5Wc86P56++1qLTM61H8MdOJDZAOXCYomV0I
-         Ywoyiyas5aWvjwxSXelFD7marjTdxWucWbOoZ2MZVuJFVlbVN8XbHC4FTjeYUi6SVWXz
-         hGuugRrpK0LEC0MdoABQSYRGrCY1Ibxa1eLxsN4YSxcPzQKnG5Vv3+H0QWn+txXvYluE
-         rPyudOSiP6uwxEw41YIYuyLWGw+ZWsI91M3sK4PsUmahb65l14GF/SqKNJ+QuL7hWDFa
-         8NOldLWeLqq9oxTBVOOvixMt0TuTb0+7p8WwbgVrds2JieNGefjcPvOGVzEd0i/GtYNM
-         bp8A==
-X-Forwarded-Encrypted: i=1; AL+hErFymWSUF3xy9fPTN4ZimaTgYaJy6s3lFp/186WwAG3cVWWEP5MvTx9EXV7INz+aglYLX6713N6lIhM6@lists.linux-m68k.org
-X-Gm-Message-State: AB4q+uGUkXH6n+ZgPbfsi0aDl0L4kj3HxzwHg8sYilbU+BAshdvXCAH8
-	TE5XksoDHlRrJDY4GPQDVgqcswCS9Ml8I+AIb3jFz8TewbJE2Cov3FSOrxMPar9HbQlRmR48Haa
-	OsYD0PRBjPhZsIV/fH/humUrbRx3pS0oIDZuFrIhDcw==
-X-Gm-Gg: AZFdTZdYlcc4OkT5oEls2EhJGRTOBb8Px5FyEiUbBo4nV8iQTMfFgtPeTliAS0G+7Ae
-	3irJQW2Pe156LYPKdyKsp/7dhG/IY5kwCEJMw4mjWc4hk3Lt22NfU5gp4my5WlKqgHTW7feB8k9
-	toGLgImpelCmhABz6aIrX9vYkkQh1E7d7hz3lRPeNiok5xC8ZBpHj9Z0xk+/zdDfM2HlKQ+kner
-	PUQeDkAo/yT5gxuL0zaaD8cDEREOiPN6czvFOv4bhR6ytehAFXKhb6arVnzY4n3jNzFzYwXIB2W
-	zoeWF3r1MVkMvqPTVxyrD+q+1OHn/okSOC+i16I1a5pX1dBQuBEINYUqIh1Sx8irOG/hiiwZapd
-	YD1W6bZMl9E5Q70OC0FD2dpaIM1KLtAk4APRhllq/8gZPHCep9KkwosY9G6TjVBVl1AeNHQT88y
-	Oe7IYRcI1QlXgapD+z
-X-Received: by 2002:a05:701a:8142:10b0:1ba:87f8:19bb with SMTP id
- a92af1059eb24-1c9bb0c0c2fmr29999175c88.10.1798771778751; Thu, 31 Dec 2026
- 18:49:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=polyxeno.com header.i=@polyxeno.com header.a=rsa-sha256 header.s=fm2 header.b=TK7LBxir;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fDpRrrv/
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 4D9561D0019F
+	for <linux-m68k@lists.linux-m68k.org>; Thu, 31 Dec 2026 22:41:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 31 Dec 2026 22:41:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polyxeno.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1798774859;
+	 x=1798861259; bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=; b=
+	TK7LBxirLtxIUUz3DOT68rcLukRTVSpvza76xl7I3X5JnVT+kZkcasRHFsPwIUyY
+	1qiJA7EL979e94wneg/SbYXUCpo9FYKbXM9oanW3z8OJ/3wqYO9XQZcYNRCmT8m0
+	S3oiZ2f5Zf0ZMsoW/8Eu6Cs/h7CRxPhAFlgN6CR6wJWIzTPntmwjrB0xEeOnhbay
+	VHkX1yiwvyViU0HwGihMMbzfF3i7XwWmdmZounnwhl76WxrcRlhR9L/YsIarJkGh
+	xLPFI8snhjnbhg2zkPDXEr/i8UdD2/DecGqnPY5cudMG3Ghwq717Cn5FrZdGirY5
+	btOS3CadVaEr/tNdvYnSng==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798774859; x=
+	1798861259; bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=; b=f
+	DpRrrv/JxXvCV1iVEEgBleA0mr77crk3uZszrLqqNomWk8NqOZT1hVSdTtPQNYLE
+	6M7AVf6e4jq1Kh8o85x+T74+wvPhYLF1wLPP0BVT5/AutiDJpAdvoalBlTE6PMrH
+	SX9VC+A9CCJ247l9mrdmRa0lM0cnn8yj1Jy0JePBti6ikpjGUJJOf2cjkx9G5qjB
+	GmUUX52XOL2C13f66IyJH3WQRJsmWBb/+AOx3Ya+JNUW9PP2f6ISXXUhDU6OZoC/
+	eZodI1L8e4hY/gGCuoy9Bes0tufNJtm3GXPVDRfsElmgev+jwcxD6vJzgNUQDwOH
+	P/RujWwK3g1sAHE22bYyA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=polyxeno.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798774859; d=polyxeno.com;
+	mf=PGdlcmdAcG9seXhlbm8uY29tPg==;
+	rt=PGxpbnV4LW02OGtAbGlzdHMubGludXgtbTY4ay5vcmc+;
+	s=fm2:rsa-sha256:zcBnQ1wbtRwYXJHnwBCuSkSHY8bInE16SN0ehL5BOihh2pp
+	EZ9sAd+Eh2bZhzxI8uIQHGAnrVVRTOx6L+9oSA6nY5H3wBSZ1PZN9RNbkZ8mOQNv
+	Zu7TQNj0JAWK1UPdPuNmxm2Uj3mlAvFIP621wvE+ILDZOCDNZbt9K69u2AZLIY/d
+	hwknbtCGFVKWWtifLjBYltlqLGJm8BcFhh2xomTE8d4XyDsjucFDRD/i2fxy3NqX
+	K61EoG2NjFKOWR/oriC9GIjSLzWxRJY9mXxdf8nnn9pJMbvHY7L+jV0+w5dd2P6g
+	+n2aE8DOCatuQib6DAdymTs08XToF0n6F09Rozg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:xX9P2DGwaCFOH+SQ5GCPAptcDbTdREu/zWZ39LyDmEk=:9DxlYgHHLkpEFBpFoeRv9DEDjGsUffyTyJtX/QcyhSo=;
+X-ME-Sender: <xms:SiA3a1y11mOC9mtkX0VwmiPhk1fAlZJRlfNjXROf9JCC1hYNmRMtdw>
+    <xme:SiA3a-lPGUaXeyarAfIgDm0_ijivroomRlvlAkehEngYLcb6jcILaYifirkxrUUOU
+    oinQ2_nr9jF0QkIm1IzUG29LcpU7nRju6SKFiHjtswEXck7zIge8F4>
+X-ME-Received: <xmr:SiA3a2kr1LXS0Kx95_IjxT_QDVimB7MIMq4Tggf9tAzj-t_e3fb0UUqHRBWSX1mDzER1xLtvfXivty6snoFvN_YHGoj_MtExiDcsHM6edg>
+X-ME-Proxy-Cause: dmFkZTEqs3jqIerdiiDW5FYvQY8XaGHMyTtuhD0eeULL3Zt53B3Agcoffvw0YyUZ5qhXlC
+    eKYy001oIOzzaH57eiBr9RSe1zjaCQuyvhqc74/ZlmgUlvNQA9WMv52Z7BLOEtb3u/O/Bi
+    nxEcvLpCdwg//bSpaG5LUazYBPQXxtS87Li1InfHt+Drsns+l1Z8E0a/dDLDbAWPIEgzhd
+    EzxyxLVH0c9IY46uzn5GCkidmMQD/cWqOrbnoVvZf1OAIyAvcxqoVEWEdGKVnseOVLk7oS
+    d/i8sAu/NQ0hfx6H/UCam+c/TcNphixYzpHw5l89VigvpkYFmxpgTJXLJcuivmXVvAZneS
+    brZlGdTl6y0kLtoTOAFu8vPPiYjOzBSrGTIS0eeEq9hzOhAKIHv269WANiuVCt1buENMeo
+    djkCXAJ9/bKUm925KBMKiOwtvMiN2OjmPFNGsXnFgBUf2IrT1Qru4byu7z0+Q+x5Ui4hiz
+    hCMFQpxb/XeuGN+w3PDZOlukxqSpoxDPIIPzbFqRwgpZ3qJF9d/X/WnXUeK66pcBXzEXZF
+    iOH1Rb8fo6zXpu62xUIZGtOF3B/qd7GBSwW6Jh0/ebt2W3pezTzSJEN9CWQfsgFbBQ0MHZ
+    HI/9tkzgOICESD3suTS+0O3Oq5pRcGI/ohIKZtq7jGjXiSl01vH9kU4SKR+Q
+X-ME-Proxy: <xmx:SiA3a4zwUqyAECaBmnhKvd3pLunp842oStYYztRlSHTaRKQ-Js0ApQ>
+    <xmx:SiA3azqqhhpVpLxtkDeS-TzI-jinvt_de5LGFg8UCakPfsHAn0b9-g>
+    <xmx:SiA3a_6ajIBwrXzt-tjY46WUESpOqE0B1eidQSafI1RBOVzOzYPsWA>
+    <xmx:SiA3aycOiiAtmhs8vndzO0CETK94DyoWySvbUO0BiTy8TEgW_cR99w>
+    <xmx:SyA3awRq4Wjaij-NKmYXj8aK21L2q2Dq2yXk_e-MIcnx0RXr30Ylv48a>
+Feedback-ID: i09fe4b60:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 31 Dec 2026 22:40:55 -0500 (EST)
+Message-ID: <5d17bec0-fd23-44d0-b556-37a0eb74dced@polyxeno.com>
+Date: Fri, 1 Jan 2027 13:40:52 +1000
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -101,30 +119,105 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260924111851.3501100-1-daniel@0x0f.com> <azWiibkZHDtSAlSe@gallifrey>
- <20261231111407.075434c2@pumpkin> <CAFr9PXkKKh8AJSwNBHAZFPWHjchyCvWnx48Bz9hZChBw45BBwA@mail.gmail.com>
- <azbxpNJun9jDHC28@gallifrey> <azcI7LMHanTFSuX9@gallifrey>
-In-Reply-To: <azcI7LMHanTFSuX9@gallifrey>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Fri, 1 Jan 2027 11:49:27 +0900
-X-Gm-Features: Aa3M54pDoUw994vU8L-IgfqRMHMTduLY38Xs-bGyhx158uH9lCAKCDViouoHtaE
-Message-ID: <CAFr9PX=QTNS949XS8U5rVJMhjjrbwvHdWzuM-7u8mom8io1E-g@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 0/2] Make sun3 work again.
-To: "Dr. David Alan Gilbert" <linux@treblig.org>
-Cc: David Laight <david.laight.linux@gmail.com>, sammy@sammy.net, geert@linux-m68k.org, 
-	linux-m68k@lists.linux-m68k.org
-Content-Type: text/plain; charset="UTF-8"
+To: "Dr. David Alan Gilbert" <linux@treblig.org>,
+ Daniel Palmer <daniel@0x0f.com>
+Cc: sammy@sammy.net, geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org
+References: <20260924111851.3501100-1-daniel@0x0f.com>
+ <azWiibkZHDtSAlSe@gallifrey>
+Content-Language: en-US
+From: Greg Ungerer <gerg@polyxeno.com>
+In-Reply-To: <azWiibkZHDtSAlSe@gallifrey>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 Hi David,
 
-On Fri, 1 Jan 2027 at 11:01, Dr. David Alan Gilbert <linux@treblig.org> wrote:
-> I guess it's time to start building some userland stuff (anyone know
-> of a distro that builds lower?)
+On 31/12/26 10:32, Dr. David Alan Gilbert wrote:
+> * Daniel Palmer (daniel@0x0f.com) wrote:
+>> Short version: Have a QEMU fork that can emulate all of the supported
+>> m68k machines via the magic of LLM. LLM also fixed the ones that had
+>> bit rotten. This series makes sun3 work again. Commits are cleaned
+>> up but I have intentially left most of the comments intact as the LLM
+>> debugged it not me.
+> 
+> Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
+> So,
+> 
+> Tested-by: Dr. David Alan Gilbert <linux@treblig.org>
+> 
+> Some questions below:
+> 
+>> Longer version:
+>>
+>> I am reworking some stuff in my m68k tree and have added SMP etc.
+>> I wanted something to test I haven't regressed all of the other
+>> machines so I gave claude the qemu and kernel sources and told
+>> it "emulate all of the supported m68k machines, try to boot
+>> their native OS first, netbsd if there is a port and then linux."
+>>
+>> It took a few weeks from what I remember (emulating 030 macs is
+>> hard apparently...) but it was able to do it mostly. Some of the
+>> natives OSes use the MMU in weird ways and it gave up trying to
+>> model some of that in QEMU. It's pretty sure it can boot Linux
+>> on anything with an m68k CPU now. It even created Palm Pilot
+>> emulators and tested the 68000 Palm Pilot support.
+>>
+>> While doing the QEMU work it also fixed up some of the machines
+>> so they work again.
+> 
+> Is this a separate qemu from:
+> https://github.com/MelkhiorVintageComputing/qemu-sun3
+> 
+> That's the one I've been using the last few days and some of that
+> was posted to the upstream qemu (but I don't think has done
+> in yet).
+> (I'd spent the last few days hand finding the memblock_ fix 
+> and was stuck on the min/max_low_pfn when I found your patch!)
+> 
+>> I sent a patch for Apollo a few weeks ago.
+>>
+>> This series fixes sun3 to the point you should be able to get
+>> something to print out over serial.
+> 
+> Yep.
+> 
+>> With some further patches to add a real serial driver and
+>> it gets to my nolibc based userspace:
+>> https://gist.github.com/fifteenhex/e97322216d5e85e7a54a2adfcba08e32
+>>
+>> The real serial driver is a lot of code so I have kept that
+>> out of this series.
+> 
+> Do you have a git with your other patches in - do you have just the
+> serial or anything else?
+> 
+> What config and bootloader have you been using?
+> I've been using Sammy's 2006 build of netboot and found out the hard way
+> that it crashes if the kernel size is bigger than about 2.2MB; and it
+> took me a while to boil the config down until it fits.
+> I see you have compressed kernel patches for other 68k, are you using
+> that here or booting a different way?
+> 
+> Now, to find a userspace!
 
-My robotic friend is working out what patches buildroot needs to
-create something you can use.
-I'll share a branch and a tarball if/when it completes.
+If you are looking to build a really simple minimal user space, I have a bunch
+of scripts that build a full linux system from scratch.
 
-Thanks,
+    https://github.com/gregungerer/simple-linux
 
-Daniel
+It primarily came out of my need to build and test the nommu elf2flt tool across
+various architectures. But it has kind of expanded to cover binutils/gcc version
+testing across various architectures as well. It has targets to build uclibc or
+musl based mac targets (to run under qemu) - with only the library and busybox.
+They build shared libraries for that target, but would be pretty simple to
+modify for static I think.
+
+Regards
+Greg
+
+
+
+
