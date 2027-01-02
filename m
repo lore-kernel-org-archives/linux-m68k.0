@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.105.4.254
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805999;
-	b=vPV9wpsdaxWIArSSsNxBBI8iExYnaVWQHlxs91UYuM16/fZ2hbtylsdbgQHPzvNqYBOy
-	 mk64OdMGcItfqwgCDc3FlFDh4udOMvXp+iEIqeELDUJlBOS6RHVWRRfeqLKFDojGbW4K7
-	 Y+a0aA1Nokj7g22WNK/PFcImE1I6V9gFmzipU/VwHCuwBt3Qv3sSB/hRjtRX9NGxtgDR9
-	 HRwpoZIWIEzP/LVzvjqfn3Rmcu46Z7yWZxi3iabxYSsvC0iHjdq5jNPEXtWg7tDZitN2M
-	 7589BNFV43TsE3kLfsuvThsgTnMPWX+45GDMHgTX6ACswIm0XGH2Xx6xoAjt7AgvMLw==
+	t=1798848418;
+	b=p9nMR6NfGbUxGUhY/MN+hxhyDvINMGwIohq4SefxuKyvr+4P/N6Se3iLuwT0bIFjyKgb
+	 eNYtpvHQ9Nt6WDySbJZ78G9BWNVIacUUBHXXFhS/jZn5M6uXUcSEtPW2aDHjo6eBZqSBk
+	 pE3ysOz9H/aoehAz4afzp8TcyplM+ughJQ6M9U0jZIR8j3xszrP0ZlYXoiKYJLeTxRVcW
+	 2bTS0mkjCoQDqa0T1KDsdcGuNSw0uKvXWdoyU4v92dvO2FYq12rO81c/uFUJG/inUZBJO
+	 waJVMuuJEWZyQacsgO6c911YLtimwzpjOGzxK6OqbhbIiuZ12N18g9jDG/k8lF6iPJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805999;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=JrUmSTEuvPb8dT+BGKIqXA044p9YWyfPTTSx3/jk3Fo=;
-	b=fEtO+uQTY7+X/zfWLO7s4YkwnQjOsXQTfKzkQEzjqLalsMqESWOyoRVgO2bQyPRmfCIj
-	 NtB099GvNas3BtlaKMdwPiZqLEiOGLD2XvxhNOeVuxGyqIvl2M6EZnNx7YK5vJXK9Lofg
-	 nscf25RyAr5HaFeaNGQkiDfNurPfA0xw7+yxuRPpcVO5qSgGhId/GlBJs7FneRqjujcwg
-	 RsvBSSA/TXmms1cKw3W71PQZqkzzZKUJ2joqFKFMPqc3SbPxmCuOcRXJV5BcaKgb/wlq7
-	 RLfHqylH7821tAZccpx9zx549leioWBsBtx/hYv6twnazD9KBjb1S1JxS+PvzfeZfZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798848418;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=4CxeD9uraMOvhz38FfVqzfzf/UtYCu0TsYkOvgWuwxY=;
+	b=VUH50nYzXU/OQQlEqzIb8pXUkBCb5wMV1We978dukF7REr+YzC30YSs3ALNXn5cdEMRh
+	 MxJly9YfGSVnj5Pp6VYV7MFqUFhSEVByiP5nzuRpX0rJBJmXptZBN8EFQEXdutSTzW+CW
+	 UTAVjMFOE9PYEonqNDIIJM9HEF5/Upxt/PB0MUytullKIlyNlVm0yViaoPK+Wgsi4fbCL
+	 SiVsqqTpyJuVlw552lPD92naZH60Vz+SCZPIFx+CxcPElcaFavwDIxg03aqHYRr0fD/0t
+	 05cawRf+g50jKYEOk9aJ6G9UdWCBW1LNiaohDMIZI96j1m14m//8GsvvGd2VfAsnPZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.org;
-	spf=pass smtp.mailfrom=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLqTXtO9;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DCDhYbZZ;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0182B606A31F
-	for <linux-m68k@lists.linux-m68k.org>; Fri,  1 Jan 2027 12:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0182B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE20606A31F
+	for <linux-m68k@lists.linux-m68k.org>; Sat,  2 Jan 2027 00:06:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FE20606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLqTXtO9
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 853C6601F5;
-	Fri,  1 Jan 2027 12:19:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F58F1F000CA;
-	Fri,  1 Jan 2027 12:19:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798805997;
-	bh=JrUmSTEuvPb8dT+BGKIqXA044p9YWyfPTTSx3/jk3Fo=;
-	h=From:To:Cc:Subject:Date;
-	b=TLqTXtO9jEWpyM4ycjRBdormJb+gvLGIrYeOao8dZsflxe6MMUcMwzZz49tqpmqnp
-	 IUC/gbEEECs37PnCerq6c5TyF+KnTM0sEnyErUiyoLZCQYOG+6ZkBdzgmVss7lzlqn
-	 LRYwIq1Z74N3N5EfCvK3d8G9udS1gAqnkr3Jdqma7+QK/SkVHAzUlR7duWp2ch/ACq
-	 TCcPzRUD0Q82tZmV0dZCHU7LfjOi3oLYQewsdcYVpknqDM9DCO2tP/ViIucEW9tCi9
-	 QydWdjuPVdq552BIbkTOJcrKloMmSD7XCS5FofV5TbsW+J7TPb0Ds4AhYZJ7L/QeBr
-	 opbOYmT0IuRtg==
-From: Thorsten Blum <blum@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Thorsten Blum <blum@kernel.org>,
-	linux-m68k@lists.linux-m68k.org
-Subject: [PATCH] m68k: atari: Use guard() in mfp_timer_c_handler() and atari_read_clk()
-Date: Fri,  1 Jan 2027 13:19:28 +0100
-Message-ID: <20270101121927.44918-3-blum@kernel.org>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DCDhYbZZ
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 3242E14001AA;
+	Fri,  1 Jan 2027 19:06:57 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Fri, 01 Jan 2027 19:06:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798848417; x=1798934817; bh=4CxeD9uraMOvhz38FfVqzfzf/UtYCu0TsYk
+	OvgWuwxY=; b=DCDhYbZZPZ/7k/Xp9SOp9ZyBxDCKmmCk3hWekJZxJEUQQlpHlI0
+	FgMG7peM9P5IqiiKonlpiaNyGtZ+4e3ymFVm15dNKnSDNc9p2HIshqmAdg9w1JCt
+	lIeDbQt6117NQKBztlHpSgmeJQm8m4K3eGeKEH7DiqCLdd5fHIvbEaugzbBpPTG6
+	fsvUx7+SQl4XHW3MDWmxeF+oGkcMZ/YFxYAxlPmgC1Sv0uOkaCotre17gB66AvAe
+	gKsvVl9zO69H7RXmxeXbv3/3x0F+NnHhvgNTM0KfKpd3DGDJdfpx++oI5Uo5JxUW
+	dD2BwElvUkGwluo9tZIpYEX9nhjGgeUI0CA==
+X-ME-Sender: <xms:oD84a-4sdBql2SuJxpT9VqaHBomvzkCr8jnAetvvxOwkDXuLFFzF0A>
+    <xme:oD84a_XsDiXJPAQyfB0hVNcBJ_4AbjVnEpPlIQHaEAoZW6zOrRB1oHFTCJ1RkMaZr
+    bhw5QWBs7zg9_e88K6ijhSC1yN4j_7zbQ6A2SRcuollrTPAQJ87uqA>
+X-ME-Received: <xmr:oD84a60KmUy4DYBUu077qgCyezTi0iGorIx3PiMHFjHtfZ8t4h3CXc3ZEy4m2SEx2VejBMfPcZX4sOVnmpqv9xpaz2loX6zVBT8>
+X-ME-Proxy-Cause: dmFkZTFwqisMbjeJpJCSVlOYQNGGUM6mqx7toKncoATeN/oWdaIAVy+ULSIrXdyjIwaWQL
+    R8VJ9bI7dC53eE4WbKrzop09MTE6kpuf7SxdRnxfIZouOwIoV6aSqtLhoCrQQMRRmrr8qE
+    d4Q8Lws6V6Tj4CNGL5N/ltXPyfp9/h8kLER5bkn9ryxiZnt4rSRUVO0AHpW1cSmTH3MfXo
+    OHHxF85WF7Nd6yH9R+JGUGoMK1PxI08cSyKxpcYYOKXpoym1aY65iCZIwlwnDDnZ38CdTk
+    FgbFUH0KEhsIMpDGEU62Q/rrdRucPz/LvYcX3OpZZlrU57WNNY0I/QYieFZ1pbwrBO69hB
+    eLqABoODg5HuiShG/YBBS0O7bB9qSutnzWOWY1KPJQXNydUQnMuxf99NNEY8X3rspi262h
+    eL37Sm7zJi7biUBNyBV6qUo+yc9XXNhiuZ2MOwxiIlYJckTFN6iFAofHzOguWpwKdi46B9
+    TzgVIFwX1E/XIWUlES3+g5eZ4BU2LPu9zotb1MiP7tBWDp0C1eh0Sqfr1HQsTywFgN+jqn
+    ILbSvRZYBS35XjrRBSBtqHfrFcBYZOcrHn4cnnsSOxdpXfBqKHDCxzR0BGjdEUEvnL1GAx
+    SMGQuV/D9K16uvWEO6Dx5vhfip6hmv5JuBH+C9DhWf5pVVEqpip+TSsy7GWA
+X-ME-Proxy: <xmx:oD84a019B-OgVwqFUtlwCfcQH869BfOCy26P93oeFdX4HNxbXSpYPw>
+    <xmx:oD84a18DIRiH_YiQOjabdHRZJPUyXgQM-KW-LWBcQ6jE7I8L4YKuSQ>
+    <xmx:oD84a51KO3f4t-_NSY_z1zLRZ8xzzUqEdGkGmWiHxzy_KaWRYsoSmA>
+    <xmx:oD84a6_c1mWEUftPGAyLiAu5GMVijRfTxuSFOJpdF4Ina0qYm5Lr_Q>
+    <xmx:oT84a0DDzb5bQZkaZPYIERbEImQSh0w6S91lGKHNzdawl9nTjDVjWR0S>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 1 Jan 2027 19:06:55 -0500 (EST)
+Date: Sat, 2 Jan 2027 11:06:49 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Thorsten Blum <blum@kernel.org>
+cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org
+Subject: Re: [PATCH] m68k: atari: Use guard() in mfp_timer_c_handler() and
+ atari_read_clk()
+In-Reply-To: <20270101121927.44918-3-blum@kernel.org>
+Message-ID: <40479fc5-d010-34cb-e588-8b66d7681b97@linux-m68k.org>
+References: <20270101121927.44918-3-blum@kernel.org>
 X-Mailing-List: linux-m68k@vger.kernel.org
 List-Id: <linux-m68k.vger.kernel.org>
 List-Post: <mailto:linux-m68k@vger.kernel.org>
@@ -65,66 +91,16 @@ List-Unsubscribe: <mailto:linux-m68k+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-m68k+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1568; i=blum@kernel.org; h=from:subject; bh=2rTKxD52ee7zHw/O6AJQHxrqJ6j60XQzk6/NbHzW3vw=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNnmMy8kKe5SLzvosvn2ZOWuoF+/C6+nOV++ODFwqY//B PPILzePdpSyMIhxMciKKbI8mPVjhm9pTeUmk4idMHNYmUCGMHBxCsBEfm5k+J88wdtN2URv4uer KWJNRz+UNn1SXHNi2dpjcryLSzr4jiQxMqx9sULzJVeE3UHFow38b9S8/3juXrIi/+S5hBmrg/8 35DEDAA==
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
 
-Use guard() to simplify the code and remove unnecessary local variables.
 
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
-Compile-tested only.
+On Fri, 1 Jan 2027, Thorsten Blum wrote:
 
- arch/m68k/atari/time.c | 23 ++++++-----------------
- 1 file changed, 6 insertions(+), 17 deletions(-)
+> Use guard() to simplify the code and remove unnecessary local variables.
+> 
 
-diff --git a/arch/m68k/atari/time.c b/arch/m68k/atari/time.c
-index 3453c6dc6b41..adeddfcd36e9 100644
---- a/arch/m68k/atari/time.c
-+++ b/arch/m68k/atari/time.c
-@@ -43,16 +43,13 @@ static u8 last_timer_count;
- 
- static irqreturn_t mfp_timer_c_handler(int irq, void *dev_id)
- {
--	unsigned long flags;
--
--	local_irq_save(flags);
-+	guard(irqsave)();
- 	do {
- 		last_timer_count = st_mfp.tim_dt_c;
- 	} while (last_timer_count == 1);
- 	clk_total += INT_TICKS;
- 	legacy_timer_tick(1);
- 	timer_heartbeat();
--	local_irq_restore(flags);
- 
- 	return IRQ_HANDLED;
- }
-@@ -76,22 +73,14 @@ atari_sched_init(void)
- 
- static u64 atari_read_clk(struct clocksource *cs)
- {
--	unsigned long flags;
--	u8 count;
--	u32 ticks;
-+	guard(irqsave)();
- 
--	local_irq_save(flags);
--	/* Ensure that the count is monotonically decreasing, even though
-+	/*
-+	 * Ensure that the count is monotonically decreasing, even though
- 	 * the result may briefly stop changing after counter wrap-around.
- 	 */
--	count = min(st_mfp.tim_dt_c, last_timer_count);
--	last_timer_count = count;
--
--	ticks = INT_TICKS - count;
--	ticks += clk_total;
--	local_irq_restore(flags);
--
--	return ticks;
-+	last_timer_count = min(st_mfp.tim_dt_c, last_timer_count);
-+	return INT_TICKS - last_timer_count + clk_total;
- }
- 
- 
+Please don't retro-fit this. If the maintainer wants it, and thinks the 
+patch is worth the risk, that's fine. But it's not "simpler" so I suggest 
+you find some kind of rationale for the churn e.g. "fewer lines of code is 
+more important than readability also SSD prices are high and git 
+limitations suck and guard() is fashionable and whatever else".
